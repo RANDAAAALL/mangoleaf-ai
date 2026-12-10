@@ -1,3 +1,9 @@
+# MangoLeaf AI PWA release history
+
+## Published v0.13.3 (December 10, 2026 verification)
+
+The public PWA homepage displayed **App v0.13.3 / Model V5.1.0**, and GitHub identified **v0.13.3** as the latest stable release. The [published Android record](ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification) ties the same release to the retained installer and signed OTA files. Earlier preparation records below remain dated evidence.
+
 ## v0.13.3 security dependency follow-up (November 18, 2026)
 
 The isolated security candidate upgrades Next.js and matching lint packages from 16.4.1 to 16.4.6 and sets `experimental.agentUpgrade: "security"`. It keeps the prepared app 0.13.3 / APK 0.1.12/code 13 / Model V5.1.0 identities. Browser and Android web exports are regenerated from the upgraded root inputs; no signed APK, OTA publication, release tag or deployment is produced. Older candidate receipts and results retain their original dependencies and do not approve this export. See the [dependency review](../../security/DEPENDENCY_SECURITY.md#november-18-2026-nextjs-1646-security-upgrade) and [dated verification](../../testing/TESTING.md#november-18-2026).

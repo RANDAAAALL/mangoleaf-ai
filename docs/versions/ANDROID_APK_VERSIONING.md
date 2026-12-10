@@ -1,30 +1,30 @@
 # MangoLeaf AI Android APK Versioning Guide
 
-## App updates removal candidate (November 17, 2026)
+The [published v0.13.3 release](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.3) supplies **APK v0.1.12 / code 13** and signed OTA sequence **10** for host code **13**. The current APK has language and private backup in Settings, with Diagnostic logs on Debug/testing builds. New native versions are installed through Android using a compatible same-signer APK. The native host can still stage signed compatible web bundles and apply them at a cold process start. [Published asset verification](history/ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification)
 
-**Prepared candidate:** app/web **0.13.3**, Production APK **0.1.12/code 13**, Debug **0.1.12-dev**, default host bounds **13-13**, unchanged **Model V5.1.0** and bridge/SQLite schema **1/1**. No candidate APK/receipt or OTA assets have been built in this task. Physical checks, full release approval, tags and deployment remain pending.
+<details>
+<summary>Earlier Android preparation bookmarks</summary>
 
-Production Settings now contains language selection and private backup. Debug/testing additionally retains Diagnostic logs. App updates, both update cards and the web-update Restart now control are removed. Old `#settings-updates` history cannot reopen the retired screen. The screen component, its JavaScript update observers and unused translations are removed; website release metadata/downloads and native APK/OTA compatibility methods remain.
-
-Users obtain a newer APK from the official website and install it over the same-signer application. Do not uninstall or clear data for an ordinary update. Native startup/reconnection checks and verified cold-start activation/rollback remain; the current web interface no longer initiates update checks or restart requests.
-
-**Previous release observed November 17, 2026:** GitHub lists [v0.13.2](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.2), published November 10, with APK and OTA assets. Its release notes identify APK 0.1.11/code 12 and Model V5.1.0. This is a metadata observation, not verification of its installed bytes, Vercel deployment, or completion of this new candidate's gates.
-
+<a id="app-updates-removal-candidate-november-17-2026"></a>
 <a id="unreleased-settingsdownload-source-november-10-2026"></a>
+<a id="v510-research-debug-model-november-1-2026"></a>
+<a id="icon-and-apk-download-follow-up-october-24-2026"></a>
 
-The original November 10 preparation and earlier observations are preserved in the [release history](history/ANDROID_APK_HISTORY.md). No earlier result approves this candidate.
+See the [November 17 APK preparation](history/ANDROID_APK_HISTORY.md#apk-v0112code-13-app-updates-removal-candidate-november-17-2026) and the [November 10 Settings and download record](history/ANDROID_APK_HISTORY.md#unreleased-settingsdownload-source-november-10-2026). The archive also holds the [November 1 Debug research setup](history/ANDROID_APK_HISTORY.md#v510-research-debug-model-november-1-2026) and [October 24 branding and download follow-up](history/ANDROID_APK_HISTORY.md#icon-and-apk-download-follow-up-october-24-2026).
+
+</details>
 
 ## Current native identity
 
-| Identity                      | Unpublished source candidate | Source                                      |
-| ----------------------------- | ---------------------------- | ------------------------------------------- |
-| Production APK                | `0.1.12`                     | `versionName` in `android/app/build.gradle` |
-| Debug APK                     | `0.1.12-dev`                 | Native version plus Debug suffix            |
-| Android update number         | `13`                         | `versionCode` in `android/app/build.gradle` |
-| Default compatible host range | `13-13`                      | `tools/android-bundle.mjs`                  |
-| Native bridge / SQLite schema | `1` / `1`                    | Existing compatibility checks               |
-| Shared website / web bundle   | `0.13.3`                     | Root `package.json`                         |
-| Adopted bundled model         | `v5.1.0`                     | Unchanged model assets/constants            |
+| Identity                      | Current checkout | Source                                      |
+| ----------------------------- | ---------------- | ------------------------------------------- |
+| Production APK                | `0.1.12`         | `versionName` in `android/app/build.gradle` |
+| Debug APK                     | `0.1.12-dev`     | Native version plus Debug suffix            |
+| Android update number         | `13`             | `versionCode` in `android/app/build.gradle` |
+| Default compatible host range | `13-13`          | `tools/android-bundle.mjs`                  |
+| Native bridge / SQLite schema | `1` / `1`        | Existing compatibility checks               |
+| Shared website / web bundle   | `0.13.3`         | Root `package.json`                         |
+| Adopted bundled model         | `v5.1.0`         | Unchanged model assets/constants            |
 
 These bounds target the new host 13. Previous installers, receipts and OTA bundles retain their original host bounds. Rebuild with the existing package/signing identity and record the actual installed host separately from the active web-bundle version.
 
@@ -40,7 +40,7 @@ These bounds target the new host 13. Previous installers, receipts and OTA bundl
 
 The APK in a phone's Downloads folder is a fixed installer file. Opening it does not fetch a newer release. Android's **Update** prompt indicates an installation over an existing package; it does not establish that the selected file is newer than the installed version. For a native update, download the current approved APK from the official website or its exact GitHub Release, install it over the existing same-signer app, then check the installed APK version. Do not uninstall or clear app data to update.
 
-Opening the app can check for signed, compatible web-bundle updates; it does not silently install a new native APK. OTA cannot change the native version shown in the footer. Published v0.11.0 uses APK 0.1.7/code 8 and sequence-6 OTA bounds 8-8, so older native hosts need that installer before they can use those assets. A previously downloaded APK does not change when a newer GitHub Release is published. See [Android's versioning rules](https://developer.android.com/studio/publish/versioning).
+Opening the app can check for signed, compatible web-bundle updates; it does not silently install a new native APK. OTA cannot change the native version shown in the footer. For example, the published sequence-10 bundle requires host code 13. Install the matching APK first on an older host. See [Android's versioning rules](https://developer.android.com/studio/publish/versioning).
 
 ## Build in VS Code on Windows
 
@@ -66,12 +66,6 @@ Debug output is `android/app/build/outputs/apk/debug/app-debug.apk`. List device
 
 `android:bundle` stages an isolated static export with Serwist disabled. It normally reads model assets/constants from committed `HEAD`, preserving local V5 experiments. `--working-model` is an explicit research override, not adoption. `build-inputs.json` records the selected source/model/backend identity. Refresh the public offline guideline snapshot only when intended with `bun run android:guidelines`.
 
-### V5.1.0 research Debug model, November 1, 2026
-
-**Historical November 1 comparison; superseded by November 3 adoption.** The maintainer authorized a temporary working-tree `v5.1.0-candidate` model for Debug testing; adopted V4.5.0 and all release gates remain unchanged. Default `android:debug` restages the committed model and must not be used to package this override. Instead run `bun run security:runtime`, `bun run android:bundle --working-model`, then from `android/` run `gradlew.bat testDebugUnitTest lintDebug assembleDebug verifyDebugBundle --no-daemon --max-workers=2`. Confirm the build-input receipt and packaged graph/shard hashes identify the candidate and testing backend before installing. Source/packaging checks do not establish final model accuracy, Keras/browser parity, physical reliability or field performance.
-
-The original V5.1.0 export remains unchanged; the local runtime configuration explicitly sets confidence >=0.70 only, disabled margin/entropy gates and the already-folded temperature. The [trial and exact rollback instructions](../model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md#local-debug-model-and-rollback) preserve V4.5.0 model/configuration/constants/cache together. Rebuild/reinstall Debug after rollback; changing source files alone cannot change an installed APK. Historical data and production resources stay preserved.
-
 ## Production signing and candidate preparation
 
 From the repository root, using the approved external signing setup:
@@ -94,8 +88,8 @@ For local production-artifact testing before upload, use `bun run android:releas
 | Runtime                                    | Local reports/photos                               | Cloud target                 | Upload/recovery                             |
 | ------------------------------------------ | -------------------------------------------------- | ---------------------------- | ------------------------------------------- |
 | Development browser/tunnel, every viewport | Legacy IndexedDB data retained, no scan/History UI | Testing public settings only | No private uploads, diagnostics or recovery |
-| Debug APK                                  | SQLite / private photo files                       | Pinned testing project       | Automatic uploads; explicit code/restore    |
-| Production APK                             | SQLite / private photo files                       | Pinned production project    | Automatic backup; explicit code/restore     |
+| Debug APK                                  | SQLite / private photo files                       | Pinned testing project       | Optional backup after verified code setup   |
+| Production APK                             | SQLite / private photo files                       | Pinned production project    | Optional backup after verified code setup   |
 | Published website, every viewport          | Legacy IndexedDB data retained, no scan/History UI | No private backend work      | Landing/download only                       |
 
 ### Separate testing project
@@ -120,14 +114,14 @@ Existing production/testing resources are deployed; this guide does not authoriz
 
 ### Installed and available APK versions
 
-Production APK footers use `Android APK v0.1.4 / Model v4.5.0`; Debug uses `Android APK v0.1.4-dev / Model v4.5.0` for those installed hosts with the default committed model. The actual bundled model label remains authoritative; no label adopts a research model. Missing/malformed host version names retain the browser-style app/model fallback. The host already supplies `hostVersionName`, so this display change does not add a native API or change host/schema bounds.
+The APK footer shows the installed native `hostVersionName` and the active model. The published Production APK shows `Android APK v0.1.12 / Model v5.1.0` in English. A Debug build from the current checkout with the default model shows `Android APK v0.1.12-dev / Model v5.1.0`. About shows the independently versioned active web bundle. Website footers show the app and model labels. If the APK host version is unavailable or invalid, the footer uses the app/model labels as a fallback.
 
-The website's download page distinguishes the GitHub release tag from the available native APK version. After validating the stable release and exact uploaded `mangoleaf-ai.apk` asset, it accepts an asset **label** such as `Android APK v0.1.4`. The release builder and OTA helper print the label from the verified APK receipt; copy it when publishing. An unlabeled older release remains downloadable without a guessed native version. This is publisher-supplied display metadata, not browser verification of the APK's certificate/manifest and not an installed-version check.
+The website's download page distinguishes the GitHub release tag from the available native APK version. After validating the stable release and exact uploaded `mangoleaf-ai.apk` asset, it accepts an asset **label** such as `Android APK v0.1.12`. The release builder and OTA helper print the label from the verified APK receipt; copy it when publishing. An unlabeled older release remains downloadable without a guessed native version. This is publisher-supplied display metadata, not browser verification of the APK's certificate/manifest and not an installed-version check.
 
 When using GitHub CLI after release approval, its supported `file#label` syntax sets the label without renaming the asset. For example, replacing the tag/path and using the actual version printed by the build:
 
 ```powershell
-gh release upload <approved-tag> ".tools/android-release/apk-<timestamp>/mangoleaf-ai.apk#Android APK v0.1.4"
+gh release upload <approved-tag> ".tools/android-release/apk-<timestamp>/mangoleaf-ai.apk#Android APK v0.1.12"
 ```
 
 The required four release assets remain `mangoleaf-ai.apk`, `web-update.zip`, `update.json` and `update.sig`. On a web-only release, keep the reused APK's native label even when the GitHub/web version changes. Never label a Debug APK as production. See [GitHub's upload-label syntax](https://cli.github.com/manual/gh_release_upload).

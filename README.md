@@ -4,7 +4,7 @@
 MangoLeaf AI
 </h1>
 
-MangoLeaf AI helps identify possible conditions affecting mango leaves and fruit from photos. Built for Android phones, it runs diagnosis on the device and keeps scan History available offline. Treatment guidance is available in English and Cebuano/Bisaya. The companion website explains the app and provides Android installation on phones.
+MangoLeaf AI helps screen mango leaves and fruit from photos. The Android-only APK opens the shared PWA-based interface in Android WebView, runs diagnosis on the device, and keeps scan History available offline. Guidance is available in English and Cebuano/Bisaya. The companion PWA provides project information and Android installation guidance.
 
 ## Walkthrough
 
@@ -24,8 +24,8 @@ https://github.com/user-attachments/assets/725cc328-fce5-46dd-80a3-61efb8c146e9
 - Compress stored photos to WebP with a JPEG fallback.
 - Handle full storage with an explicit dialog and a save retry that reuses the completed prediction.
 - Refresh public treatment guidelines through HTTP and Realtime, and read saved guidance offline. The APK also includes starter guidelines for first use.
-- Protect guidance from older overlapping downloads and changes made in another open browser tab; skip rewriting identical downloaded guidance.
-- Show an English/Bisaya status message when matching guidance is unavailable. The browser needs a successful download before it can read guidance offline.
+- Protect locally saved guidance from out-of-order network updates and skip rewriting identical downloaded guidance.
+- Show an English/Bisaya status message when matching guidance is unavailable. The APK reads starter and saved guidance offline.
 - Keep APK scans/photos local until the user creates a recovery code or connects an existing one. Successful code creation enables automatic backup while the app is open and online, without an extra confirmation checkbox. Save the code outside the phone; restore and merge completed backups on another Android phone. Pause/Resume remains available after setup.
 - Queue deletion of a report's copies in its connected cloud backup, including offline retries. This does not delete copies already restored on another phone; see [backup and deletion behavior](docs/security/SECURITY-AND-SYNC.md).
 - Open an installed Android app from the website, or follow the APK installation guide. Supported browsers show **Open app** when they can confirm the installation.
@@ -34,9 +34,7 @@ https://github.com/user-attachments/assets/725cc328-fce5-46dd-80a3-61efb8c146e9
 
 ## Download and status
 
-Observed on **November 7, 2026**: the production website shows **app v0.13.1 / Model V5.1.0**, and published [v0.13.1](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.1) supplies **APK 0.1.10/code 11**. Its exact downloaded/installed bytes and original signer were verified. Host bounds are **11-11**, Debug remains **0.1.10-dev**, and the adopted model/70% rule are unchanged. See the [Android guide](docs/versions/ANDROID_APK_VERSIONING.md), [model guide](docs/versions/AI_MODEL_VERSIONING.md#current-adopted-model-v510-november-3-2026) and [fresh published-artifact evidence](docs/testing/TESTING.md#november-7-2026-published-production-fresh-qa).
-
-The [official download page](https://mangoleafai.vercel.app/download) was exercised through a fresh phone download/install and installed-app handoff. Sixty fresh physical consistency runs and a 30-minute physical checkpoint completed with overlapping activity; source/own backup copies and read isolation were verified. Safe physical low-space recovery, confirmed mid-transfer interruption and controlled delayed Production replies remain unverified. Fresh-receiver coverage uses a separate native emulator. A recovered emulator startup failure is retained. Publication does not turn these gaps into passes or establish field accuracy. Earlier candidate/release evidence remains in the [release history](docs/versions/history/PWA_RELEASE_HISTORY.md).
+Get the APK from the [official download page](https://mangoleafai.vercel.app/download). Verified on **December 10, 2026**, the [public website](https://mangoleafai.vercel.app/) displays **App v0.13.3 / Model V5.1.0**, and [GitHub release v0.13.3](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.3) supplies **APK v0.1.12 (code 13)**. See the [current release snapshot](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) and [versioned physical test evidence](docs/testing/TESTING.md#november-7-2026-published-production-fresh-qa).
 
 ## Technology
 
@@ -85,7 +83,7 @@ Dependency installation registers Husky hooks. Before a commit, `lint-staged` fo
 
 ### Optional: test the local app on a phone or another computer
 
-Use this option when you want to try the app on another device through a temporary internet link. The app still runs on your development computer, which must stay on with both terminals running. You can skip this section when testing only on the same computer.
+Use this option to test the companion website on another device through a temporary internet link. The development computer must stay on with both terminals running. Use the Debug APK for Android scanner testing.
 
 Install [Cloudflared](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) first. Keep the development server running in one terminal:
 
@@ -109,15 +107,14 @@ The development-origin allowance supports browser requests through the tunnel; i
 
 ### Current model in the repository
 
-**V4.5.0 OE is the adopted repository model**, using confidence >=0.70 only, with margin and entropy rejection disabled. The saved confidence-only reference is not a field-accuracy claim. Production promotion is tracked separately in the [release procedure](docs/versions/PWA_VERSIONING.md#candidate-testing-and-promotion).
+**MobileNetV3-Large V5.1.0 is the adopted and published model.** It uses seven classes and a 70% confidence threshold. The recorded results apply to the evaluation collections documented in the trial report.
 
-- [V4.5.0 report, Outlier Exposure inputs, run guide and saved results](docs/model-training/non-experiment/v4.5.0/TRIAL_v4_5_0.md)
-- [V4.5.0 training notebooks and completed runs](notebooks/non-experiment/v4.5.0/)
-- [V4.3.0 historical report and rollback provenance](docs/model-training/non-experiment/v4.3.0/TRIAL_v4_3_0.md)
+- [V5.1.0 report, training evidence and saved evaluation](docs/model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md)
+- [V5.1.0 training and evaluation notebooks](notebooks/non-experiment/v5.1.0/)
 
 ### Experimental models
 
-These are research records. **V5.0.0 remains experimental and is excluded from this application release; V4.5.0 stays adopted.** Training results, comparisons and their limits belong in the linked reports and [model history](docs/versions/history/AI_MODEL_HISTORY.md#october-19-2026-v500-completed-review-and-local-candidate).
+These research records document experimental models such as V5.0.0. See the reports and [model history](docs/versions/history/AI_MODEL_HISTORY.md#october-19-2026-v500-completed-review-and-local-candidate) for results and limits.
 
 - [V5.0.0 completed training and unsupported-image results review](docs/model-training/experiment/v5.0.0/RESULTS_REVIEW_v5_0_0.md)
 - [All experimental training notebooks](notebooks/experiment/README.md)
@@ -128,6 +125,8 @@ These are research records. **V5.0.0 remains experimental and is excluded from t
 
 ### Older models
 
+- [V4.5.0 former adopted model and rollback evidence](docs/model-training/non-experiment/v4.5.0/TRIAL_v4_5_0.md)
+- [V4.3.0 historical report and rollback provenance](docs/model-training/non-experiment/v4.3.0/TRIAL_v4_3_0.md)
 - [V3 previous application model report](docs/model-training/non-experiment/v3/TRIAL_v3.md)
 - [V2.1 older model report](docs/model-training/non-experiment/v2.1/TRIAL_v2_1.md)
 - [V2 older model report](docs/model-training/non-experiment/v2/TRIAL_v2.md)
@@ -138,7 +137,7 @@ These are research records. **V5.0.0 remains experimental and is excluded from t
 
 - [Setup guide](SETUP.md)
 - [Codebase review guide for a coworker's AI agent](docs/CODEBASE_REVIEW.md)
-- [Architecture](docs/ARCHITECTURE.md)
+- [System architecture and project structure](docs/ARCHITECTURE.md)
 - [Supabase setup, cloud privacy, and recovery](docs/security/SECURITY-AND-SYNC.md)
 - [Performance and optimization notes](docs/PERFORMANCE.md)
 - [October 3 performance review and recommended improvements](docs/PERFORMANCE.md#low-end-device-performance-review-october-3-2026)

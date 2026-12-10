@@ -2,6 +2,16 @@
 
 # AI model history and archived notes
 
+## Application follow-ups retaining V5.1.0 (November 6–17, 2026)
+
+**November 17 application candidate:** app/web **0.13.3 / APK 0.1.12/code 13** removes the Settings update screen and retains adopted **V5.1.0** without changing model assets, classes, preprocessing, folded calibration or the 70% rule. This is not a model release. See the [current app/native candidate](../PWA_VERSIONING.md#current-repository-snapshot); prior dated observations remain historical.
+
+**November 10 application candidate:** unpublished **app/web 0.13.2 / APK 0.1.11/code 12** retains adopted **V5.1.0** without changing model assets, class order, preprocessing, folded calibration or the 70% rule. This is an application/native version-label update, not model retraining or a new model version. See the [current app/native candidate](../PWA_VERSIONING.md#current-repository-snapshot); earlier model metrics and adoption receipts retain their original context.
+
+**Observed November 7, 2026:** published **app/web 0.13.1 / APK 0.1.10/code 11** uses adopted **V5.1.0** with unchanged graph/shards, class mapping, preprocessing, folded calibration and 70% confidence rule. The [published-artifact record](AI_MODEL_HISTORY.md#v510-published-application-observation-november-7-2026) links the exact APK identity and physical evidence. Publication and repeatability do not establish numerical Keras/browser parity, new model accuracy or field validity. The dated preparation and adoption records below retain their original status and pending checks.
+
+**November 6 application follow-up:** unpublished app/web **0.13.1 / APK 0.1.10/code 11** retains the same adopted V5.1.0 graph, shards, class mapping, preprocessing, calibration and 70% rule. This application QA remediation does not create a new model version or change recorded model results. See the [current app/native labels](../PWA_VERSIONING.md#current-repository-snapshot); the dated adoption description below retains its November 3 scope.
+
 ## V5.1.0 published application observation (November 7, 2026)
 
 Published **app/web 0.13.1 / APK 0.1.10/code 11** was observed with the adopted **V5.1.0** model and unchanged 70% confidence rule. The [Android artifact record](ANDROID_APK_HISTORY.md#published-apk-v0110-november-7-2026) identifies the verified published/downloaded/installed APK and matching receipt; the [fresh QA record](../../testing/TESTING.md#november-7-2026-published-production-fresh-qa) retains physical, emulator and website scopes separately. This does not change the November 3 adoption decision, model assets, training/evaluation collections or recorded classification metrics.
@@ -876,3 +886,61 @@ The maintainer explicitly requested a reversible local installation. Copied grap
 The later matched browser run completed 1,990 predictions using the same 995 images and production classifier: V4.5 accepted 95/995 (9.55%) and V5 accepted 45/995 (4.52%). Both used confidence >=0.70 only, canvas resizing and forced-float16 WebGL on the recorded software renderer. V5 rejected 52 additional previously accepted images but newly accepted two dogs; mango accepted correctness remained tied. This supports improved unsupported-image rejection on that pool, not overall field superiority. V5 browser and Colab differ on 20 acceptance decisions; numerical parity remains unverified. [Paired browser evidence](../../model-training/experiment/v5.0.0/artifacts/review/browser-ood-summary.json) preserves the distinct pipeline and denominator.
 
 The maintainer subsequently selected a research-only push: notebooks, result records, figures, tooling and documentation may be committed, while `public/model/`, `src/lib/constants.ts`, `src/sw.ts`, and generated `public/sw.js` remain local overrides. Committed application files retain V4.5 and PWA `0.7.0`; no version bump or adoption follows from publishing research evidence. Shared guidance now distinguishes that committed baseline from the maintainer's uncommitted V5 test. The reusable evaluation template again requires fresh selected input paths and explicit review approval rather than the local collection-specific import kit; the preset and all completed notebook outputs were preserved. Verification did not stage, commit or push files.
+
+## Archived setup and model troubleshooting
+
+The following notes came from the setup guide. They describe specific older Colab and runtime snapshots.
+
+## V4.5.0 Outlier Exposure notebook setup
+
+For the fresh OE experiment, follow the [V4.5.0 Colab guide](../../model-training/non-experiment/v4.5.0/TRIAL_v4_5_0.md). Its clean training and threshold-fitting notebooks use ordinary Colab cells and an explicit package plan; do not install any archived requirements snapshot. Under **Runtime > Change runtime type**, keep **Python 3**, choose a GPU such as **T4**, and select **Runtime Version 2026.04**. Google's [runtime list](https://research.google.com/colaboratory/runtime-version-faq.html) identifies this image as Python 3.12.13 with TensorFlow 2.19.0. If that image is unavailable, use another listed Python 3.11/3.12 runtime. The generic Python 3 label and GPU choice do not set the Python minor version. Check the version printed by setup, follow the package restart instruction, and mount the original account's Drive. Read the printed and resolved paths before starting a run.
+
+The intended first run needs the original labeled mango collection, the separate `mangoleafai_oe_images` training collection, and 500 reserved photos in `mango_ood_test_v4_4_0` after adding 300 to its existing 200. The full OOD inventory must be declared before training and stay separate from OE photos. New outputs remain under the existing `MyDrive/mangoleaf_experiments/v4.5.0/` parent. Finish and seal training before opening threshold fitting; paste the completed run folder name without a leading `/training/`. CSV reviews require replacing the actual CSV, not saving a separate native Google Sheet.
+
+The new notebooks update pip first and explicitly patch seven helper packages that the initial Colab audit found vulnerable. Use a fresh runtime when the template's package plan changes; an old setup receipt intentionally stops. The [dependency-repair instructions](../../model-training/non-experiment/v4.5.0/TRIAL_v4_5_0.md#if-step-2-reports-unresolved-training-dependencies) also cover continuing the older copy that stopped before training. Colab's Recommended image alone does not replace those fixes or establish compatibility; check its actual Python version and run every setup gate.
+
+For the **V5.1.0 fresh fifteen-epoch experiment**, use the [training/evaluation guide](../../model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md). The completed training run contains 2,720 mango photos (1,904/408/408), 2,511 approved OE training photos and 995 reused unsupported reporting photos. It starts new ImageNet weights; V5 reference manifests identify input membership rather than supplying learned weights. Upload the three supplied `reference-inputs` JSON files unchanged. Training requires a compatible GPU runtime; the separate evaluation supports CPU or GPU and uses the completed run's snapshots. Shared training inputs may be read through an explicitly enabled My Drive shortcut, while results are created automatically under the receiving account's own `MyDrive/mangoleaf_v5_1_0_evaluations/`. The supplied completed evaluation receipt now identifies the recorded raw/70% results for 408 mango and 995 unsupported photos. The full original runs stay outside Git; curated source artifacts, three training figures and six evaluation figures are archived independently. Evaluation does not retrain the model; its graph/shards match the current local Debug candidate, so importing these results does not require reinserting model assets.
+
+V5.0.0 completed five fine-tuning epochs and a later 995-photo OOD report. Its [completed review](../../model-training/experiment/v5.0.0/RESULTS_REVIEW_v5_0_0.md) preserves source identities, copied evidence, comparison and limitations. The research-only push does not replace the V4.5 model in committed application files. The earlier failed attempts remain historical evidence.
+
+### V5.0.0 runtime override and V4.5.0 baseline troubleshooting
+
+The release model in prepared app `0.9.0` remains [V4.5.0](../../model-training/non-experiment/v4.5.0/TRIAL_v4_5_0.md). The October 19 maintainer workspace temporarily uses uncommitted `v5.0.0-candidate` files for local testing; these runtime overrides are excluded from the app release. Keep all five matching model files together in `public/model/`. The [local installation receipt](../../model-training/experiment/v5.0.0/artifacts/local_test_installation.json) records that tested override, its original hashes and exact V4.5 backup; it does not change what a fresh checkout loads. Build the release worker from the matching V4.5.0 model, label, and cache identity rather than copying a local V5-generated worker. After an intentional model swap, restart the development server and reload the page; a production preview also needs a rebuild and activated worker. Production promotion remains separate.
+
+## V4.5.0 completed local candidate test (October 12, 2026)
+
+At that time, the five browser assets in `public/model/` temporarily identified `model-v4.5.0-candidate` and used confidence 0.70, margin 0, entropy 0.40. This is historical evidence; the current adopted configuration uses confidence 0.70 only. See the current adoption guide above.
+
+## Local Debug candidate: V5.1.0 (November 1, 2026)
+
+The maintainer authorized a temporary local `v5.1.0-candidate` override in `public/model/`, matching constants and cache identity `mangoleaf-model-cache-v5-1-0-candidate`, for Debug APK testing. Adopted/committed V4.5.0 remains the baseline; no adoption, production build publication, or deployment is implied. V5.1.0 starts a fresh ImageNet model, completes fifteen epochs, and adds 71 mango photos. The later supplied separate evaluation is complete: 396/408 raw correct (97.06%), 390/408 correct accepted (95.59%), and 390/400 accepted-only accuracy (97.50%). The reused unsupported set had 193/995 false acceptances (19.40%). Numerical browser parity, physical-device validation and adoption remain pending. See the [complete V5.1.0 trial and workflow](../../model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md).
+
+The original graph/shards are copied without learned changes. Derived local runtime metadata explicitly declares confidence >=0.70 only, margin/entropy disabled, and the already-folded temperature; the original training export remains unchanged in its archive. An exact V4.5.0 rollback kit is retained under ignored `.tools/model-backups/v4.5.0-before-v5.1.0-20261101/`. The [rollback procedure](../../model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md#local-debug-model-and-rollback) restores model/configuration, labels and worker cache together without changing History/photos.
+
+Use `bun run android:bundle --working-model` for this research Debug candidate, then assemble/verify Debug through Gradle. Default `android:bundle` and `android:debug` deliberately select committed V4.5.0 and can replace research staging. The application version is independent of this candidate model label. Final accuracy/OOD, numerical export parity, applicable reliability, and physical-device evidence must remain distinct from build/asset checks.
+
+## Local candidate test: V5.0.0 (October 19, 2026)
+
+**October 24 status:** the maintainer ended the local V5 runtime experiment and restored actual weights, model configuration and constants from committed adopted V4.5.0. The browser worker again uses `mangoleaf-model-cache-v4-5-0` and retires the V5 model runtime cache. The normal production build regenerates `public/sw.js`; no manual worker edit is used. Existing History/photos, including V5-labeled reports, remain intact; duplicate reuse still requires an exact active-model match.
+
+V5 notebooks, frozen artifacts, original ledgers and scientific results remain preserved under the experiment folders. An ignored byte-hashed backup retains the previous local runtime for rollback; it is not an active installation or model adoption. See the [October 24 history](AI_MODEL_HISTORY.md#local-v5-runtime-ended-october-24-2026), [comparison and earlier rollback procedure](../../model-training/experiment/v5.0.0/RESULTS_REVIEW_v5_0_0.md), and [original local test hashes](../../model-training/experiment/v5.0.0/artifacts/local_test_installation.json). Earlier V5 test hashes describe that historical candidate.
+
+## V4.5.0 release snapshot after the October 24 restore
+
+**Historical release snapshot from before V5.1.0 adoption on November 3.** The table and candidate notices below preserve their earlier scope.
+
+Published app v0.10.0 and the unpublished v0.10.1 patch retain adopted V4.5.0. The October 24 restore ended the earlier V5.0.0 override; the separately authorized November 1 local V5.1.0 Debug override is described above. Default committed-model Android bundles still select V4.5.0. Phone websites remain landing/download-only; the Android APK and isolated compatibility harness perform diagnosis. Earlier [v0.9.0 preparation](PWA_RELEASE_HISTORY.md#v090-android-and-cloud-recovery-candidate-october-23-2026) and [v0.8.0 preparation](PWA_RELEASE_HISTORY.md#v080-square-camera-prepared-release-october-19-2026) retain their dated evidence.
+
+| Item                 | Recorded value                                                    |
+| -------------------- | ----------------------------------------------------------------- |
+| Adopted model label  | `v4.5.0`                                                          |
+| Asset identity       | `model-v4.5.0`                                                    |
+| Baseline files       | `public/model/` in committed source; backup for local rollback    |
+| Classification scope | Seven mango leaf/fruit classes                                    |
+| Acceptance rule      | Raw confidence at least `0.70`; margin and entropy gates disabled |
+| Model cache identity | `mangoleaf-model-cache-v4-5-0`                                    |
+
+- **Adopted** means selected in repository source. It does not establish production deployment or field accuracy.
+- Use the [V4.5.0 trial report](../../model-training/non-experiment/v4.5.0/TRIAL_v4_5_0.md) for dataset details, accuracy measures, and their limitations. Its [adoption receipt](../../model-training/non-experiment/v4.5.0/artifacts/adoption_20261016.json) identifies the adopted files.
+- V5.1.0 completed fresh fifteen-epoch training and export. Its [original training artifacts and figures](../../model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md#preserved-figures-and-artifacts) preserve actual evidence. The later completed evaluation adds six original result figures and separate score/receipt/table evidence; its graph and weight shards match the already tested local candidate, so no runtime reinsertion is required.
+- V5.0.0 completed five fine-tuning epochs and a separate 995-photo OOD report after the earlier failed attempts. Its [review](../../model-training/experiment/v5.0.0/RESULTS_REVIEW_v5_0_0.md) distinguishes the saved measurements, local browser checks, and remaining adoption/device/field checks.

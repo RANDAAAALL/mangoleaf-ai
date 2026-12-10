@@ -1,35 +1,30 @@
 # MangoLeaf AI PWA Versioning Guide
 
-## Security dependency follow-up (November 18, 2026)
+## Current repository snapshot
 
-The isolated upgrade candidate pins Next.js and `eslint-config-next` to 16.4.6 and selects `experimental.agentUpgrade: "security"`. Existing app 0.13.3 / APK 0.1.12/code 13 / Model V5.1.0 labels are preserved. Earlier build, browser and R03 results do not verify these changed dependency inputs. Rebuild affected browser/Android exports and release artifacts; no existing APK, OTA package, tag or deployed release is changed by this source upgrade. See the [security review](../security/DEPENDENCY_SECURITY.md#november-18-2026-nextjs-1646-security-upgrade) for scope and verification.
+| Item                     | Verified identity                                          |
+| ------------------------ | ---------------------------------------------------------- |
+| Shared app/web bundle    | `0.13.3` in the checkout                                   |
+| Public website           | `App v0.13.3` / Model V5.1.0 observed on December 10, 2026 |
+| Published Production APK | `v0.1.12` / code `13`                                      |
+| Debug build label        | `0.1.12-dev` / code `13` in the checkout                   |
+| OTA                      | Published sequence `10`, compatible with host code `13`    |
+| Bridge / SQLite schema   | `1` / `1`                                                  |
+| Adopted model            | MobileNetV3-Large V5.1.0, 70% confidence rule              |
 
-## App updates removal candidate (November 17, 2026)
+[GitHub release v0.13.3](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.3) lists the official APK and signed OTA assets. The [public website](https://mangoleafai.vercel.app/) is the companion PWA. Users install and update the Android APK through Android's package installer. Current APK Settings keeps language and private backup, plus Diagnostic logs in Debug. Native signed web-bundle checks remain available on compatible Production builds. See the [published artifact record](history/ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification) for exact hashes and verification scope.
 
-**Prepared candidate:** app/web **0.13.3**, Production APK **0.1.12/code 13**, Debug **0.1.12-dev**, default host bounds **13-13**, unchanged **Model V5.1.0** and bridge/SQLite schema **1/1**. No candidate APK/receipt or OTA assets have been built in this task. Physical checks, full release approval, tags and deployment remain pending.
+<details>
+<summary>Earlier release preparation bookmarks</summary>
 
-Production Settings now contains language selection and private backup. Debug/testing additionally retains Diagnostic logs. App updates, both update cards and the web-update Restart now control are removed. Old `#settings-updates` history cannot reopen the retired screen. The screen component, its JavaScript update observers and unused translations are removed; website release metadata/downloads and native APK/OTA compatibility methods remain.
-
-Users obtain a newer APK from the official website and install it over the same-signer application. Do not uninstall or clear data for an ordinary update. Native startup/reconnection checks and verified cold-start activation/rollback remain; the current web interface no longer initiates update checks or restart requests.
-
-**Previous release observed November 17, 2026:** GitHub lists [v0.13.2](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.2), published November 10, with APK and OTA assets. Its release notes identify APK 0.1.11/code 12 and Model V5.1.0. This is a metadata observation, not verification of its installed bytes, Vercel deployment, or completion of this new candidate's gates.
-
+<a id="security-dependency-follow-up-november-18-2026"></a>
+<a id="app-updates-removal-candidate-november-17-2026"></a>
 <a id="unreleased-settingsdownload-source-november-10-2026"></a>
 <a id="published-observation-november-7-2026"></a>
 
-The original November 10 preparation and earlier observations are preserved in the [release history](history/PWA_RELEASE_HISTORY.md). No earlier result approves this candidate.
+See the [November 18 dependency change](history/PWA_RELEASE_HISTORY.md#v0133-security-dependency-follow-up-november-18-2026), [November 17 Settings changes](history/PWA_RELEASE_HISTORY.md#v0133-app-updates-removal-candidate-november-17-2026), and [earlier preparation and observations](history/PWA_RELEASE_HISTORY.md).
 
-## Current repository snapshot
-
-| Item                          | Unpublished candidate                   |
-| ----------------------------- | --------------------------------------- |
-| App/web bundle                | `0.13.3`, root `package.json`           |
-| Production / Debug APK        | `0.1.12` / `0.1.12-dev`, code `13`      |
-| Default host bounds           | `13-13`                                 |
-| Native bridge / SQLite schema | `1` / `1`, unchanged                    |
-| Adopted model                 | `v5.1.0`, unchanged assets and 70% rule |
-| APK / receipt / OTA assets    | Not built for this candidate            |
-| Physical / release approval   | Pending for these exact inputs          |
+</details>
 
 ## Version labels and release rules
 
@@ -94,7 +89,7 @@ When adopting a different model, follow the [model adoption checklist](AI_MODEL_
 - [Full release index and historical status](history/PWA_RELEASE_HISTORY.md#app-releases)
 - [Chronological release records](history/PWA_RELEASE_HISTORY.md#release-timeline)
 - [Historical v0.9.0 Android and cloud recovery preparation](history/PWA_RELEASE_HISTORY.md#v090-android-and-cloud-recovery-candidate-october-23-2026)
-- [Latest recorded handoff: October 18, 2026](history/PWA_RELEASE_HISTORY.md#october-18-2026-v070-scanner-follow-up-and-branch-handoff)
+- [Historical handoff: October 18, 2026](history/PWA_RELEASE_HISTORY.md#october-18-2026-v070-scanner-follow-up-and-branch-handoff)
 
 Historical records retain their original dates, measurements, and status. Use them as evidence for those builds, not as confirmation of today's production state.
 
