@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="mangoleaf-architecture-title mangoleaf-architecture-desc" id="mangoleaf-architecture-root">
+    <title id="mangoleaf-architecture-title">MangoLeaf AI system overview</title>
+    <desc id="mangoleaf-architecture-desc">The companion website provides Android installation, the APK runs V6.0.0 locally with seven mango classes and Unknown and stores scans on the phone, and independent public guidance and optional private backup flows connect to Supabase.</desc>
+    <defs>
+      <style>#mangoleaf-architecture-root { color: #222; font-family: Arial, Helvetica, sans-serif; }
+      #mangoleaf-architecture-root .diagram-container { width: 100%; overflow-x: auto; }
+      #mangoleaf-architecture-root .heading { font: 700 34px Arial, Helvetica, sans-serif; fill: #111; }
+      #mangoleaf-architecture-root .zone-label, #mangoleaf-architecture-root .tag, #mangoleaf-architecture-root .edge-label { font: 700 12px Arial, Helvetica, sans-serif; letter-spacing: 1.15px; fill: #424242; }
+      #mangoleaf-architecture-root .node-name { font: 700 20px Arial, Helvetica, sans-serif; fill: #181818; }
+      #mangoleaf-architecture-root .sub { font: 15px Arial, Helvetica, sans-serif; fill: #363636; }
+      #mangoleaf-architecture-root .light { fill: #fff; }
+      #mangoleaf-architecture-root .tag.light { fill: #e8e8e8; }
+      #mangoleaf-architecture-root .edge-label { font-size: 11px; letter-spacing: .65px; }
+      #mangoleaf-architecture-root .legend-label { font: 15px Arial, Helvetica, sans-serif; fill: #303030; }
+      @media print {
+#mangoleaf-architecture-root .diagram-container { overflow-x: visible; }
+}</style>
+      <marker id="mangoleaf-architecture-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+        <path d="M0 0 L10 5 L0 10 Z" fill="#303030"/>
+      </marker>
+    </defs>
+
+    <rect width="1280" height="720" fill="#fff"/>
+    <text x="36" y="73" class="heading">MangoLeaf AI system overview</text>
+    <line x1="36" y1="100" x2="1244" y2="100" stroke="#bcbcbc"/>
+
+    <!-- Boundaries -->
+    <rect x="36" y="132" width="288" height="496" rx="8" fill="#f7f7f7" stroke="#767676" stroke-dasharray="5 4"/>
+    <rect x="392" y="132" width="496" height="496" rx="8" fill="#f5f5f5" stroke="#767676" stroke-dasharray="5 4"/>
+    <rect x="956" y="132" width="288" height="496" rx="8" fill="#f7f7f7" stroke="#767676" stroke-dasharray="5 4"/>
+    <text x="60" y="158" class="zone-label">WEBSITE AND RELEASES</text>
+    <text x="416" y="158" class="zone-label">ANDROID PHONE</text>
+    <text x="980" y="158" class="zone-label">SUPABASE SERVICES</text>
+
+    <!-- Connectors -->
+    <g fill="none" stroke="#303030" stroke-width="1.8" marker-end="url(#mangoleaf-architecture-arrow)">
+      <line x1="300" y1="308" x2="432" y2="308"/>
+      <line x1="640" y1="232" x2="640" y2="268"/>
+      <line x1="640" y1="384" x2="640" y2="468"/>
+    </g>
+    <g fill="none" stroke="#484848" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mangoleaf-architecture-arrow)">
+      <line x1="180" y1="468" x2="180" y2="372"/>
+      <path d="M300 526 H348 Q356 526 356 518 V356 Q356 348 364 348 H432"/>
+      <line x1="980" y1="328" x2="848" y2="328"/>
+      <line x1="848" y1="504" x2="980" y2="504"/>
+      <line x1="980" y1="548" x2="848" y2="548"/>
+    </g>
+
+    <!-- Connector labels -->
+    <g fill="#fff">
+      <rect x="320" y="280" width="92" height="20" rx="2"/>
+      <rect x="194" y="408" width="88" height="24" rx="2"/>
+      <rect x="366" y="420" width="100" height="24" rx="2"/>
+      <rect x="656" y="412" width="112" height="24" rx="2"/>
+      <rect x="864" y="300" width="100" height="20" rx="2"/>
+      <rect x="874" y="476" width="80" height="20" rx="2"/>
+      <rect x="872" y="556" width="84" height="20" rx="2"/>
+    </g>
+    <g class="edge-label" text-anchor="middle">
+      <text x="366" y="294">INSTALL APK</text>
+      <text x="238" y="424">APK ASSET</text>
+      <text x="416" y="436">SIGNED OTA</text>
+      <text x="712" y="428">SAVE ON PHONE</text>
+      <text x="914" y="314">GUIDELINES</text>
+      <text x="914" y="490">BACKUP</text>
+      <text x="914" y="570">RESTORE</text>
+    </g>
+
+    <!-- Delivery -->
+    <g>
+      <rect x="60" y="260" width="240" height="112" rx="6" fill="#fff" stroke="#4a4a4a"/>
+      <text x="76" y="284" class="tag">BROWSER</text>
+      <text x="76" y="313" class="node-name">Companion PWA</text>
+      <text x="76" y="339" class="sub">Home, About and Android</text>
+      <text x="76" y="359" class="sub">installation guidance</text>
+    </g>
+    <g>
+      <rect x="60" y="468" width="240" height="116" rx="6" fill="#fff" stroke="#4a4a4a"/>
+      <text x="76" y="492" class="tag">RELEASE DELIVERY</text>
+      <text x="76" y="521" class="node-name">GitHub Releases</text>
+      <text x="76" y="547" class="sub">Signed Android installer</text>
+      <text x="76" y="567" class="sub">Signed OTA web bundle</text>
+    </g>
+
+    <!-- Device -->
+    <g>
+      <rect x="496" y="184" width="288" height="48" rx="6" fill="#fff" stroke="#4a4a4a"/>
+      <text x="640" y="215" text-anchor="middle" class="node-name">Camera or photo gallery</text>
+    </g>
+    <g>
+      <rect x="432" y="268" width="416" height="116" rx="6" fill="#111"/>
+      <text x="452" y="292" class="tag light">ANDROID APK · JAVA HOST</text>
+      <text x="452" y="321" class="node-name light">Android WebView scanner</text>
+      <text x="452" y="348" class="sub light">Seven mango classes plus Unknown</text>
+      <text x="452" y="370" class="sub light">TensorFlow.js · MobileNetV3-Large V6.0.0</text>
+    </g>
+    <g>
+      <rect x="432" y="468" width="416" height="116" rx="6" fill="#fff" stroke="#4a4a4a"/>
+      <text x="452" y="492" class="tag">NATIVE BRIDGE</text>
+      <text x="452" y="521" class="node-name">SQLite and private photo files</text>
+      <text x="452" y="547" class="sub">Local scan History and saved guidance</text>
+      <text x="452" y="567" class="sub">Available offline</text>
+    </g>
+
+    <!-- Cloud -->
+    <g>
+      <rect x="980" y="268" width="240" height="116" rx="6" fill="#fff" stroke="#4a4a4a"/>
+      <text x="996" y="292" class="tag">PUBLIC</text>
+      <text x="996" y="321" class="node-name">Treatment guidance</text>
+      <text x="996" y="347" class="sub">HTTP and Realtime</text>
+      <text x="996" y="367" class="sub">Independent of backup</text>
+    </g>
+    <g>
+      <rect x="980" y="468" width="240" height="116" rx="6" fill="#fff" stroke="#4a4a4a"/>
+      <text x="996" y="492" class="tag">OPTIONAL · OWNER-VERIFIED</text>
+      <text x="996" y="521" class="node-name">Private cloud backup</text>
+      <text x="996" y="547" class="sub">Recovery code · Auth and RLS</text>
+      <text x="996" y="567" class="sub">Production and test separation</text>
+    </g>
+
+    <!-- Legend -->
+    <line x1="36" y1="648" x2="1244" y2="648" stroke="#bcbcbc"/>
+    <line x1="48" y1="676" x2="80" y2="676" stroke="#303030" stroke-width="1.8" marker-end="url(#mangoleaf-architecture-arrow)"/>
+    <text x="92" y="681" class="legend-label">Installation or local scan flow</text>
+    <line x1="408" y1="676" x2="440" y2="676" stroke="#484848" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#mangoleaf-architecture-arrow)"/>
+    <text x="452" y="681" class="legend-label">Online release or cloud transfer</text>
+  </svg>

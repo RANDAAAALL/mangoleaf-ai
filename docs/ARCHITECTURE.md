@@ -4,9 +4,11 @@
 
 MangoLeaf AI has two delivery targets built from a shared React and TypeScript codebase. The companion PWA serves Home, About, and Android installation guidance in production and development browsers. The Android-only APK packages the PWA-based scanner interface and opens it in Android WebView through a native Java host. The packaged interface, model, and starter guidelines support offline use after installation.
 
-The Android app runs MobileNetV3-Large **V5.1.0** with TensorFlow.js. It saves scan reports and guidelines in SQLite and keeps photos in private app files. Public guidance and optional authenticated backup use separate Supabase flows. The [release snapshot](versions/PWA_VERSIONING.md#current-repository-snapshot) identifies the app, APK, and model versions.
+The diagram shows the **repository model, MobileNetV3-Large V6.0.0**. TensorFlow.js runs inference on the phone. A scan can finish offline. SQLite stores reports and guidelines, and private app files hold photos. Public guidance and optional private backup use separate Supabase flows.
 
-![MangoLeaf AI system overview showing the companion PWA, Android WebView with on-device V5.1.0 inference, local storage, public guidelines, and optional private backup](../public/images/mangoleaf-architecture.svg)
+![MangoLeaf AI system overview showing Android WebView running V6.0.0 locally, the companion website, SQLite, private photos, public guidance and optional backup](diagrams/mangoleaf-architecture-v6-0-0.svg)
+
+The [published APK 0.1.12](versions/PWA_VERSIONING.md#current-repository-snapshot) still uses [V5.1.0](diagrams/mangoleaf-architecture-v5-1-0.svg). Installing that APK does not install the new model.
 
 ## Application layers
 
@@ -42,13 +44,27 @@ The download page validates the public release tag and expected APK asset. It sh
 
 ### Presentation helpers
 
-Shared translations provide English and Bisaya for browser and Android interfaces. The UI presents the seven supported outcomes as five disease classes, Healthy Leaf, and Healthy Fruit. An uncertain prediction has a separate message. Guidance availability is checked for each language independently.
+Shared translations provide English and Bisaya for browser and Android interfaces. The UI presents the seven supported outcomes as five disease classes, Healthy Leaf, and Healthy Fruit. Unknown is an eighth model output that triggers a rejection. It has no treatment page. Guidance availability is checked for each language independently.
 
 ### On-device AI pipeline
 
 The APK includes the TensorFlow.js graph, three binary weight shards, and model configuration under [public/model](../public/model/). [Classifier](../src/lib/classifier.ts) loads and warms the graph locally in WebView. It prepares a 224 × 224 RGB input using the model's expected pixel range and built-in rescaling, then selects the highest calibrated class score.
 
-The active bundle uses MobileNetV3-Large **V5.1.0**, folded temperature scaling, and a **70%** acceptance threshold. Lower scores produce **Uncertain / Unrecognized**. Margin and entropy checks are disabled. The app compares the underlying confidence and formats it separately for display. The notebook evaluation and its evidence limits are documented in the [V5.1.0 trial](model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md).
+The [published V5.1.0 baseline](model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md) has seven outputs and uses a 70% cutoff. The following rules describe the adopted repository model.
+
+The [adopted V6.0.0 model](model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md) keeps the seven mango classes in their original order. The eighth output is Unknown. The [decision rule](../src/lib/model-policy.ts) uses the highest unrounded score. If Unknown wins, the app never substitutes a lower-ranked mango class.
+
+| Highest-scoring class | Score         | Result in Recent scans, History and Details                    |
+| --------------------- | ------------- | -------------------------------------------------------------- |
+| Any mango class       | 85% or higher | Accept the class and display its score                         |
+| Unknown               | 85% or higher | Reject and display **Not A Mango Class** without a percentage  |
+| Any class             | Below 85%     | Reject and display **Uncertain / Unrecognized** with the score |
+
+Both rejection paths save the existing uncertain label and raw winning score. The [badge](../src/lib/scan-badge.ts) uses the saved model version and score to distinguish them. Both badges use the same gray style. Only fresh Debug results show all eight class probabilities.
+
+Resubmitting a photo saved under `v6.0.0-experiment` or V5.1.0 triggers fresh inference under `v6.0.0`. Earlier reports stay readable.
+
+The model's class list travels with the staged constants. Initialization checks available configuration against that list and the decision rule. It checks the output count and probabilities during warmup and prediction. The graph already includes temperature scaling. The [Debug build instructions](versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) distinguish working files from the committed model.
 
 #### Diagnosis recovery
 
@@ -62,7 +78,15 @@ Storage-full recovery can hold the completed result in memory while the user fre
 
 ### Scan-card photo display
 
-History lists read metadata and validated private photo references. Mounted cards and details request their photos through the native private photo handler. Missing files retain their metadata and show a placeholder. Backup hydrates only reports it is processing, and historical cloud URLs are excluded from the display path. Report, guideline, and compatibility notifications are scoped so a guidance refresh does not start History or backup work.
+In the checkout candidate, [useScanPage](../src/hooks/useScanPage.ts) requests one view at a time. [ReportHistory](../android/app/src/main/java/com/mangoleaf/ai/ReportHistory.java) orders visible records by newest update and breaks ties by ID. Below 768 CSS pixels, Home requests one scan and History requests four per page. Wider layouts request four and six respectively. SQLite applies search and category filters before limiting the page. Counts cover the whole search and each category. Selection mode can request matching IDs across pages. After save, restore or deletion, the view refreshes and an invalid page moves to the last available page.
+
+During a History page turn, the WebView keeps the displayed cards, counts and page number together until the requested SQLite page arrives. History ignores additional page taps until that read finishes. A different screen, search or category starts its own query and cannot display the old query's preview. Only the current reply can adjust the page after deletion. A failed read offers Retry for the requested page.
+
+[ScanHistoryList](../src/components/scan/scan-history-list.tsx) keeps the confirmation dialog busy through both the local delete and the replacement page read. The confirmed IDs stay fixed. A successful write starts a fresh request with the same search, category and page size. An identical native page read already in progress can be shared. The old page stays behind the dialog until the current request finishes, including any adjustment after the last page disappears. A failed write keeps the selection available for retry. A failed read after a successful write offers only a page reload. Cloud deletion retries run separately.
+
+SQLite schema 2 adds a lowercase disease name and a partial index for visible reports. The in-place upgrade reads existing report JSON in batches of 128 within one transaction. Hidden rows remain hidden. The upgrade preserves original report JSON, private photos, deletion records, settings and backup ownership. The separate backup and restore paths still have access to all eligible reports, regardless of the displayed page. No hosted migration is needed.
+
+History pages carry metadata and validated private photo references. Mounted cards and details request their photos through the native private photo handler. Missing files retain their metadata and show a placeholder. Backup hydrates only reports it is processing, and historical cloud URLs are excluded from the display path. Report, guideline, and compatibility notifications are scoped so a guidance refresh does not start History or backup work.
 
 ### Synchronization
 
@@ -82,17 +106,17 @@ The production website uses a manifest and Serwist for eligible static assets. I
 
 ### Static assets
 
-`public/model/` holds the active model files. `public/images/` contains display assets and the current architecture SVG. Generated exports and service-worker outputs come from the normal build commands.
+`public/model/` holds the active model files. `public/images/` contains application icons. Generated exports and service-worker outputs come from the normal build commands.
 
 <a id="earlier-system-diagrams"></a>
 
-Earlier figures remain in [docs/diagrams](diagrams/). The [V4.5.0 overview](diagrams/system-overview.svg) has an editable [Mermaid source](diagrams/system-overview.mmd). The [legacy browser cloud-sync diagram](diagrams/legacy-cloud-sync.svg) depicts the earlier storage design.
+[docs/diagrams](diagrams/) holds the [current system overview](diagrams/mangoleaf-architecture-v6-0-0.svg) and earlier diagrams. The overview is a documentation asset and stays outside the website export and APK bundle. The [V4.5.0 overview](diagrams/system-overview.svg) has an editable [Mermaid source](diagrams/system-overview.mmd). The [legacy browser cloud-sync diagram](diagrams/legacy-cloud-sync.svg) depicts the earlier storage design.
 
 ## Data flow for a scan
 
 1. The user takes a photo or selects one already on the phone, then reviews it.
 2. The app checks for an eligible exact-file match and offers to reopen the saved result if available.
-3. For a new diagnosis, TensorFlow.js runs V5.1.0 in WebView. The app chooses a supported label or an uncertain result, then looks up available local guidance.
+3. TensorFlow.js runs the packaged model in WebView. The app looks up local guidance for an accepted condition. A rejected scan offers retake guidance.
 4. The native bridge saves the report to SQLite and the photo to a private file. The app shows the result and History can read the committed record.
 5. Eligible reports can be copied to private backup after verified setup while the app is active and connected. Public guidance refreshes independently.
 
@@ -110,7 +134,7 @@ The scanner test harness exists only in isolated builds. Website cases exercise 
 
 ## Test and release boundaries
 
-The [current release snapshot](versions/PWA_VERSIONING.md#current-repository-snapshot) separates the checkout, published APK, and observed website. [Dated Android checks](testing/ANDROID_TESTING.md) retain their exact build and evidence. The 408-image and unsupported-image results come from the archived V5.1.0 model evaluation. They do not measure every APK, phone, or field condition.
+The [current release snapshot](versions/PWA_VERSIONING.md#current-repository-snapshot) separates the checkout, published APK, and observed website. [Dated Android checks](testing/ANDROID_TESTING.md) retain their exact build and evidence. The V5.1.0 and V6.0.0 trials report separate results for the same 408 mango and 995 unsupported photos. They do not measure every APK, phone, or field condition.
 
 ## Project structure
 
@@ -124,7 +148,7 @@ The [current release snapshot](versions/PWA_VERSIONING.md#current-repository-sna
 | [src/hooks](../src/hooks/)                                                                                                                                                                           | Camera, settings navigation, connectivity, diagnostics, and storage observation                                  |
 | [src/lib](../src/lib/)                                                                                                                                                                               | Classifier, native bridge and storage adapters, backup and guidance services, and translations                   |
 | [src/sw.ts](../src/sw.ts) and [public/sw.js](../public/sw.js)                                                                                                                                        | Website service-worker source and generated output                                                               |
-| [public/model](../public/model/) and [public/images](../public/images/)                                                                                                                              | Adopted V5.1.0 TensorFlow.js bundle, icons, and the current system overview                                      |
+| [public/model](../public/model/) and [public/images](../public/images/)                                                                                                                              | Adopted TensorFlow.js bundle and application icons                                                               |
 | [android/app/src/main](../android/app/src/main/)                                                                                                                                                     | Java WebView host, Android resources, SQLite and private photo files, network monitoring, and native update code |
 | [android](../android/)                                                                                                                                                                               | Gradle project, Android build settings, and [offline starter guidance](../android/starter-guidelines.json)       |
 | [supabase/functions](../supabase/functions/) and [supabase/sql](../supabase/sql/)                                                                                                                    | Backup provisioning function and reviewed schema, policy, and verification scripts                               |
@@ -133,13 +157,14 @@ The [current release snapshot](versions/PWA_VERSIONING.md#current-repository-sna
 
 ### Documentation and research
 
-| Path                                                                              | Responsibility                                                                                                                               |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| [docs/testing](testing/) and [docs/PERFORMANCE.md](PERFORMANCE.md)                | Test procedures, device checklists, dated validation and performance evidence                                                                |
-| [docs/security](security/) and [docs/treatment-guidelines](treatment-guidelines/) | Dependency and cloud security records, treatment literature, and bilingual guidance reviews                                                  |
-| [docs/versions](versions/) and [docs/versions/history](versions/history/)         | Current version rules and dated website, APK, and model records                                                                              |
-| [docs/model-training](model-training/) and [notebooks](../notebooks/)             | Model trials, evaluation evidence, reproducible notebooks, and research workflows. Both use `experiment/` and `non-experiment/` directories. |
-| [docs/diagrams](diagrams/)                                                        | Earlier system diagrams and editable Mermaid source                                                                                          |
+| Path                                                                              | Responsibility                                                                                                                                               |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [docs/testing](testing/) and [docs/PERFORMANCE.md](PERFORMANCE.md)                | Test procedures, device checklists, dated validation and performance evidence                                                                                |
+| [docs/security](security/) and [docs/treatment-guidelines](treatment-guidelines/) | Dependency and cloud security records, treatment literature, and bilingual guidance reviews                                                                  |
+| [docs/versions](versions/) and [docs/versions/history](versions/history/)         | Current version rules and dated website, APK, and model records                                                                                              |
+| [V6.0.0 notebooks](../notebooks/non-experiment/v6.0.0/)                           | [Adopted model and evaluation](model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md) with preserved run outputs, adoption receipt and rollback instructions. |
+| [docs/model-training](model-training/) and [notebooks](../notebooks/)             | Model trials, evaluation evidence, reproducible notebooks, and research workflows. Both use `experiment/` and `non-experiment/` directories.                 |
+| [docs/diagrams](diagrams/)                                                        | Current system overview, historical diagrams and editable Mermaid source                                                                                     |
 
 See [local generated folders](testing/TESTING.md#local-generated-folders) for build and test outputs.
 
