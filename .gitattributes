@@ -18,3 +18,8 @@ docs/model-training/experiment/v4.4.0/artifacts/training/converter-runtime-snaps
 public/model/** -text
 notebooks/non-experiment/v5.1.0/** -text
 docs/model-training/non-experiment/v5.1.0/artifacts/** -text
+
+# Preserve the V6 notebooks, references, receipts and figures byte-for-byte.
+notebooks/non-experiment/v6.0.0/** -text
+docs/model-training/non-experiment/v6.0.0/artifacts/** -text
+docs/model-training/non-experiment/v6.0.0/figures/** -text

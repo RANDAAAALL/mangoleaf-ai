@@ -1,0 +1,167 @@
+{
+  "reviewed": "2026-12-14",
+  "scope": "Local experimental Debug APK. No release, physical device test or field validation.",
+  "apk": {
+    "format": 1,
+    "status": "local-unpublished-candidate",
+    "variant": "debug",
+    "applicationId": "com.mangoleaf.ai.debug",
+    "nativeVersionName": "0.1.13-dev",
+    "nativeVersionCode": 14,
+    "bridgeVersion": 1,
+    "schemaVersion": 2,
+    "bundleVersion": "0.13.4",
+    "bundledSequence": 1,
+    "sourceCommit": "76759e4be44b187c06e16bbd3b230b757a97126f",
+    "inputFingerprint": "c771945df1e49fa49dd478ce9f01279f1f360f7b514cf1ad799bd4a5978a3bc7",
+    "workingTreeCandidate": true,
+    "modelSource": "working-tree-explicit",
+    "modelVersion": "model-v6.0.0-experiment",
+    "modelIdentity": "687cc6eca6941af6039c01ca7ab7cb4f5c088a9a07af764c3aa390d512632e5d",
+    "cloudEnvironment": "testing",
+    "packagedWebFiles": 81,
+    "descriptorSha256": "3983158a6d9016cdaff201ff751a0c9c6351c8307639c4082db38f5035ebdb6b",
+    "apkSha256": "39882a05435e210678137400552bc278f28d0b66cfeb3fecefb3795e6c53a3db",
+    "apkBytes": 18969246,
+    "ota": null
+  },
+  "modelFiles": {
+    "group1-shard1of3.bin": "8c43373b0f771273256c2b3863f2cee731412f4cee3b5d68102e08557a9e0bde",
+    "group1-shard2of3.bin": "f906aeea6c6d6d1481309718e40802179b0d11414fcfc5057e12f56730b9f637",
+    "group1-shard3of3.bin": "3a3640e98d82a596ef63827946dee8ac32889bedc14b4d9acb85ec03f644df33",
+    "model.json": "0a2596b700e08d451b48249344c78f98fed77933a467b9badd03bc5e91ddb6a4",
+    "model_config.json": "280b09c1fbddaf3831654c9a6bf507dab9988597eea1e959de5d6c0a210d891b"
+  },
+  "runtimeConfig": "Original export metadata plus the version label, class order, policy, temperature, training and evaluation identifiers. The graph and all shards are byte-identical to the export.",
+  "browser": {
+    "chromium": "153.0.8010.12",
+    "tfjs": "4.22.0",
+    "backend": "webgl",
+    "float32Enabled": false,
+    "fixtureSha256": "e494e55222e3563a4f5a45c28fefabf68906cd8230de17483d054d3e8baeb5cd",
+    "graphSha256": "0a2596b700e08d451b48249344c78f98fed77933a467b9badd03bc5e91ddb6a4",
+    "maxAbsoluteDifference": 0.011380612850189209,
+    "examples": [
+      {
+        "index": 0,
+        "keras": [
+          "unknown",
+          "unknown"
+        ],
+        "browser": [
+          "unknown",
+          "unknown"
+        ],
+        "maxAbsoluteDifference": 0.0003173067234456539
+      },
+      {
+        "index": 1,
+        "keras": [
+          "bacterial_black_spot",
+          "accepted"
+        ],
+        "browser": [
+          "bacterial_black_spot",
+          "accepted"
+        ],
+        "maxAbsoluteDifference": 0.0001831650733947754
+      },
+      {
+        "index": 2,
+        "keras": [
+          "bacterial_canker",
+          "accepted"
+        ],
+        "browser": [
+          "bacterial_canker",
+          "accepted"
+        ],
+        "maxAbsoluteDifference": 4.5299530029296875e-06
+      },
+      {
+        "index": 3,
+        "keras": [
+          "healthy_fruit",
+          "accepted"
+        ],
+        "browser": [
+          "healthy_fruit",
+          "accepted"
+        ],
+        "maxAbsoluteDifference": 0.00041800737380981445
+      },
+      {
+        "index": 4,
+        "keras": [
+          "anthracnose",
+          "low_confidence"
+        ],
+        "browser": [
+          "anthracnose",
+          "low_confidence"
+        ],
+        "maxAbsoluteDifference": 0.011380612850189209
+      },
+      {
+        "index": 5,
+        "keras": [
+          "mango_scab",
+          "accepted"
+        ],
+        "browser": [
+          "mango_scab",
+          "accepted"
+        ],
+        "maxAbsoluteDifference": 0.0006815418601036072
+      },
+      {
+        "index": 6,
+        "keras": [
+          "sooty_mold",
+          "accepted"
+        ],
+        "browser": [
+          "sooty_mold",
+          "accepted"
+        ],
+        "maxAbsoluteDifference": 0.0003247857093811035
+      },
+      {
+        "index": 7,
+        "keras": [
+          "unknown",
+          "unknown"
+        ],
+        "browser": [
+          "unknown",
+          "unknown"
+        ],
+        "maxAbsoluteDifference": 4.1484832763671875e-05
+      }
+    ]
+  },
+  "browserScope": "Eight resized validation tensors. Chromium WebGL with the app precision setting. Agreement checks top class and decision, without a numerical equivalence claim.",
+  "browserRegression": {
+    "scope": "Local isolated scanner build, chromium-mobile. Test photos have provisional labels. The 28 selected checks include both real model inference and controlled fixtures.",
+    "applicationFingerprint": "cbc23241344931eb96fc292980e3cdc8d095a2abdaa6d472922ee070f031e7a9",
+    "selectedPassed": 28,
+    "r01": {
+      "photos": 8,
+      "predictionsPerPhoto": 30,
+      "maxConfidenceRange": 0,
+      "maxTensorGrowth": 0,
+      "stableLabels": true
+    },
+    "releaseSuiteCompleted": false,
+    "physicalAndroidTested": false
+  },
+  "sourceSha256": {
+    "src/lib/constants.ts": "9e314073659b76e0065c3ea181a7ffecf117742962b2604eca9803adb0a613af",
+    "src/lib/model-policy.ts": "c335bac3b9b0d2ea31b82d68435c8e3110bee6b2b70bed10c8fa6bff016cb137",
+    "src/lib/classifier.ts": "92c30d130b5647a614a7580affa6f3f52b254810cbb9ccfe0024fce03875f964",
+    "src/lib/translations.ts": "531906090d7a5b7364be3c7edeec31de6c17379443d6da23468d44bf8589a6ba",
+    "src/sw.ts": "617a65b55f3954f3bb0b7832d5b44a4bbe3893d59aaebec0bb869ca56c53c1b2",
+    "tools/build-android.mjs": "e4dd7913fbdcf2f09294c8ff6e0fcf6cf629d3678d9d4b2f8df4f1993eb1d821",
+    "tools/verify-v6-browser.mjs": "2b4b3342d8a4e95990f7078b70026f322f8b3650cca3c00d66bf605b049d93a5"
+  }
+}

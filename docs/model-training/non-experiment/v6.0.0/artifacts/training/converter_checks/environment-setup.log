@@ -1,0 +1,5 @@
+
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.11.17
+Creating virtual environment at: mangoleaf-v600-converter/f6e44c5e37eb4637817c419b98b5738e-1dd7fca8
+Activate with: source mangoleaf-v600-converter/f6e44c5e37eb4637817c419b98b5738e-1dd7fca8/bin/activate

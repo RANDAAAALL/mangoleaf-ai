@@ -1,0 +1,118 @@
+{
+  "V5.1.0 at 70%": {
+    "rawCorrect": 396,
+    "rawAccuracy": 0.9705882352941176,
+    "mango": {
+      "total": 408,
+      "accepted": 400,
+      "unknown": 0,
+      "lowConfidence": 8,
+      "rejected": 8,
+      "rejectionRate": 0.0196078431372549,
+      "acceptanceRate": 0.9803921568627451,
+      "incorrectAccepted": 10,
+      "falseAcceptsByClass": {
+        "mango_scab": 7,
+        "bacterial_black_spot": 2,
+        "anthracnose": 1
+      },
+      "correctAccepted": 390,
+      "correctFraction": 0.9558823529411765,
+      "accuracyAmongAccepted": 0.975
+    },
+    "benchmark": {
+      "total": 995,
+      "accepted": 193,
+      "unknown": 0,
+      "lowConfidence": 802,
+      "rejected": 802,
+      "rejectionRate": 0.8060301507537688,
+      "acceptanceRate": 0.19396984924623115,
+      "incorrectAccepted": 193,
+      "falseAcceptsByClass": {
+        "bacterial_black_spot": 55,
+        "bacterial_canker": 38,
+        "healthy_leaf": 19,
+        "anthracnose": 41,
+        "sooty_mold": 10,
+        "healthy_fruit": 15,
+        "mango_scab": 15
+      }
+    }
+  },
+  "V5.1.0 at 85%": {
+    "rawCorrect": 396,
+    "rawAccuracy": 0.9705882352941176,
+    "mango": {
+      "total": 408,
+      "accepted": 388,
+      "unknown": 0,
+      "lowConfidence": 20,
+      "rejected": 20,
+      "rejectionRate": 0.049019607843137254,
+      "acceptanceRate": 0.9509803921568627,
+      "incorrectAccepted": 7,
+      "falseAcceptsByClass": {
+        "mango_scab": 4,
+        "bacterial_black_spot": 2,
+        "anthracnose": 1
+      },
+      "correctAccepted": 381,
+      "correctFraction": 0.9338235294117647,
+      "accuracyAmongAccepted": 0.9819587628865979
+    },
+    "benchmark": {
+      "total": 995,
+      "accepted": 77,
+      "unknown": 0,
+      "lowConfidence": 918,
+      "rejected": 918,
+      "rejectionRate": 0.9226130653266331,
+      "acceptanceRate": 0.07738693467336684,
+      "incorrectAccepted": 77,
+      "falseAcceptsByClass": {
+        "bacterial_black_spot": 22,
+        "anthracnose": 18,
+        "bacterial_canker": 16,
+        "healthy_fruit": 7,
+        "sooty_mold": 5,
+        "mango_scab": 6,
+        "healthy_leaf": 3
+      }
+    }
+  },
+  "V6.0.0 at 85%": {
+    "rawCorrect": 395,
+    "rawAccuracy": 0.9681372549019608,
+    "mango": {
+      "total": 408,
+      "accepted": 384,
+      "unknown": 2,
+      "lowConfidence": 22,
+      "rejected": 24,
+      "rejectionRate": 0.058823529411764705,
+      "acceptanceRate": 0.9411764705882353,
+      "incorrectAccepted": 7,
+      "falseAcceptsByClass": {
+        "mango_scab": 5,
+        "bacterial_black_spot": 2
+      },
+      "correctAccepted": 377,
+      "correctFraction": 0.9240196078431373,
+      "accuracyAmongAccepted": 0.9817708333333334
+    },
+    "benchmark": {
+      "total": 995,
+      "accepted": 1,
+      "unknown": 991,
+      "lowConfidence": 3,
+      "rejected": 994,
+      "rejectionRate": 0.9989949748743718,
+      "acceptanceRate": 0.0010050251256281408,
+      "incorrectAccepted": 1,
+      "falseAcceptsByClass": {
+        "bacterial_canker": 1
+      }
+    }
+  }
+}

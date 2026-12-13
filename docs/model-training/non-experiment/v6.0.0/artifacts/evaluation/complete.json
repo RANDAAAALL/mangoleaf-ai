@@ -1,0 +1,61 @@
+{
+  "version": "v6.0.0-experiment",
+  "trainingReceipt": "668b53f6e17d87a871f1f9b48e653cc5005c24c06f163099474d99307786db46",
+  "model": "fa506835bbcb19209e6db790869a49523b9ab12fcaf5f28c4a5a6ad15cdea4af",
+  "policy": {
+    "threshold": 0.85,
+    "alwaysRejectClass": "unknown",
+    "classes": [
+      "anthracnose",
+      "bacterial_black_spot",
+      "bacterial_canker",
+      "healthy_fruit",
+      "healthy_leaf",
+      "mango_scab",
+      "sooty_mold",
+      "unknown"
+    ],
+    "decisionOrder": [
+      "argmax",
+      "reject Unknown",
+      "compare unrounded mango probability with threshold"
+    ],
+    "modelSha256": "fa506835bbcb19209e6db790869a49523b9ab12fcaf5f28c4a5a6ad15cdea4af",
+    "trainingReceipt": "668b53f6e17d87a871f1f9b48e653cc5005c24c06f163099474d99307786db46",
+    "baseline": "07ab8b94c363d3b2aadd4b00f01284e7dba5138c14adcc2d66f906ff3d3a51e9",
+    "manifest": "6014f4220e1948b3870a02df018a13d2885bed9ff7c54d421e3782be2f96a37c",
+    "source": "calibrated Keras"
+  },
+  "artifacts": {
+    "benchmark_predictions.json": "9aed1b6ef7c8b9bbe412ef8e63693748ca1a8066bcd35f0d1340927e45c61310",
+    "classification.json": "903b7a503ff7d7ec12300000a040a5f506f1f8a599c2f076802e4a5a8cd860b6",
+    "comparison.json": "36524124c9088317e65e37ec59fb11f3f7dae64e04499837b8bc441dae5f070c",
+    "confidence_85_metrics.csv": "e6e407898be9cd804a38b11392d482f811016dcb7c09cb1eebe0dd34a25ace4b",
+    "decisions.json": "49aa41881e21f65795c0e9c6b0ca7b135a70ccc8592cdc29d25239815f4eaf47",
+    "environment/installation.json": "442c56b4355ffde0c501b975da76b0fb36fdad229bf71d002b641b8f3a86f3c4",
+    "environment/installation.log": "a200e8a330bcbf2ef73d07e39fd49e6456014c09fbcddce383913f0f9d4cf74a",
+    "environment/pip-bootstrap.log": "56020938ef97c11368b94e770091cab1731c8b0ffbcb73bb30da0108b431f867",
+    "environment/provider-pip-check.log": "8bc713b7feac676c3a908168ed6260b1bb208e0b8acd41ebcfa3583b81a30f15",
+    "environment/training-audit.json": "8a6fc35c887ebe052bb4ca4eda9e22463d4e8e5e1939b46a3f28451d3d031b00",
+    "environment/training-audit.log": "6d5085911020ff44e3db97df2f5318e71b3072eae399a0f01982584df90b8b89",
+    "environment/training-runtime-lock.txt": "77cfca5bd6ec344df5a78abb8bb9ce24456c4c1bb58ba369f5f016fd82bfd5d3",
+    "figures/confidence_85_confusion_matrix.png": "384c6d5ad82ef65ca8165da53f38cfa962858c4025f1d8cefb00a16a2ca8a343",
+    "figures/confidence_85_per_class_metrics.png": "6be2548a849de308e826c9c8abd420c9086def47d5f2f9e5c6687c5d741531ce",
+    "figures/mango_confusion_matrix.png": "59b4556023f650124376121cc4b361832e2d6c7b201488852e283848f56a101c",
+    "figures/mango_overall_comparison.png": "6ff2f04409b8cf50e2c789861e88a4252686f77be9697b01cb3d87a7ca56dde4",
+    "figures/mango_per_class_metrics.png": "dccb23108bb17d49eb4e6c2cc679e38a2aa9dace586aac48a1a5d849baf4ab66",
+    "figures/raw_confusion_matrix.png": "e062b1cd2d1fcd143346c6b0390320598de851dea45aee2ce24f92617804c4da",
+    "figures/raw_per_class_metrics.png": "409125ecb17021469f94424fbdc1907d798cdcc5c9b74e91e9a84d69ee137c3a",
+    "figures/unsupported_confidence_85.png": "243fb121913ab3ca569aa55d365476096860aae2e06f6c60d54fef7fc0103b7c",
+    "figures/unsupported_rejection_breakdown.png": "43bf58b1cbc028c9ad2c7e7f95cfab90ab5b2236b6f18777609b6dfb7343965e",
+    "figures/v5_1_0_vs_v6_0_0_comparison.png": "68efb9c7e759b6e1fc7fcc136e925a0db47576b630ca7d1e866eeeffd7503c07",
+    "mango_metrics.csv": "cc5c48c29e7870f7b89e573b54dac3da6a5c707ed148d915e5baa884791d4b11",
+    "mango_predictions.json": "6f61094c1c65896a87e6a7dcd9b7753e232a3e34d126418b73f42bab648b593a",
+    "policy.json": "cd54fbbeb6d2139ca52c16652a4648d365a192d7e8de7cfd790bbdb073df973e",
+    "raw_metrics.csv": "ba3d6f87ee734242eb395a9c78988be02d841b3a53f5a635cad82016cb83ef52",
+    "runtime.json": "d1048288259f9d35e0ada5c2640e0bea40c9bd8a28578420c67bc253f195eb49",
+    "unknown_predictions.json": "217c1c11aa4cf36410065ca6162607d1e94e0ee576f27cffc29d583d7993dc69"
+  },
+  "browserParityPassed": false,
+  "independentFieldValidation": false
+}

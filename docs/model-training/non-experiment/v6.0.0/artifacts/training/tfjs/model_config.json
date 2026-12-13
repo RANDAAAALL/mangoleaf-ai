@@ -1,0 +1,17 @@
+{
+  "experiment": "v6.0.0-experiment",
+  "classes": [
+    "anthracnose",
+    "bacterial_black_spot",
+    "bacterial_canker",
+    "healthy_fruit",
+    "healthy_leaf",
+    "mango_scab",
+    "sooty_mold",
+    "unknown"
+  ],
+  "preprocessing": "RGB decode; bilinear 224x224 without antialias; float32 0-255; MobileNetV3 internal rescaling",
+  "temperatureFoldedIntoWeights": true,
+  "output": "probabilities",
+  "browserParityPassed": false
+}

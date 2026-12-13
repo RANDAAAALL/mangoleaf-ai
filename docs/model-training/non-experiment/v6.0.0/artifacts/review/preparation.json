@@ -1,0 +1,53 @@
+{
+  "version": "v6.0.0-experiment",
+  "date": "2026-12-13",
+  "status": "templates prepared, training pending",
+  "repositoryBase": "76759e4be44b187c06e16bbd3b230b757a97126f",
+  "scope": "Uncommitted preparation checks only. No Drive inventory, trained model, evaluation result or application change.",
+  "packageSha256": {
+    "notebooks/experiment/v6.0.0/MangoLeaf_AI_Evaluate_v6_0_0.ipynb": "77f8f7e486de8bc2ac4fcdfff318da2eaa9d1e37480b4f0caecd34a4d7608546",
+    "notebooks/experiment/v6.0.0/MangoLeaf_AI_Training_v6_0_0.ipynb": "a5365bc844c6e14abf9943f817ea9c057f28d2766384a64938b9c048c1aded6d",
+    "notebooks/experiment/v6.0.0/reference-inputs/baseline.json": "07ab8b94c363d3b2aadd4b00f01284e7dba5138c14adcc2d66f906ff3d3a51e9",
+    "notebooks/experiment/v6.0.0/reference-inputs/identities.json": "3060bb246032e0884f09332f5e9379db3c6f3b88d17a4be14f49c3766aac1707"
+  },
+  "referenceSourceSha256": {
+    "docs/model-training/non-experiment/v5.1.0/artifacts/training/input_manifest.json": "f602200d75b2332c56ab38eb95e7e45f40e28af2ec6733b1630bf690e48618a2",
+    "docs/model-training/non-experiment/v5.1.0/artifacts/training/oe_dataset_manifest.json": "4b80a484dc74ef1de99cff16ddbc41cc9836d7b665361d1090d7d7bb9dd603bb",
+    "docs/model-training/non-experiment/v5.1.0/artifacts/training/reporting_ood_manifest.json": "704731fc4413c1d90b3617e4cc8c239c43049c503fcb082ff288aa786a5ad78f",
+    "docs/model-training/non-experiment/v5.1.0/artifacts/training/example_selection.json": "824567749eb0edb99d77cae8c0a888973f6e70ea614c6b8fe8fd23ca93637c92",
+    "docs/model-training/non-experiment/v5.1.0/artifacts/evaluation/mango_predictions.json": "528357a76714e87bcab4f47a4e4e9fceefc4defd3b7295e07e1322e4ab2e8462",
+    "docs/model-training/non-experiment/v5.1.0/artifacts/evaluation/ood_predictions.json": "57d4572ef61057d6fcfb91963671c928a86a11d25a40304027f088b83e880de4"
+  },
+  "dependencyResolution": {
+    "platform": "x86_64-unknown-linux-gnu",
+    "scope": "Resolved wheel metadata for a preparation audit. The Colab notebooks audit each actual environment.",
+    "training": {
+      "python": "3.12",
+      "resolvedPackages": 72,
+      "skipped": [],
+      "findings": []
+    },
+    "converter": {
+      "python": "3.11",
+      "resolvedPackages": 83,
+      "skipped": [],
+      "findings": [
+        {
+          "package": "setuptools",
+          "version": "81.0.0",
+          "advisories": [
+            "GHSA-xmj3-9gf7-h52w",
+            "PYSEC-2026-3447"
+          ]
+        },
+        {
+          "package": "wheel",
+          "version": "0.45.1",
+          "advisories": [
+            "CVE-2026-24049"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,11 @@
 # Experimental notebooks
 
+<a id="v600-eight-class-experiment"></a>
+
+**V6.0.0 was adopted on December 14, 2026.** Its [notebooks and reference inputs](../non-experiment/v6.0.0/) moved with the [trial and evidence](../../docs/model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md). Existing Drive folders keep their original names.
+
+## Earlier workflows
+
 **November 3 adoption:** V5.1.0 has moved unchanged to [`../non-experiment/v5.1.0/`](../non-experiment/v5.1.0/). Its earlier candidate notice below is historical; repository adoption and Production deployment remain separate.
 
 **V5.1.0, November 1, 2026:** [`v5.1.0/`](../non-experiment/v5.1.0/) contains clean fresh-training/evaluation notebooks, the three-file `reference-inputs` bundle and preserved one-time inventory-repair helpers. The completed external training run has fifteen epochs, a newly fitted temperature and export; it does not inherit MangoLeaf weights. Original source records, three training figures and six later supplied raw/70% evaluation figures are copied in the [trial archive](../../docs/model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md). Completed inference covers 408 mango and 995 unsupported photos, with receipts, predictions and score arrays; an executed result notebook with original cell outputs remains unavailable. The evaluation template supports CPU/GPU and explicit read-only shared-input shortcuts, saving new results to the evaluating account's own `MyDrive/mangoleaf_v5_1_0_evaluations/`. Temporary local Debug model testing is separately authorized; adopted V4.5.0 and production remain unchanged.

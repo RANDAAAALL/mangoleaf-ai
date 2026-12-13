@@ -1,0 +1,50 @@
+{
+  "experiment": "v6.0.0-experiment",
+  "classes": [
+    "anthracnose",
+    "bacterial_black_spot",
+    "bacterial_canker",
+    "healthy_fruit",
+    "healthy_leaf",
+    "mango_scab",
+    "sooty_mold",
+    "unknown"
+  ],
+  "preprocessing": "RGB decode; bilinear 224x224 without antialias; float32 0-255; MobileNetV3 internal rescaling",
+  "temperatureFoldedIntoWeights": true,
+  "output": "probabilities",
+  "browserParityPassed": false,
+  "modelVersion": "model-v6.0.0-experiment",
+  "experimentVersion": "v6.0.0-experiment",
+  "localTestOnly": true,
+  "classNames": [
+    "anthracnose",
+    "bacterial_black_spot",
+    "bacterial_canker",
+    "healthy_fruit",
+    "healthy_leaf",
+    "mango_scab",
+    "sooty_mold",
+    "unknown"
+  ],
+  "inputSize": [
+    224,
+    224
+  ],
+  "inputRange": [
+    0,
+    255
+  ],
+  "inputDtype": "float32",
+  "temperature": 0.9057985821126842,
+  "trainingObjective": "class-weighted eight-class classification",
+  "alwaysRejectClass": "unknown",
+  "thresholds": {
+    "confidenceThreshold": 0.85,
+    "marginThreshold": null,
+    "entropyThreshold": null
+  },
+  "trainingCompleteSha256": "668b53f6e17d87a871f1f9b48e653cc5005c24c06f163099474d99307786db46",
+  "evaluationCompleteSha256": "0935b1444b7c4f9ae85b5b1c769545bcb73a9193a6b1c8f313fb23ba252d1be5",
+  "originalExportConfigSha256": "ced88832627d1376c5d55472e9aecc9d481c6f76f4ce2ab158f31a687fd5162e"
+}

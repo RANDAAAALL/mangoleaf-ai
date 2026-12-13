@@ -1,0 +1,43 @@
+{
+  "mango": {
+    "total": 408,
+    "accepted": 384,
+    "unknown": 2,
+    "lowConfidence": 22,
+    "rejected": 24,
+    "rejectionRate": 0.058823529411764705,
+    "acceptanceRate": 0.9411764705882353,
+    "incorrectAccepted": 7,
+    "falseAcceptsByClass": {
+      "mango_scab": 5,
+      "bacterial_black_spot": 2
+    },
+    "correctAccepted": 377,
+    "correctFraction": 0.9240196078431373,
+    "accuracyAmongAccepted": 0.9817708333333334
+  },
+  "unknown": {
+    "total": 434,
+    "accepted": 0,
+    "unknown": 434,
+    "lowConfidence": 0,
+    "rejected": 434,
+    "rejectionRate": 1.0,
+    "acceptanceRate": 0.0,
+    "incorrectAccepted": 0,
+    "falseAcceptsByClass": {}
+  },
+  "benchmark": {
+    "total": 995,
+    "accepted": 1,
+    "unknown": 991,
+    "lowConfidence": 3,
+    "rejected": 994,
+    "rejectionRate": 0.9989949748743718,
+    "acceptanceRate": 0.0010050251256281408,
+    "incorrectAccepted": 1,
+    "falseAcceptsByClass": {
+      "bacterial_canker": 1
+    }
+  }
+}

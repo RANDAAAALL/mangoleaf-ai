@@ -1,0 +1,5 @@
+{
+  "sha256": "588ae4fd3c10bdf4084fa0123051ef367be69d72d1740aba5b4025348eef3b3f",
+  "source": "ImageNet backbone plus newly initialized head",
+  "seed": 42
+}

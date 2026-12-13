@@ -11,3 +11,12 @@ condition = "AND"
 regexTarget = "secret"
 regexes = ['''^mangoleaf-diagnostics-v1$''']
 paths = ['''(?:^|[\\/])(?:src[\\/]lib[\\/]diagnostics\.ts|tools[\\/]diagnostics\.test\.mjs|tools[\\/]e2e[\\/]diagnostics\.pw\.ts)$''']
+
+# The review token is the SHA-256 of the canonical V6 review index.
+# tools/verify-v6-evidence.py recomputes it and checks both records.
+[[rules.allowlists]]
+description = "V6.0.0 image review index digest"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^e623ff29bf79a2abaa64c2f28967464a3ef0d36932573c815ae293a1ff8b36dc$''']
+paths = ['''^docs[\\/]model-training[\\/]non-experiment[\\/]v6\.0\.0[\\/]artifacts[\\/]training[\\/](?:review[\\/]decisions\.json|input_manifest\.json)$''']

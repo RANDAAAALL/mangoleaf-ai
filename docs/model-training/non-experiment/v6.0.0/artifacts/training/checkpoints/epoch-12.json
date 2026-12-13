@@ -1,0 +1,13 @@
+{
+  "epoch": 12,
+  "stage": 2,
+  "updates": 861,
+  "plan": "19cf4848dc5930241b3aaa06d623bef1ebc395de655982cc5966298540e94dfc",
+  "previous": "ae42595b7adac66d81bc3938d7a3c5ed5e1ab6c1fbb295b2c3ad751af634f3ab",
+  "file": "weights-12-6e00bb50911b4d6ea4d590d2dbe83c28.keras",
+  "sha256": "ff0199356137490d4e01fe32c79fd7e8782b486cbd0e479421c9829ff6e31865",
+  "accuracy": 0.9857506155967712,
+  "loss": 0.0713573545217514,
+  "val_accuracy": 0.9750593900680542,
+  "val_loss": 0.06689959019422531
+}

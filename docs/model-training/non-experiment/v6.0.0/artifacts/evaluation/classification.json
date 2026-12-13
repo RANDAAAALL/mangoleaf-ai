@@ -1,0 +1,511 @@
+{
+  "raw": {
+    "labels": [
+      "anthracnose",
+      "bacterial_black_spot",
+      "bacterial_canker",
+      "healthy_fruit",
+      "healthy_leaf",
+      "mango_scab",
+      "sooty_mold",
+      "unknown"
+    ],
+    "columns": [
+      "anthracnose",
+      "bacterial_black_spot",
+      "bacterial_canker",
+      "healthy_fruit",
+      "healthy_leaf",
+      "mango_scab",
+      "sooty_mold",
+      "unknown"
+    ],
+    "counts": [
+      [
+        73,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        38,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        75,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        78,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        0,
+        0,
+        32,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        75,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        434
+      ]
+    ],
+    "total": 842,
+    "correct": 829,
+    "correctFraction": 0.9845605700712589,
+    "metrics": [
+      {
+        "label": "anthracnose",
+        "precision": 1.0,
+        "recall": 0.9864864864864865,
+        "f1": 0.9931972789115646,
+        "support": 74
+      },
+      {
+        "label": "bacterial_black_spot",
+        "precision": 0.9047619047619048,
+        "recall": 0.8444444444444444,
+        "f1": 0.8735632183908046,
+        "support": 45
+      },
+      {
+        "label": "bacterial_canker",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 75
+      },
+      {
+        "label": "healthy_fruit",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 24
+      },
+      {
+        "label": "healthy_leaf",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 78
+      },
+      {
+        "label": "mango_scab",
+        "precision": 0.8205128205128205,
+        "recall": 0.8888888888888888,
+        "f1": 0.8533333333333334,
+        "support": 36
+      },
+      {
+        "label": "sooty_mold",
+        "precision": 1.0,
+        "recall": 0.9868421052631579,
+        "f1": 0.9933774834437086,
+        "support": 76
+      },
+      {
+        "label": "unknown",
+        "precision": 0.9954128440366973,
+        "recall": 1.0,
+        "f1": 0.9977011494252873,
+        "support": 434
+      },
+      {
+        "label": "macro",
+        "precision": 0.9650859461639278,
+        "recall": 0.9633327406353722,
+        "f1": 0.9638965579380874,
+        "support": 842
+      },
+      {
+        "label": "weighted",
+        "precision": 0.9848716408131519,
+        "recall": 0.9845605700712589,
+        "f1": 0.9845913670538462,
+        "support": 842
+      }
+    ]
+  },
+  "mango": {
+    "labels": [
+      "anthracnose",
+      "bacterial_black_spot",
+      "bacterial_canker",
+      "healthy_fruit",
+      "healthy_leaf",
+      "mango_scab",
+      "sooty_mold"
+    ],
+    "columns": [
+      "anthracnose",
+      "bacterial_black_spot",
+      "bacterial_canker",
+      "healthy_fruit",
+      "healthy_leaf",
+      "mango_scab",
+      "sooty_mold",
+      "unknown"
+    ],
+    "counts": [
+      [
+        73,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        38,
+        0,
+        0,
+        0,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        75,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        24,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        78,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        4,
+        0,
+        0,
+        0,
+        32,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        75,
+        1
+      ]
+    ],
+    "total": 408,
+    "correct": 395,
+    "correctFraction": 0.9681372549019608,
+    "metrics": [
+      {
+        "label": "anthracnose",
+        "precision": 1.0,
+        "recall": 0.9864864864864865,
+        "f1": 0.9931972789115646,
+        "support": 74
+      },
+      {
+        "label": "bacterial_black_spot",
+        "precision": 0.9047619047619048,
+        "recall": 0.8444444444444444,
+        "f1": 0.8735632183908046,
+        "support": 45
+      },
+      {
+        "label": "bacterial_canker",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 75
+      },
+      {
+        "label": "healthy_fruit",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 24
+      },
+      {
+        "label": "healthy_leaf",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 78
+      },
+      {
+        "label": "mango_scab",
+        "precision": 0.8205128205128205,
+        "recall": 0.8888888888888888,
+        "f1": 0.8533333333333334,
+        "support": 36
+      },
+      {
+        "label": "sooty_mold",
+        "precision": 1.0,
+        "recall": 0.9868421052631579,
+        "f1": 0.9933774834437086,
+        "support": 76
+      },
+      {
+        "label": "macro",
+        "precision": 0.9607535321821036,
+        "recall": 0.9580945607261396,
+        "f1": 0.959067330582773,
+        "support": 408
+      },
+      {
+        "label": "weighted",
+        "precision": 0.9736586942469296,
+        "recall": 0.9681372549019608,
+        "f1": 0.9706461573744213,
+        "support": 408
+      }
+    ]
+  },
+  "confidence_85": {
+    "labels": [
+      "anthracnose",
+      "bacterial_black_spot",
+      "bacterial_canker",
+      "healthy_fruit",
+      "healthy_leaf",
+      "mango_scab",
+      "sooty_mold"
+    ],
+    "columns": [
+      "anthracnose",
+      "bacterial_black_spot",
+      "bacterial_canker",
+      "healthy_fruit",
+      "healthy_leaf",
+      "mango_scab",
+      "sooty_mold",
+      "unknown",
+      "low_confidence"
+    ],
+    "counts": [
+      [
+        73,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        31,
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        9
+      ],
+      [
+        0,
+        0,
+        75,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        23,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        77,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        24,
+        0,
+        0,
+        10
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        74,
+        1,
+        1
+      ]
+    ],
+    "total": 408,
+    "correct": 377,
+    "correctFraction": 0.9240196078431373,
+    "metrics": [
+      {
+        "label": "anthracnose",
+        "precision": 1.0,
+        "recall": 0.9864864864864865,
+        "f1": 0.9931972789115646,
+        "support": 74
+      },
+      {
+        "label": "bacterial_black_spot",
+        "precision": 0.9393939393939394,
+        "recall": 0.6888888888888889,
+        "f1": 0.7948717948717948,
+        "support": 45
+      },
+      {
+        "label": "bacterial_canker",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 75
+      },
+      {
+        "label": "healthy_fruit",
+        "precision": 1.0,
+        "recall": 0.9583333333333334,
+        "f1": 0.9787234042553191,
+        "support": 24
+      },
+      {
+        "label": "healthy_leaf",
+        "precision": 1.0,
+        "recall": 0.9871794871794872,
+        "f1": 0.9935483870967742,
+        "support": 78
+      },
+      {
+        "label": "mango_scab",
+        "precision": 0.8275862068965517,
+        "recall": 0.6666666666666666,
+        "f1": 0.7384615384615385,
+        "support": 36
+      },
+      {
+        "label": "sooty_mold",
+        "precision": 1.0,
+        "recall": 0.9736842105263158,
+        "f1": 0.9866666666666667,
+        "support": 76
+      },
+      {
+        "label": "macro",
+        "precision": 0.9667114494700701,
+        "recall": 0.8944627247258827,
+        "f1": 0.9264955814662368,
+        "support": 408
+      },
+      {
+        "label": "weighted",
+        "precision": 0.9781025262769685,
+        "recall": 0.9240196078431373,
+        "f1": 0.9480961944991292,
+        "support": 408
+      }
+    ]
+  }
+}

@@ -1,18 +1,25 @@
 # Current and older model notebooks
 
-**Current repository model: V5.1.0, adopted November 3, 2026.** App 0.13.0/APK 0.1.9/code 10 remain release candidates. Its [trial/adoption record](../../docs/model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md#repository-adoption-november-3-2026) preserves recorded results and limitations. Original notebook cells, reference inputs, artifacts and figures stay unchanged; adoption is distinct from publication.
+**V6.0.0** is the adopted repository model. The published APK 0.1.12 still uses V5.1.0.
 
 This folder contains the current adopted model and older models kept as evidence. A version being here does not mean the app still uses it.
 
 | Folder | Purpose |
 | --- | --- |
-| [v5.1.0](v5.1.0/) | Current adopted model: clean templates, completed training/evaluation notebooks and required reference inputs; artifacts are archived separately. |
+| [v6.0.0](v6.0.0/) | Current model with eight outputs. Two templates, two executed notebooks and two reference files. |
+| [v5.1.0](v5.1.0/) | Published baseline with seven outputs, completed notebooks and reference inputs. |
 | [v4.5.0](v4.5.0/) | Previous adopted model: clean templates and completed training/threshold result notebooks. |
 | [v4.3.0](v4.3.0/) | Previous adopted model and rollback baseline: templates and completed results. |
 | [v3](v3/) | Previous adopted model: templates, partial and completed training results, and threshold-fitting results. |
 | [v2.1](v2.1/) | Older model: training template, completed training, and threshold-fitting results. |
 | [v2](v2/) | Older Trial 2 training workflow. |
 | [v1](v1/) | Original Trial 1 training workflow. |
+
+## V6.0.0 training and evaluation
+
+Start with the [trial and Drive setup](../../docs/model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md). Copy both [reference files](v6.0.0/reference-inputs/) unchanged. Run [Training](v6.0.0/MangoLeaf_AI_Training_v6_0_0.ipynb) first and [Evaluation](v6.0.0/MangoLeaf_AI_Evaluate_v6_0_0.ipynb) only after a sealed run. Both links open unexecuted templates. The 85% rule applies to evaluation and app inference after training.
+
+The completed [training notebook](v6.0.0/MangoLeaf_AI_Training_v6_0_0_Post_Training.ipynb) and [evaluation notebook](v6.0.0/MangoLeaf_AI_Evaluate_v6_0_0_Results.ipynb) preserve the run outputs. The [archived evidence](../../docs/model-training/non-experiment/v6.0.0/artifacts/) includes the original export, predictions and receipts. Keep the [manuscript plots](../../docs/model-training/non-experiment/v6.0.0/figures/manuscript/) separate from the original evaluation plots.
 
 Keep completed notebooks unchanged: rerunning their cells can overwrite saved evidence. Use a copy of a clean template under [`notebooks/experiment/`](../experiment/README.md) for a new experiment. Original repository and Google Drive paths inside preserved notebooks remain as provenance; use these folder links for current repository locations.
 

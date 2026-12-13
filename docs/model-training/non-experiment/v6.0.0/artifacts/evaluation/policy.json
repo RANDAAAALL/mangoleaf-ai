@@ -1,0 +1,24 @@
+{
+  "threshold": 0.85,
+  "alwaysRejectClass": "unknown",
+  "classes": [
+    "anthracnose",
+    "bacterial_black_spot",
+    "bacterial_canker",
+    "healthy_fruit",
+    "healthy_leaf",
+    "mango_scab",
+    "sooty_mold",
+    "unknown"
+  ],
+  "decisionOrder": [
+    "argmax",
+    "reject Unknown",
+    "compare unrounded mango probability with threshold"
+  ],
+  "modelSha256": "fa506835bbcb19209e6db790869a49523b9ab12fcaf5f28c4a5a6ad15cdea4af",
+  "trainingReceipt": "668b53f6e17d87a871f1f9b48e653cc5005c24c06f163099474d99307786db46",
+  "baseline": "07ab8b94c363d3b2aadd4b00f01284e7dba5138c14adcc2d66f906ff3d3a51e9",
+  "manifest": "6014f4220e1948b3870a02df018a13d2885bed9ff7c54d421e3782be2f96a37c",
+  "source": "calibrated Keras"
+}
