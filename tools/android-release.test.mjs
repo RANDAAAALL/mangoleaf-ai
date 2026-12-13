@@ -196,6 +196,27 @@ test("production receipt matches exact APK bytes without claiming publication", 
   );
 });
 
+test("host 14 requires SQLite schema 2 and previous receipts keep schema 1", () => {
+  const next = {
+    ...receipt(),
+    nativeVersionName: "0.1.13",
+    nativeVersionCode: 14,
+    bundleVersion: "0.13.4",
+    schemaVersion: 2,
+  };
+  expect(() => validateReleaseReceipt(next, apk, certificate)).not.toThrow();
+  expect(() =>
+    validateReleaseReceipt({ ...next, schemaVersion: 1 }, apk, certificate),
+  ).toThrow("differs");
+  expect(() =>
+    validateReleaseReceipt(
+      { ...next, nativeVersionCode: 13 },
+      apk,
+      certificate,
+    ),
+  ).toThrow("differs");
+});
+
 test("receipt refuses testing targets, experimental models, and incomplete compatibility identity", () => {
   const changes = [
     { status: "published" },

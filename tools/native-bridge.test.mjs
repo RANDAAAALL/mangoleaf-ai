@@ -54,9 +54,22 @@ test("caller timeout ignores a late reply and leaves the next request usable", (
   `);
 });
 
+test("the paged application rejects a schema 1 Android host", () => {
+  run(`
+    const port={postMessage(value){
+      const {id,method}=JSON.parse(value);
+      assert.equal(method,'app.info');
+      queueMicrotask(()=>port.onmessage({data:JSON.stringify({id,result:{bridgeVersion:1,schemaVersion:1}})}));
+    }};
+    globalThis.window={location:{origin:'https://appassets.androidplatform.net'},MangoLeafNative:port};
+    const bridge=await import('./src/lib/native-bridge.ts');
+    await assert.rejects(bridge.initializeNativeRuntime(),{name:'NativeBridgeError'});
+  `);
+});
+
 test("validated native connectivity replaces browser hints and isolates observers", () => {
   run(`
-    const port={postMessage(value){const request=JSON.parse(value);queueMicrotask(()=>port.onmessage({data:JSON.stringify({id:request.id,result:{bridgeVersion:1,schemaVersion:1,connected:true,validated:false}})}))}};
+    const port={postMessage(value){const request=JSON.parse(value);queueMicrotask(()=>port.onmessage({data:JSON.stringify({id:request.id,result:{bridgeVersion:1,schemaVersion:2,connected:true,validated:false}})}))}};
     globalThis.window={location:{origin:'https://appassets.androidplatform.net'},MangoLeafNative:port};
     const bridge=await import('./src/lib/native-bridge.ts');
     let updates=0;bridge.subscribeNativeEvents(()=>{throw new Error('observer')});

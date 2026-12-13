@@ -1,3 +1,7 @@
+import type { ScanPageController } from "@/hooks/useScanPage";
+import { useStorageQuery } from "@/hooks/useStorageQuery";
+import { readMatchingScanIds } from "@/lib/app-storage";
+import { scanCategories, type ScanCategory } from "@/lib/scan-page";
 import {
   useState,
   memo,
@@ -19,47 +23,51 @@ import {
 } from "@/lib/diagnostics";
 
 interface ScanHistoryListProps {
-  scans: ScanListRecord[];
+  historyPage: ScanPageController;
   language: Language;
   onSelectScan: (scan: ScanListRecord) => void;
   onDeleteScan: (id: string) => Promise<void>;
   onDeleteScans?: (ids: string[]) => Promise<void>;
   onViewAllHistory?: () => void;
   onScanPress?: () => void;
-  isFullHistoryPage?: boolean;
 }
 
-const MOBILE_ITEMS_PER_PAGE = 4;
-const DESKTOP_ITEMS_PER_PAGE = 6;
-const MOBILE_HOME_PREVIEW_COUNT = 1;
-const DESKTOP_HOME_PREVIEW_COUNT = 4;
-
-/** Filter metadata across History, then mount photos for the current page only. */
+/** Only mount the records returned for the current viewport and page. */
 export const ScanHistoryList = memo(function ScanHistoryList({
-  scans,
+  historyPage,
   language,
   onSelectScan,
   onDeleteScan,
   onDeleteScans,
   onViewAllHistory,
   onScanPress,
-  isFullHistoryPage = false,
 }: ScanHistoryListProps) {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [filterCategory, setFilterCategory] = useState<string>("all");
+  const { request, data, pagePending } = historyPage;
+  const {
+    search: searchQuery,
+    category: filterCategory,
+    size: itemsPerPage,
+  } = request;
+  const isFullHistoryPage = !request.recent;
+  const visibleScans = data?.rows ?? [];
+  const hasUserScans = data?.hasScans ?? false;
+  const matchingCount = data?.counts[filterCategory] ?? 0;
+  const totalPages = Math.ceil(matchingCount / itemsPerPage) || 1;
+  // Keep the label with the visible rows, even while the requested page is different.
+  const currentPage = Math.min(data?.page ?? request.page, totalPages);
+  const showPager = isFullHistoryPage && hasUserScans && totalPages > 1;
+  // Reserve a full page without extra cards. Phone rows fit the two-line Uncertain badge.
+  const pageRows = showPager
+    ? "grid-rows-[repeat(4,minmax(5.5rem,1fr))] md:grid-rows-3 lg:grid-rows-2"
+    : "";
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [pagination, setPagination] = useState({
-    currentPage: 1,
-    itemsPerPage: isFullHistoryPage
-      ? MOBILE_ITEMS_PER_PAGE
-      : MOBILE_HOME_PREVIEW_COUNT,
-  });
-  const { currentPage, itemsPerPage } = pagination;
   const [selectionMode, setSelectionMode] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [confirmationIds, setConfirmationIds] = useState<string[] | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [deleteFailed, setDeleteFailed] = useState(false);
+  const [deletePhase, setDeletePhase] = useState<
+    "idle" | "writing" | "refreshing" | "failed"
+  >("idle");
+  const isDeleting = deletePhase === "writing" || deletePhase === "refreshing";
   const deletingRef = useRef(false);
   const historyHeadingRef = useRef<HTMLHeadingElement>(null);
   const filterPanelId = useId();
@@ -79,96 +87,57 @@ export const ScanHistoryList = memo(function ScanHistoryList({
     }
   }, [confirmationIds]);
 
-  useEffect(() => {
-    // Read the viewport after hydration, using the layout's md breakpoint.
-    const desktopQuery = window.matchMedia("(min-width: 768px)");
-    const updatePageSize = () => {
-      const nextPageSize = isFullHistoryPage
-        ? desktopQuery.matches
-          ? DESKTOP_ITEMS_PER_PAGE
-          : MOBILE_ITEMS_PER_PAGE
-        : desktopQuery.matches
-          ? DESKTOP_HOME_PREVIEW_COUNT
-          : MOBILE_HOME_PREVIEW_COUNT;
-      setPagination((current) => {
-        if (current.itemsPerPage === nextPageSize) return current;
-        // Keep the old page's first scan on screen when the page size changes.
-        const firstScanIndex = (current.currentPage - 1) * current.itemsPerPage;
-        return {
-          currentPage: Math.floor(firstScanIndex / nextPageSize) + 1,
-          itemsPerPage: nextPageSize,
-        };
-      });
-    };
-
-    desktopQuery.addEventListener("change", updatePageSize);
-    updatePageSize();
-    // Remove the listener when the list unmounts or switches between tabs.
-    return () => desktopQuery.removeEventListener("change", updatePageSize);
-  }, [isFullHistoryPage]);
-
   const t = translations[language];
-  const hasUserScans = scans.length > 0;
+  const labels = {
+    all: t.filterAll,
+    anthracnose: t.historyFilterAnthracnose,
+    healthy: t.historyFilterHealthy,
+    sooty: t.historyFilterSooty,
+    scab: t.historyFilterScab,
+    canker: t.historyFilterCanker,
+    black: t.historyFilterBlack,
+    uncertain: t.historyFilterUncertain,
+  };
+  const filterOptions = scanCategories.map((value) => ({
+    value,
+    label: labels[value],
+    count: data?.counts[value] ?? 0,
+  }));
+  const activeFilterLabel = labels[filterCategory];
 
-  // Search and filter apply on the History tab only. On Home the list is short
-  // enough that neither control is shown.
-  const searchMatchedScans = useMemo(() => {
-    if (!isFullHistoryPage) return scans;
-    return scans.filter((scan) =>
-      scan.disease_name.toLowerCase().includes(searchQuery.toLowerCase()),
-    );
-  }, [scans, searchQuery, isFullHistoryPage]);
+  // Close over the replacement page in the same render, never over the old
+  // preview. A failed refresh exposes History's read retry, not another delete.
+  if (
+    deletePhase === "refreshing" &&
+    (historyPage.error || (data && !pagePending))
+  ) {
+    setSelectedIds([]);
+    setSelectionMode(false);
+    setConfirmationIds(null);
+    setDeletePhase("idle");
+  }
 
-  // Count all search matches before the category filter or pagination. Choosing
-  // a category must not hide the totals available in the other categories.
-  const filterOptions = useMemo(
+  // Freeze the selected IDs during deletion. A faster ID refresh must not
+  // clear the checkboxes under the dialog before the new page arrives.
+  const queryIds = useMemo(
     () =>
-      [
-        { value: "all", label: t.filterAll },
-        { value: "anthracnose", label: t.historyFilterAnthracnose },
-        { value: "healthy", label: t.historyFilterHealthy },
-        { value: "sooty", label: t.historyFilterSooty },
-        { value: "scab", label: t.historyFilterScab },
-        { value: "canker", label: t.historyFilterCanker },
-        { value: "black", label: t.historyFilterBlack },
-        // Rejected scans keep the existing word, outside the model classes.
-        { value: "uncertain", label: t.historyFilterUncertain },
-      ].map((option) => ({
-        ...option,
-        // Home does not show filters, so it does not need these counts.
-        count: !isFullHistoryPage
-          ? 0
-          : option.value === "all"
-            ? searchMatchedScans.length
-            : searchMatchedScans.reduce(
-                (count, scan) =>
-                  count +
-                  Number(
-                    scan.disease_name.toLowerCase().includes(option.value),
-                  ),
-                0,
-              ),
-      })),
-    [searchMatchedScans, t, isFullHistoryPage],
+      selectionMode && !isDeleting
+        ? () =>
+            readMatchingScanIds({
+              search: searchQuery,
+              category: filterCategory,
+            })
+        : null,
+    [selectionMode, isDeleting, searchQuery, filterCategory],
   );
-  const activeFilterLabel = filterOptions.find(
-    (option) => option.value === filterCategory,
-  )?.label;
-
-  const filteredScans = useMemo(() => {
-    if (!isFullHistoryPage || filterCategory === "all") {
-      return searchMatchedScans;
-    }
-    return searchMatchedScans.filter((scan) =>
-      scan.disease_name.toLowerCase().includes(filterCategory.toLowerCase()),
-    );
-  }, [searchMatchedScans, filterCategory, isFullHistoryPage]);
-
+  const selection = useStorageQuery(queryIds, "reports");
   const matchingIds = useMemo(
-    () => new Set(filteredScans.map((scan) => scan.id)),
-    [filteredScans],
+    () => selection.data && new Set(selection.data),
+    [selection.data],
   );
-  const activeSelectedIds = selectedIds.filter((id) => matchingIds.has(id));
+  const activeSelectedIds = matchingIds
+    ? selectedIds.filter((id) => matchingIds.has(id))
+    : selectedIds;
   const selectedIdSet = new Set(activeSelectedIds);
   // Deletion in another tab can remove a selected scan. Forget its selection so
   // a later record with that ID cannot become selected without another click.
@@ -189,19 +158,19 @@ export const ScanHistoryList = memo(function ScanHistoryList({
     recordDiagnostic("history.selection.cancelled");
     setSelectionMode(false);
     setSelectedIds([]);
-    setDeleteFailed(false);
+    setDeletePhase("idle");
     historyHeadingRef.current?.focus({ preventScroll: true });
   };
 
   const selectAllMatching = () => {
-    recordDiagnostic("history.selection.all", { count: filteredScans.length });
-    // Capture the current matching IDs across pages. Later arrivals need
-    // another deliberate selection action.
-    setSelectedIds(filteredScans.map((scan) => scan.id));
+    if (!selection.data) return;
+    recordDiagnostic("history.selection.all", { count: selection.data.length });
+    // Capture matching IDs now. Later arrivals need another deliberate selection.
+    setSelectedIds([...selection.data]);
   };
 
   const openDeleteConfirmation = () => {
-    setDeleteFailed(false);
+    setDeletePhase("idle");
     setConfirmationIds([...activeSelectedIds]);
   };
 
@@ -209,13 +178,14 @@ export const ScanHistoryList = memo(function ScanHistoryList({
     if (deletingRef.current) return;
     // The trash button only opens this same confirmation. Keep its one ID
     // fixed even if new scans arrive before the user presses Delete.
-    setDeleteFailed(false);
+    setDeletePhase("idle");
     setConfirmationIds([id]);
   }, []);
 
   const handleConfirmDelete = async () => {
     if (
       !confirmationIds?.length ||
+      isDeleting ||
       deletingRef.current ||
       (!onDeleteScans && confirmationIds.length !== 1)
     ) {
@@ -230,65 +200,40 @@ export const ScanHistoryList = memo(function ScanHistoryList({
       count: idsToDelete.length,
     });
     deletingRef.current = true;
-    setIsDeleting(true);
-    setDeleteFailed(false);
+    setDeletePhase("writing");
     try {
       // Await the local save for either one trash-button scan or a batch.
       // Closing early would hide a failed deletion instead of offering retry.
       if (onDeleteScans) await onDeleteScans(idsToDelete);
       else await onDeleteScan(idsToDelete[0]);
       recordDiagnostic("history.delete.caller.completed", { operation });
-      setSelectedIds([]);
-      setSelectionMode(false);
-      setConfirmationIds(null);
     } catch (error) {
       recordDiagnostic("history.delete.caller.failed", {
         operation,
         errorName: diagnosticErrorName(error),
       });
       // Keep the confirmation and selection available for a deliberate retry.
-      setDeleteFailed(true);
+      setDeletePhase("failed");
+      return;
     } finally {
       deletingRef.current = false;
-      setIsDeleting(false);
     }
+
+    historyPage.refreshAfterDelete();
+    setDeletePhase("refreshing");
   };
 
-  // Keep the selected page valid when deletion removes the last page.
-  const totalPages = Math.ceil(filteredScans.length / itemsPerPage) || 1;
-  if (currentPage > totalPages) {
-    setPagination((current) => ({ ...current, currentPage: totalPages }));
-  }
-
-  const visibleScans = useMemo(() => {
-    if (!isFullHistoryPage) {
-      // Render one Home card on phones and up to four on desktop. Extra phone
-      // cards are not mounted, so their photos do not need loading.
-      return filteredScans.slice(0, itemsPerPage);
-    }
-    const startIndex = (currentPage - 1) * itemsPerPage;
-    return filteredScans.slice(startIndex, startIndex + itemsPerPage);
-  }, [filteredScans, currentPage, itemsPerPage, isFullHistoryPage]);
-
-  // Back to page 1 on every search or filter change, otherwise a user sitting on
-  // page 4 of the old results would land on a page the new results do not have.
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(e.target.value);
-    // Typing or clearing search starts with all conditions so an old filter
-    // cannot hide matching scans.
-    setFilterCategory("all");
-    // Close the phone's filter bar and return its icon to the inactive state.
+    historyPage.setSearch(e.target.value);
     setFiltersOpen(false);
-    setPagination((current) => ({ ...current, currentPage: 1 }));
     setSelectedIds([]);
-    setDeleteFailed(false);
+    setDeletePhase("idle");
   };
 
   const handleFilterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    setFilterCategory(e.target.value);
-    setPagination((current) => ({ ...current, currentPage: 1 }));
+    historyPage.setCategory(e.target.value as ScanCategory);
     setSelectedIds([]);
-    setDeleteFailed(false);
+    setDeletePhase("idle");
   };
 
   return (
@@ -338,7 +283,7 @@ export const ScanHistoryList = memo(function ScanHistoryList({
                   type="button"
                   onClick={selectAllMatching}
                   aria-describedby={selectionHintId}
-                  disabled={isDeleting || filteredScans.length === 0}
+                  disabled={isDeleting || !selection.data?.length || !data}
                   className="min-h-11 min-w-11 rounded-xl px-3 py-2 text-sm font-bold text-[#277839] cursor-pointer hover:bg-[#eaf3e5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#277839] disabled:cursor-default disabled:opacity-50 md:ml-auto md:border md:border-[#277839] md:bg-white md:px-4"
                 >
                   <span className="md:hidden">
@@ -347,14 +292,18 @@ export const ScanHistoryList = memo(function ScanHistoryList({
                   <span className="hidden md:inline">
                     {t.historySelectAllCountBtn.replace(
                       "{n}",
-                      String(filteredScans.length),
+                      String(matchingCount),
                     )}
                   </span>
                 </button>
                 <button
                   type="button"
                   onClick={openDeleteConfirmation}
-                  disabled={isDeleting || activeSelectedIds.length === 0}
+                  disabled={
+                    isDeleting ||
+                    !selection.data ||
+                    activeSelectedIds.length === 0
+                  }
                   className="hidden min-h-11 items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2 text-sm font-bold text-white cursor-pointer hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700 disabled:cursor-default disabled:opacity-50 md:inline-flex"
                 >
                   <Icon name="trash" size={16} aria-hidden="true" />
@@ -397,6 +346,7 @@ export const ScanHistoryList = memo(function ScanHistoryList({
                 type="text"
                 aria-label={t.searchPlaceholder}
                 placeholder={t.searchPlaceholder}
+                maxLength={200}
                 value={searchQuery}
                 onChange={handleSearchChange}
                 disabled={isDeleting}
@@ -501,7 +451,25 @@ export const ScanHistoryList = memo(function ScanHistoryList({
         </p>
       )}
 
-      {!hasUserScans ? (
+      {historyPage.error || selection.error ? (
+        <div role="alert" className="py-6 text-center text-sm text-[#143519]">
+          <p>{t.historyLoadFailed}</p>
+          <button
+            type="button"
+            className="min-h-11 font-bold underline"
+            onClick={() => {
+              if (historyPage.error) historyPage.retry();
+              if (selection.error) selection.retry();
+            }}
+          >
+            {t.retryPhotoCheckBtn}
+          </button>
+        </div>
+      ) : !data ? (
+        <p role="status" className="py-8 text-center text-sm text-[#526856]">
+          {t.historyLoading}
+        </p>
+      ) : !hasUserScans ? (
         <div className="bg-[#eaf3e5] border border-[#d3e3ca] p-6 sm:p-12 rounded-3xl text-center flex flex-col items-center justify-center gap-2 shadow-xs">
           <Icon name="history" size={27} />
           <h4 className="text-sm sm:text-base font-bold text-[#143519]">
@@ -523,13 +491,14 @@ export const ScanHistoryList = memo(function ScanHistoryList({
             </button>
           )}
         </div>
-      ) : filteredScans.length === 0 ? (
+      ) : visibleScans.length === 0 ? (
         <p role="status" className="py-8 text-center text-sm text-[#526856]">
           {t.historyNoMatchingResults}
         </p>
       ) : (
         <div
-          className={`grid ${isFullHistoryPage ? "grid-cols-1 md:grid-cols-2 md:gap-6 lg:grid-cols-3" : "w-full max-w-sm grid-cols-1 gap-4 sm:gap-6 md:max-w-none md:grid-cols-4"}`}
+          aria-busy={pagePending}
+          className={`grid ${isFullHistoryPage ? "grid-cols-1 md:grid-cols-2 md:gap-6 lg:grid-cols-3" : "w-full max-w-sm grid-cols-1 gap-4 sm:gap-6 md:max-w-none md:grid-cols-4"} ${pageRows}`}
         >
           {visibleScans.map((scan) => (
             <ScanCard
@@ -553,7 +522,9 @@ export const ScanHistoryList = memo(function ScanHistoryList({
         <button
           type="button"
           onClick={openDeleteConfirmation}
-          disabled={isDeleting || activeSelectedIds.length === 0}
+          disabled={
+            isDeleting || !selection.data || activeSelectedIds.length === 0
+          }
           className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-3 text-sm font-bold text-white cursor-pointer hover:bg-rose-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700 disabled:cursor-default disabled:opacity-50 md:hidden"
         >
           <Icon name="trash" size={17} aria-hidden="true" />
@@ -565,20 +536,17 @@ export const ScanHistoryList = memo(function ScanHistoryList({
       )}
 
       {/* History uses four records on mobile and six at the md breakpoint. */}
-      {isFullHistoryPage && hasUserScans && totalPages > 1 && (
+      {showPager && (
         <nav
           aria-label={t.scanHistoryTitle}
+          aria-busy={pagePending}
           className="flex items-center justify-center gap-3 pt-2 w-full"
         >
           <button
             type="button"
             aria-label={t.previousPage}
-            onClick={() =>
-              setPagination((current) => ({
-                ...current,
-                currentPage: Math.max(current.currentPage - 1, 1),
-              }))
-            }
+            aria-disabled={pagePending || undefined}
+            onClick={() => historyPage.setPage(currentPage - 1)}
             disabled={currentPage === 1 || isDeleting}
             className="h-11 w-11 shrink-0 rounded-xl border border-[#d2e2c4] bg-white text-[#143519] text-lg font-bold transition-colors hover:bg-[#f0f7eb] cursor-pointer disabled:bg-[#eaf3e5] disabled:text-[#738a77] disabled:cursor-not-allowed"
           >
@@ -596,12 +564,8 @@ export const ScanHistoryList = memo(function ScanHistoryList({
           <button
             type="button"
             aria-label={t.nextPage}
-            onClick={() =>
-              setPagination((current) => ({
-                ...current,
-                currentPage: Math.min(current.currentPage + 1, totalPages),
-              }))
-            }
+            aria-disabled={pagePending || undefined}
+            onClick={() => historyPage.setPage(currentPage + 1)}
             disabled={currentPage === totalPages || isDeleting}
             className="h-11 w-11 shrink-0 rounded-xl border border-[#d2e2c4] bg-white text-[#143519] text-lg font-bold transition-colors hover:bg-[#f0f7eb] cursor-pointer disabled:bg-[#eaf3e5] disabled:text-[#738a77] disabled:cursor-not-allowed"
           >
@@ -615,7 +579,7 @@ export const ScanHistoryList = memo(function ScanHistoryList({
           count={confirmationIds.length}
           language={language}
           isDeleting={isDeleting}
-          hasError={deleteFailed}
+          hasError={deletePhase === "failed"}
           onConfirm={() => void handleConfirmDelete()}
           onCancel={() => {
             recordDiagnostic("history.delete.cancelled");

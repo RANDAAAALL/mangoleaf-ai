@@ -62,7 +62,7 @@ export function DeleteScansModal({
   }, [fallbackFocusRef]);
 
   useEffect(() => {
-    // All actions are disabled while the local deletion is being saved.
+    // Keep actions disabled through the local write and the following page read.
     // Focus the dialog itself rather than leaving focus on a disabled button.
     if (isDeleting) dialogRef.current?.focus({ preventScroll: true });
     else if (document.activeElement === dialogRef.current) {

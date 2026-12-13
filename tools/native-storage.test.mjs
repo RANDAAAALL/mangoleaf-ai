@@ -15,9 +15,17 @@ import assert from 'node:assert/strict'; import {mock} from 'bun:test';
 globalThis.window={location:{origin:'https://appassets.androidplatform.net'}};
 let rows=[],reads=0,fetches=0,missing=true,listError=false,heldRead;
 const row=id=>({id,disease_name:'fixture',confidence:0.5,updated_at:'2026-10-23T00:00:00Z',photoUri:'https://appassets.androidplatform.net/_native/photos/'+id});
-mock.module('./src/lib/native-bridge.ts',()=>({nativeRequest:async method=>{assert.equal(method,'storage.report.list');reads++;if(listError)throw Error('SQLite unavailable');const snapshot=rows;if(heldRead)await heldRead;return snapshot;}}));
+mock.module('./src/lib/native-bridge.ts',()=>({nativeRequest:async (method,request)=>{
+  assert.equal(method,'storage.report.page');
+  reads++;if(listError)throw Error('SQLite unavailable');
+  const snapshot=rows;
+  if(heldRead)await heldRead;
+  const {page,size}=request;
+  return {rows:snapshot.slice((page-1)*size,page*size),page,counts:{all:snapshot.length},hasScans:!!snapshot.length};
+}}));
 globalThis.fetch=async url=>{fetches++;assert.ok(String(url).startsWith('https://appassets.androidplatform.net/_native/photos/'));return String(url).endsWith('/missing')&&missing ? new Response(null,{status:404}) : new Response('local photo',{headers:{'Content-Type':'image/jpeg'}})};
-const {readNativeScans}=await import('./src/lib/native-storage.ts');
+const {readNativeScanPage}=await import('./src/lib/native-storage.ts');
+const readNativeScans=async (page=1)=>(await readNativeScanPage({page,size:4,search:"",category:"all",recent:false})).rows;
 `;
 
 test("History lists readable/missing-photo metadata without opening any photo", () => {
@@ -37,7 +45,10 @@ test("overlapping History reads share metadata and later refreshes keep private 
 
 test("a large History retains no photo Blobs and refuses non-private photo references", () => {
   run(`rows=Array.from({length:500},(_,i)=>row('photo'+i));const all=await readNativeScans();
-    assert.equal(all.length,500);assert.ok(all.every(r=>!('image_blob' in r)));assert.equal(fetches,0);
+    assert.equal(all.length,4);
+    const [second,home]=await Promise.all([readNativeScans(2),readNativeScanPage({recent:true,size:1,page:1,category:'all',search:''})]);
+    assert.equal(second[0].id,'photo4');assert.equal(home.rows.length,1);assert.equal(reads,3);
+    assert.ok(all.every(r=>!('image_blob' in r)));assert.equal(fetches,0);
     rows=[{...row('invalid'),photoUri:'https://private-cloud.invalid/photo',image_url:'https://legacy.invalid/photo'}];
     const result=await readNativeScans();assert.equal(result.length,1);assert.equal(result[0].photoUri,null);assert.equal(fetches,0);`);
 });

@@ -122,7 +122,7 @@ export async function openBackupHarness(
               id: request.id,
               result: {
                 bridgeVersion: 1,
-                schemaVersion: 1,
+                schemaVersion: 2,
                 cloudEnvironment: new URLSearchParams(location.search).has(
                   "production",
                 )
@@ -131,8 +131,8 @@ export async function openBackupHarness(
                 hostVersionName: new URLSearchParams(location.search).has(
                   "production",
                 )
-                  ? "0.1.9"
-                  : "0.1.9-dev",
+                  ? "0.1.13"
+                  : "0.1.13-dev",
                 connected: true,
                 validated: !new URLSearchParams(location.search).has("offline"),
               },

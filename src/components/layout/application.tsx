@@ -3,12 +3,9 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { type ScanRecord, type DiseaseGuideline } from "@/lib/db";
 import type { ScanListRecord } from "@/lib/scan-photo";
+import { useScanPage } from "@/hooks/useScanPage";
 import { useStorageQuery } from "@/hooks/useStorageQuery";
-import {
-  readStoredScans,
-  readStoredGuidelines,
-  findStoredScan,
-} from "@/lib/app-storage";
+import { readStoredGuidelines, findStoredScan } from "@/lib/app-storage";
 import {
   isAndroidBuild,
   connectionHint,
@@ -307,17 +304,13 @@ export function Application() {
     }
   }, []);
 
-  // SQLite lists metadata only; cards/details load their own private photos.
-  // Legacy deletion tombstones remain hidden and date ordering uses the index.
-  const { data: scansQuery, error: scansError } = useStorageQuery(
-    readStoredScans,
-    "reports",
-  );
-  const activeScans = useMemo(() => scansQuery ?? [], [scansQuery]);
+  // The same bounded read drives the visible tab and native startup readiness.
+  const historyPage = useScanPage(activeTab !== "history");
+  const { data: scansQuery } = historyPage;
 
   useEffect(() => {
     if (scansQuery !== undefined)
-      recordDiagnostic("history.loaded", { count: scansQuery.length });
+      recordDiagnostic("history.loaded", { count: scansQuery.rows.length });
   }, [scansQuery]);
 
   useEffect(() => {
@@ -939,15 +932,14 @@ export function Application() {
           tabIndex={-1}
           className="max-w-7xl mx-auto px-6 py-8 pb-28 md:pb-8 flex flex-col outline-none"
         >
-          {isAndroidBuild() &&
-            (nativeFailed || scansError || guidelinesError) && (
-              <p
-                role="alert"
-                className="mb-4 rounded-xl border border-red-300 p-4"
-              >
-                {translations[language].nativeStartupError}
-              </p>
-            )}
+          {isAndroidBuild() && (nativeFailed || guidelinesError) && (
+            <p
+              role="alert"
+              className="mb-4 rounded-xl border border-red-300 p-4"
+            >
+              {translations[language].nativeStartupError}
+            </p>
+          )}
           {modelLoadFailed && (
             <ModelStatusBanner
               language={language}
@@ -964,7 +956,7 @@ export function Application() {
           <div key={activeTab} className="tab-panel-fade-in flex flex-col">
             {activeTab === "home" && (
               <HomeTab
-                scans={activeScans}
+                historyPage={historyPage}
                 language={language}
                 onSelectScan={setSelectedScan}
                 onDeleteScan={deleteScan}
@@ -976,7 +968,7 @@ export function Application() {
 
             {activeTab === "history" && (
               <HistoryTab
-                scans={activeScans}
+                historyPage={historyPage}
                 language={language}
                 onSelectScan={setSelectedScan}
                 onDeleteScan={deleteScan}

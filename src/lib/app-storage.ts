@@ -4,22 +4,76 @@ import {
   findNativeScan,
   notifyStorageChange,
   readNativeGuidelines,
-  readNativeScans,
+  readNativeScanPage,
 } from "@/lib/native-storage";
 import {
   sameGuidelineSnapshot,
   type GuidelineChange,
 } from "@/lib/guidelines-sync";
-import type { ScanListRecord } from "@/lib/scan-photo";
+import {
+  scanCategories,
+  type ScanFilter,
+  type ScanPage,
+  type ScanPageRequest,
+} from "@/lib/scan-page";
 
-/** The Android branch never opens IndexedDB or falls back after a native failure. */
-export function readStoredScans(): Promise<ScanListRecord[]> {
-  if (isAndroidBuild()) return readNativeScans();
+// Only isolated browser compatibility fixtures use the preserved Dexie store.
+function legacyScans(search: string) {
   return db.scans
     .orderBy("updated_at")
     .reverse()
-    .filter((row) => row._status !== "pending-delete")
-    .toArray();
+    .filter(
+      (row) =>
+        row._status !== "pending-delete" &&
+        row.disease_name.toLowerCase().includes(search.toLowerCase()),
+    );
+}
+
+export async function readScanPage(
+  request: ScanPageRequest,
+): Promise<ScanPage> {
+  if (isAndroidBuild()) return readNativeScanPage(request);
+  const { recent, search, category, page, size } = request;
+  if (recent) {
+    const rows = await legacyScans("").limit(size).toArray();
+    return { rows, page: 1, hasScans: rows.length > 0, counts: {} };
+  }
+  const matches = await legacyScans(search).toArray();
+  const counts: ScanPage["counts"] = { all: matches.length };
+  for (const key of scanCategories) {
+    if (key !== "all")
+      counts[key] = matches.filter((scan) =>
+        scan.disease_name.toLowerCase().includes(key),
+      ).length;
+  }
+  const filtered =
+    category === "all"
+      ? matches
+      : matches.filter((scan) =>
+          scan.disease_name.toLowerCase().includes(category),
+        );
+  const actualPage = Math.min(page, Math.ceil(filtered.length / size) || 1);
+  return {
+    rows: filtered.slice((actualPage - 1) * size, actualPage * size),
+    page: actualPage,
+    hasScans:
+      matches.length > 0 || (await legacyScans("").first()) !== undefined,
+    counts,
+  };
+}
+
+export async function readMatchingScanIds(
+  filter: ScanFilter,
+): Promise<string[]> {
+  if (isAndroidBuild())
+    return nativeRequest<string[]>("storage.report.matchingIds", filter);
+  return legacyScans(filter.search)
+    .and(
+      (scan) =>
+        filter.category === "all" ||
+        scan.disease_name.toLowerCase().includes(filter.category),
+    )
+    .primaryKeys();
 }
 
 export function findStoredScan(hash: string, modelVersion: string) {

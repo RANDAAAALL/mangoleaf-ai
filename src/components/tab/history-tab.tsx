@@ -1,10 +1,11 @@
+import type { ScanPageController } from "@/hooks/useScanPage";
 import { memo } from "react";
 import { type ScanListRecord } from "@/lib/scan-photo";
 import { type Language } from "@/lib/translations";
 import { ScanHistoryList } from "@/components/scan/scan-history-list";
 
 interface HistoryTabProps {
-  scans: ScanListRecord[];
+  historyPage: ScanPageController;
   language: Language;
   onSelectScan: (scan: ScanListRecord) => void;
   onDeleteScan: (id: string) => Promise<void>;
@@ -13,7 +14,7 @@ interface HistoryTabProps {
 }
 
 export const HistoryTab = memo(function HistoryTab({
-  scans,
+  historyPage,
   language,
   onSelectScan,
   onDeleteScan,
@@ -22,13 +23,12 @@ export const HistoryTab = memo(function HistoryTab({
 }: HistoryTabProps) {
   return (
     <ScanHistoryList
-      scans={scans}
+      historyPage={historyPage}
       language={language}
       onSelectScan={onSelectScan}
       onDeleteScan={onDeleteScan}
       onDeleteScans={onDeleteScans}
       onScanPress={onScanPress}
-      isFullHistoryPage={true}
     />
   );
 });

@@ -142,7 +142,7 @@ export function connectionHint() {
 export function initializeNativeRuntime() {
   if (!initialization) {
     initialization = nativeRequest<NativeInfo>("app.info").then((info) => {
-      if (info.bridgeVersion !== 1 || info.schemaVersion !== 1)
+      if (info.bridgeVersion !== 1 || info.schemaVersion !== 2)
         throw bridgeError("INCOMPATIBLE");
       connection = {
         connected: info.connected === true,

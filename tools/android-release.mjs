@@ -53,7 +53,7 @@ export function validateReleaseReceipt(receipt, apkBytes, expectedCertificate) {
     !/^\d+\.\d+\.\d+$/.test(receipt.nativeVersionName) ||
     !/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(receipt.bundleVersion) ||
     receipt.bridgeVersion !== 1 ||
-    receipt.schemaVersion !== 1 ||
+    receipt.schemaVersion !== (receipt.nativeVersionCode >= 14 ? 2 : 1) ||
     !Number.isSafeInteger(receipt.bundledSequence) ||
     receipt.bundledSequence < 1 ||
     !Number.isSafeInteger(receipt.packagedWebFiles) ||

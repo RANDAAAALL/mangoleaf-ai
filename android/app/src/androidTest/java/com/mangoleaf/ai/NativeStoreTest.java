@@ -41,6 +41,101 @@ public final class NativeStoreTest {
         return (JSONObject) store.dispatch("storage.report.save", new JSONObject().put("record", record));
     }
 
+    private JSONObject page(int number, int size, boolean recent, String search, String category) throws Exception {
+        return (JSONObject) store.dispatch("storage.report.page", new JSONObject().put("page", number)
+            .put("size", size).put("recent", recent).put("search", search).put("category", category));
+    }
+
+    @Test public void historyPagesClampAfterDeleteAndRefreshOnImport() throws Exception {
+        assertFalse(page(1, 4, false, "", "all").getBoolean("hasScans"));
+        for (int i = 0; i < 9; i++) {
+            save(record("entry-" + i, "local-only").put("disease_name", i < 7 ? "Mango Scab" : "Healthy Fruit"));
+        }
+        save(record("hidden", "pending-delete"));
+        JSONObject home = page(1, 1, true, "", "all");
+        assertEquals(1, home.getJSONArray("rows").length());
+        assertEquals(0, home.getJSONObject("counts").length());
+        assertEquals(4, page(1, 4, true, "", "all").getJSONArray("rows").length());
+        assertEquals(6, page(1, 6, false, "", "all").getJSONArray("rows").length());
+        JSONObject second = page(2, 4, false, "", "all");
+        assertEquals("entry-4", second.getJSONArray("rows").getJSONObject(0).getString("id"));
+        assertEquals(9, second.getJSONObject("counts").getInt("all"));
+        assertEquals(7, second.getJSONObject("counts").getInt("scab"));
+        assertEquals(2, second.getJSONObject("counts").getInt("healthy"));
+        assertEquals(3, page(2, 4, false, "MaNgO", "scab").getJSONArray("rows").length());
+        JSONObject empty = page(1, 4, false, "%_", "all");
+        assertTrue(empty.getBoolean("hasScans"));
+        assertEquals(0, empty.getJSONArray("rows").length());
+        JSONArray ids = (JSONArray) store.dispatch("storage.report.matchingIds",
+            new JSONObject().put("search", "sc").put("category", "scab"));
+        assertEquals(7, ids.length());
+        assertEquals(9, ((JSONArray) store.dispatch("storage.report.list", new JSONObject())).length());
+        store.dispatch("storage.report.delete", new JSONObject().put("ids", new JSONArray().put("entry-8")));
+        assertEquals(2, page(3, 4, false, "", "all").getInt("page"));
+        store.dispatch("storage.report.delete", new JSONObject().put("ids", ids));
+        assertEquals(1, page(2, 4, false, "", "all").getJSONObject("counts").getInt("all"));
+        JSONObject restored = record("restored", "local-only").put("updated_at", "2026-11-01T00:00:00.000Z");
+        store.dispatch("storage.import", new JSONObject().put("records", new JSONArray()
+            .put(new JSONObject().put("record", restored))));
+        assertEquals(2, page(1, 4, false, "", "all").getJSONObject("counts").getInt("healthy"));
+        assertEquals("restored", page(1, 1, true, "", "all").getJSONArray("rows").getJSONObject(0).getString("id"));
+        assertThrows(IllegalArgumentException.class, () -> page(1, 500, false, "", "all"));
+        assertThrows(IllegalArgumentException.class, () -> page(1, 4, false, "", "unknown"));
+        assertThrows(IllegalArgumentException.class, () -> page(0, 4, false, "", "all"));
+    }
+
+    @Test public void migrateLargeHistoryInPlaceAndPreserveHiddenRows() throws Exception {
+        // Recreate the original schema in the disposable test database only.
+        store.close();
+        try (android.database.sqlite.SQLiteDatabase old = context.openOrCreateDatabase(
+                "mangoleaf-native-test.db", Context.MODE_PRIVATE, null)) {
+            old.execSQL("CREATE TABLE reports (id TEXT PRIMARY KEY NOT NULL, record TEXT NOT NULL, photo_name TEXT,"
+                + " photo_mime TEXT, photo_sha256 TEXT, image_hash TEXT, model_version TEXT, status TEXT, updated_at TEXT NOT NULL)");
+            old.beginTransaction();
+            try {
+                for (int i = 0; i <= 500; i++) {
+                    String id = "legacy-" + i;
+                    String status = i == 500 ? "pending-delete" : "local-only";
+                    JSONObject row = record(id, status);
+                    old.execSQL("INSERT INTO reports(id,record,photo_name,status,updated_at) VALUES(?,?,?,?,?)",
+                        new Object[]{id, row.toString(), id + ".jpg", status, row.getString("updated_at")});
+                }
+                old.setVersion(1);
+                old.setTransactionSuccessful();
+            } finally { old.endTransaction(); }
+        }
+        store = new NativeStore(context, "mangoleaf-native-test.db");
+        // Abort a later batch to check that the ALTER and earlier updates roll back together.
+        try (android.database.sqlite.SQLiteDatabase old = context.openOrCreateDatabase(
+                "mangoleaf-native-test.db", Context.MODE_PRIVATE, null)) {
+            old.execSQL("CREATE TRIGGER fail_upgrade BEFORE UPDATE ON reports WHEN OLD.id='legacy-400' "
+                + "BEGIN SELECT RAISE(ABORT, 'UPGRADE_TEST'); END");
+        }
+        assertThrows(android.database.sqlite.SQLiteException.class, () -> store.getWritableDatabase());
+        try (android.database.sqlite.SQLiteDatabase old = context.openOrCreateDatabase(
+                "mangoleaf-native-test.db", Context.MODE_PRIVATE, null);
+             android.database.Cursor rows = old.rawQuery("SELECT * FROM reports LIMIT 1", null)) {
+            assertEquals(1, old.getVersion());
+            assertEquals(-1, rows.getColumnIndex("disease_key"));
+            assertEquals(501, android.database.DatabaseUtils.queryNumEntries(old, "reports"));
+            old.execSQL("DROP TRIGGER fail_upgrade");
+        }
+        JSONObject last = page(125, 4, false, "LEAF", "healthy");
+        assertEquals(500, last.getJSONObject("counts").getInt("healthy"));
+        assertEquals(4, last.getJSONArray("rows").length());
+        assertEquals("v4.5.0", last.getJSONArray("rows").getJSONObject(0).getString("model_version"));
+        assertEquals(501, android.database.DatabaseUtils.queryNumEntries(store.getReadableDatabase(), "reports"));
+        assertEquals(2, store.getReadableDatabase().getVersion());
+        try (android.database.Cursor row = store.getReadableDatabase().rawQuery(
+                "SELECT record,photo_name,disease_key FROM reports WHERE id='legacy-400'", null)) {
+            assertTrue(row.moveToFirst());
+            assertEquals(record("legacy-400", "local-only").toString(), row.getString(0));
+            assertEquals("legacy-400.jpg", row.getString(1));
+            assertEquals("healthy leaf", row.getString(2));
+        }
+        assertEquals(1, page(1, 1, true, "", "all").getJSONArray("rows").length());
+    }
+
     @Test public void reportSaveIsIdempotentAndConflictsDoNotOverwrite() throws Exception {
         JSONObject record = record("one", "local-only").put("owner_id", "legacy-owner");
         save(record);

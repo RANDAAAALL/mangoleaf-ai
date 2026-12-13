@@ -9,25 +9,61 @@ import { observeStorageQuery } from "@/lib/storage-query";
 
 /** Browser queries observe Dexie; native queries refresh after committed SQLite operations. */
 export function useStorageQuery<T>(
-  query: () => Promise<T>,
+  query: (() => Promise<T>) | null,
   scope: StorageScope = "all",
+  previewKey?: string,
 ) {
-  const [state, setState] = useState<{ data?: T; error?: Error }>({});
+  const [attempt, retry] = useState(0);
+  const [state, setState] = useState<{
+    query: typeof query;
+    previewKey?: string;
+    attempt: number;
+    data?: T;
+    error?: Error;
+  }>();
+  // Drop multi-select IDs as soon as the caller stops observing that query.
+  if (!query && state) setState(undefined);
   useEffect(() => {
+    if (!query) return;
+    const publish = (data: T) => setState({ query, attempt, data, previewKey });
+    const fail = () =>
+      setState({
+        query,
+        attempt,
+        error: new Error("Local storage could not be read."),
+      });
     if (!isAndroidBuild()) {
       const subscription = liveQuery(query).subscribe({
-        next: (data) => setState({ data }),
-        error: () =>
-          setState({ error: new Error("Local storage could not be read.") }),
+        next: publish,
+        error: fail,
       });
       return () => subscription.unsubscribe();
     }
     return observeStorageQuery(
       query,
       (changed) => subscribeStorageChange(changed, scope),
-      (data) => setState({ data }),
-      () => setState({ error: new Error("Local storage could not be read.") }),
+      publish,
+      fail,
     );
-  }, [query, scope]);
-  return state;
+  }, [query, scope, attempt, previewKey]);
+  const current =
+    query && state?.query === query && state.attempt === attempt
+      ? state
+      : undefined;
+  // Only an opted-in caller may display the preceding result while a new read is pending.
+  // Keep it separate so callers never treat it as the answer to the new query.
+  const preview =
+    !current &&
+    query &&
+    previewKey !== undefined &&
+    state?.previewKey === previewKey &&
+    state.attempt === attempt
+      ? state.data
+      : undefined;
+  return {
+    data: current?.data,
+    preview,
+    error: current?.error,
+    retry: () => retry((value) => value + 1),
+  };
 }

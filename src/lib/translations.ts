@@ -349,6 +349,8 @@ export const translations = {
       "The selected scans could not be deleted. Please try again.",
     historyDeleteOneFailed:
       "The selected scan could not be deleted. Please try again.",
+    historyLoading: "Loading scans...",
+    historyLoadFailed: "Could not load saved scans.",
     historyNoMatchingResults: "No scans match your search or filter.",
 
     // Card & Scan Labels
@@ -912,6 +914,8 @@ export const translations = {
       "Wala mapapas ang mga gipiling scan. Palihug sulayi pag-usab.",
     historyDeleteOneFailed:
       "Wala mapapas ang gipiling scan. Palihug sulayi pag-usab.",
+    historyLoading: "Gikarga ang mga scan...",
+    historyLoadFailed: "Wala makarga ang mga na-save nga scan.",
     historyNoMatchingResults:
       "Walay scan nga nagtugma sa imong gipangita o filter.",
 

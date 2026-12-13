@@ -22,7 +22,7 @@ const port: {
         method === "app.info"
           ? {
               bridgeVersion: 1,
-              schemaVersion: 1,
+              schemaVersion: 2,
               hostVersion: 3,
               hostVersionName: query.has("missing-version")
                 ? undefined

@@ -329,7 +329,8 @@ export function validateDescriptor(descriptor, entries) {
     !Number.isSafeInteger(descriptor.nativeHostMax) ||
     descriptor.nativeHostMax < descriptor.nativeHostMin ||
     descriptor.bridgeVersion !== 1 ||
-    descriptor.schemaVersion !== 1 ||
+    descriptor.schemaVersion !== (descriptor.nativeHostMin >= 14 ? 2 : 1) ||
+    (descriptor.nativeHostMin < 14 && descriptor.nativeHostMax >= 14) ||
     !/^\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?$/.test(descriptor.bundleVersion)
   )
     throw new Error("Invalid bundle descriptor.");
@@ -380,10 +381,10 @@ export function prepareBundle(exportDirectory, outputDirectory, options) {
     protocol: 1,
     sequence: Number(options.sequence),
     bundleVersion: options.version,
-    nativeHostMin: Number(options.hostMin ?? 13),
-    nativeHostMax: Number(options.hostMax ?? 13),
+    nativeHostMin: Number(options.hostMin ?? 14),
+    nativeHostMax: Number(options.hostMax ?? 14),
     bridgeVersion: 1,
-    schemaVersion: 1,
+    schemaVersion: 2,
     modelIdentity: modelIdentity(files),
     sourceCommit: options.sourceCommit,
     files: files.map(({ path, bytes, sha256: hash }) => ({

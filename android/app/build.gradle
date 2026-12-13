@@ -29,11 +29,11 @@ android {
         applicationId 'com.mangoleaf.ai'
         minSdk 26
         targetSdk 36
-        versionCode 13
-        versionName '0.1.12'
+        versionCode 14
+        versionName '0.1.13'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
         buildConfigField 'int', 'BRIDGE_VERSION', '1'
-        buildConfigField 'int', 'SCHEMA_VERSION', '1'
+        buildConfigField 'int', 'SCHEMA_VERSION', '2'
         buildConfigField 'String', 'OTA_METADATA_URL', quoted(otaTrust.metadataUrl)
         buildConfigField 'String', 'OTA_SIGNATURE_URL', quoted(otaTrust.signatureUrl)
         buildConfigField 'String', 'OTA_ALLOWED_REPOSITORY', quoted(otaTrust.repository)
@@ -230,7 +230,7 @@ tasks.register("verify${variant}Bundle") {
                 || inputs.bundleVersion != descriptor.bundleVersion || inputs.sourceCommit != descriptor.sourceCommit
                 || !(inputs.fingerprint ==~ /[a-f0-9]{64}/)
                 || (variant == 'Release' && inputs.modelSource != 'committed-HEAD')
-                || descriptor.protocol != 1 || descriptor.bridgeVersion != 1 || descriptor.schemaVersion != 1
+                || descriptor.protocol != 1 || descriptor.bridgeVersion != 1 || descriptor.schemaVersion != 2
                 || descriptor.nativeHostMin > android.defaultConfig.versionCode
                 || descriptor.nativeHostMax < android.defaultConfig.versionCode) {
                 throw new GradleException('The packaged APK backend, model source, or native compatibility differs from its build target.')

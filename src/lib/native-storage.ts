@@ -1,6 +1,7 @@
 import type { ScanRecord, DiseaseGuideline } from "@/lib/db";
 import { nativeRequest } from "@/lib/native-bridge";
-import { nativePhotoUrl, type ScanListRecord } from "@/lib/scan-photo";
+import { nativePhotoUrl } from "@/lib/scan-photo";
+import type { ScanPage, ScanPageRequest } from "@/lib/scan-page";
 
 export type NativeRecord = Omit<ScanRecord, "image_blob"> & {
   photoUri?: string | null;
@@ -82,34 +83,44 @@ export async function serializeRecord(
   };
 }
 
-let historyRead: Promise<ScanListRecord[]> | undefined;
+const pageReads = new Map<string, Promise<ScanPage>>();
 
-/** List metadata only; mounted cards/details read their private photo through an img element. */
-async function readNativeHistory() {
-  const rows = await nativeRequest<NativeRecord[]>("storage.report.list");
-  return rows
-    .filter((row) => row._status !== "pending-delete")
-    .map((row) => ({
-      ...row,
-      photoUri: row.photoUri ? nativePhotoUrl(row.photoUri) : null,
-    }));
-}
-
-/** Collapse concurrent view refreshes; strict save/backup reads still validate their own local photo. */
-export function readNativeScans() {
-  historyRead ??= (async () => {
-    // A consumer joining after a notification must not inherit an older in-flight snapshot.
+/** Share only identical requests. A report change invalidates a pending snapshot. */
+export function readNativeScanPage(request: ScanPageRequest) {
+  const key = JSON.stringify(request);
+  const current = pageReads.get(key);
+  if (current) return current;
+  const read = (async () => {
     let revision: number;
-    let rows: ScanListRecord[];
+    let result: ScanPage;
     do {
       revision = storageRevision;
-      rows = await readNativeHistory();
+      result = await nativeRequest<ScanPage>("storage.report.page", request);
     } while (revision !== storageRevision);
-    return rows;
-  })().finally(() => {
-    historyRead = undefined;
-  });
-  return historyRead;
+    if (
+      !Array.isArray(result.rows) ||
+      result.rows.length > request.size ||
+      !Number.isSafeInteger(result.page) ||
+      result.page < 1 ||
+      result.page > request.page ||
+      typeof result.hasScans !== "boolean" ||
+      !result.counts ||
+      (!request.recent &&
+        !Number.isSafeInteger(result.counts[request.category]))
+    )
+      throw new Error("Invalid report page.");
+    return {
+      ...result,
+      rows: result.rows
+        .filter((row) => row._status !== "pending-delete")
+        .map((row) => ({
+          ...row,
+          photoUri: row.photoUri ? nativePhotoUrl(row.photoUri) : null,
+        })),
+    };
+  })().finally(() => pageReads.delete(key));
+  pageReads.set(key, read);
+  return read;
 }
 
 export async function findNativeScan(hash: string, modelVersion: string) {

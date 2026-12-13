@@ -88,12 +88,22 @@ test("same export produces identical archives with complete matching inventory",
   const descriptor = JSON.parse(
     readFileSync(join(first, "web/android-bundle.json"), "utf8"),
   );
-  expect(descriptor.nativeHostMin).toBe(13);
-  expect(descriptor.nativeHostMax).toBe(13);
+  expect(descriptor.nativeHostMin).toBe(14);
+  expect(descriptor.nativeHostMax).toBe(14);
+  expect(descriptor.schemaVersion).toBe(2);
   expect(entries.some((file) => file.path === "sw.js")).toBe(false);
   expect(entries.some((file) => file.path === "android-bundle.json")).toBe(
     true,
   );
+});
+
+test("schema 2 bundles cannot target previous Android hosts", () => {
+  const input = exported();
+  for (const hostMax of [13, 14]) {
+    expect(() =>
+      prepareBundle(input, folder(), { ...options(), hostMin: 13, hostMax }),
+    ).toThrow();
+  }
 });
 
 test("signatures authenticate exact metadata and archive bytes", () => {

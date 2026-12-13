@@ -32,6 +32,7 @@ final class NativeStore extends SQLiteOpenHelper {
     static final String PHOTO_PATH = "/_native/photos/";
     private final Context context;
     private final File photos;
+    private final ReportHistory history = new ReportHistory();
 
     /** SQLite can auto-rollback on FULL/IOERR; resource closing retains the first failure. */
     private static final class Transaction implements AutoCloseable {
@@ -49,7 +50,7 @@ final class NativeStore extends SQLiteOpenHelper {
     }
 
     NativeStore(Context context, String databaseName) {
-        super(context, databaseName, null, 1);
+        super(context, databaseName, null, BuildConfig.SCHEMA_VERSION);
         this.context = context.getApplicationContext();
         photos = new File(context.getFilesDir(), "mangoleaf-native.db".equals(databaseName) ? "photos" : "instrumentation-photos");
         if (!photos.isDirectory() && !photos.mkdirs()) throw new IllegalStateException("STORAGE_UNAVAILABLE");
@@ -61,7 +62,8 @@ final class NativeStore extends SQLiteOpenHelper {
     }
 
     @Override public void onCreate(SQLiteDatabase database) {
-        database.execSQL("CREATE TABLE reports (id TEXT PRIMARY KEY NOT NULL, record TEXT NOT NULL, photo_name TEXT, photo_mime TEXT, photo_sha256 TEXT, image_hash TEXT, model_version TEXT, status TEXT, updated_at TEXT NOT NULL)");
+        database.execSQL("CREATE TABLE reports (id TEXT PRIMARY KEY NOT NULL, record TEXT NOT NULL, photo_name TEXT, photo_mime TEXT, photo_sha256 TEXT, image_hash TEXT, model_version TEXT, status TEXT, updated_at TEXT NOT NULL, disease_key TEXT NOT NULL)");
+        ReportHistory.createIndex(database);
         database.execSQL("CREATE INDEX report_image_model ON reports(image_hash, model_version)");
         database.execSQL("CREATE INDEX report_updated ON reports(updated_at)");
         database.execSQL("CREATE UNIQUE INDEX report_photo ON reports(photo_name)");
@@ -71,12 +73,14 @@ final class NativeStore extends SQLiteOpenHelper {
     }
 
     @Override public void onUpgrade(SQLiteDatabase database, int oldVersion, int newVersion) {
-        // Future migrations must preserve records and stay compatible with bundle rollback.
-        throw new IllegalStateException("UNSUPPORTED_SCHEMA");
+        if (oldVersion != 1 || newVersion != 2) throw new IllegalStateException("UNSUPPORTED_SCHEMA");
+        ReportHistory.upgrade(database);
     }
 
     synchronized Object dispatch(String method, JSONObject payload) throws Exception {
         return switch (method) {
+            case "storage.report.page" -> history.page(getReadableDatabase(), payload);
+            case "storage.report.matchingIds" -> history.matchingIds(getReadableDatabase(), payload);
             case "storage.report.list" -> listReports(false);
             case "storage.report.get" -> getReport(payload.getString("id"));
             case "storage.report.findByHash" -> findByHash(payload.getString("hash"), payload.getString("modelVersion"));
@@ -142,7 +146,7 @@ final class NativeStore extends SQLiteOpenHelper {
         }
     }
 
-    private JSONObject withPhoto(String json, String photoName) throws JSONException {
+    static JSONObject withPhoto(String json, String photoName) throws JSONException {
         JSONObject record = new JSONObject(json);
         record.put("photoUri", photoName == null ? JSONObject.NULL : MainActivity.APP_ORIGIN + PHOTO_PATH + photoName);
         return record;
@@ -231,7 +235,9 @@ final class NativeStore extends SQLiteOpenHelper {
         values.put("model_version", nullable(prepared.metadata(), "model_version"));
         values.put("status", nullable(prepared.metadata(), "_status"));
         values.put("updated_at", prepared.metadata().getString("updated_at"));
+        values.put("disease_key", ReportHistory.diseaseKey(prepared.metadata()));
         database.insertOrThrow("reports", null, values);
+        history.invalidate();
         return withPhoto(prepared.metadata().toString(), name);
     }
 
@@ -259,6 +265,7 @@ final class NativeStore extends SQLiteOpenHelper {
                     if (cursor.moveToFirst() && !cursor.isNull(0)) names.add(cursor.getString(0));
                 }
                 database.delete("reports", "id=?", new String[]{id});
+                history.invalidate();
                 // Keep local deletion intent independent of photos and replaceable web bundles.
                 // A later account recovery must not revive a report this installation deleted.
                 ContentValues tombstone = new ContentValues();
