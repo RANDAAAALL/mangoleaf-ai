@@ -4,13 +4,18 @@
 
 | Item                     | Verified identity                                          |
 | ------------------------ | ---------------------------------------------------------- |
-| Shared app/web bundle    | `0.13.3` in the checkout                                   |
+| Shared app/web bundle    | `0.13.4` in the checkout (unreleased)                      |
 | Public website           | `App v0.13.3` / Model V5.1.0 observed on December 10, 2026 |
 | Published Production APK | `v0.1.12` / code `13`                                      |
-| Debug build label        | `0.1.12-dev` / code `13` in the checkout                   |
+| Candidate APK            | `0.1.13` / code `14` (unreleased)                          |
+| Debug build label        | `0.1.13-dev` / code `14` in the checkout                   |
 | OTA                      | Published sequence `10`, compatible with host code `13`    |
-| Bridge / SQLite schema   | `1` / `1`                                                  |
-| Adopted model            | MobileNetV3-Large V5.1.0, 70% confidence rule              |
+| Bridge / SQLite schema   | Candidate `1` / `2`, published host 13 `1` / `1`           |
+| Adopted repository model | MobileNetV3-Large V6.0.0 with Unknown and an 85% cutoff    |
+
+The working website displays `v6.0.0` and provides information and Android installation. Scanning runs in the APK. [V6.0.0](AI_MODEL_VERSIONING.md#current-repository-model-v600) is the default Android model. Use the [explicit Debug build](ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides. The published APK 0.1.12 retains V5.1.0 and its 70% cutoff.
+
+The [pagination candidate](history/PWA_RELEASE_HISTORY.md) changes the shared application code and the native Android host. Its Android export targets host 14 only. The companion website still offers Home, About and installation. Deployment and publication remain pending.
 
 [GitHub release v0.13.3](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.3) lists the official APK and signed OTA assets. The [public website](https://mangoleafai.vercel.app/) is the companion PWA. Users install and update the Android APK through Android's package installer. Current APK Settings keeps language and private backup, plus Diagnostic logs in Debug. Native signed web-bundle checks remain available on compatible Production builds. See the [published artifact record](history/ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification) for exact hashes and verification scope.
 

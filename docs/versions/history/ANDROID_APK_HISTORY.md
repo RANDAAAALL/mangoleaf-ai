@@ -1,5 +1,13 @@
 # Android APK release and implementation history
 
+## APK v0.1.13/code 14 model selection (December 14, 2026)
+
+The unreleased host 14 candidate now targets [V6.0.0](AI_MODEL_HISTORY.md#v600-repository-adoption-december-14-2026). Bridge 1, SQLite 2, the backup protocol and host bounds 14-14 remain unchanged. The pre-commit tests used the [working-model Debug build](../ANDROID_APK_VERSIONING.md#working-model-debug-build). Default builds now read V6.0.0 from Git. Verify the packaged receipt and model separately from the host version. Production signing, physical checks and publication remain pending.
+
+## APK v0.1.13/code 14 pagination candidate (December 13, 2026)
+
+Unreleased app/web 0.13.4, Debug 0.1.13-dev, host range 14-14, bridge 1, SQLite 2, Model V5.1.0. The host adds `storage.report.page` and `storage.report.matchingIds` while retaining `storage.report.list` for complete backup reads and compatibility. The local migration builds search keys and a visible-row index without rewriting stored JSON or photos. [Upgrade and rollback](../ANDROID_APK_VERSIONING.md#current-native-identity) require a compatible APK. Host 13 receipts keep their original schema and bounds. Production signing, physical upgrade checks and publication remain pending.
+
 ## Published v0.13.3 artifacts (December 10, 2026 verification)
 
 GitHub published [v0.13.3](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.3) on November 18, 2026 Philippine time. The release lists Android APK **v0.1.12 / code 13** and Model **V5.1.0**. Its asset digests match the retained APK, web ZIP, update manifest, and signature. The APK receipt records app/web **0.13.3** and commit `621aa1d42dce4be6ac109e709c0b5854b175c44a`. The published manifest matches OTA sequence **10**, host bounds **13-13**, and bridge/SQLite schema **1/1**.

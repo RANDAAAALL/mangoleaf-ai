@@ -82,7 +82,7 @@ Expected: the selected photograph is previewed; Retake reopens selection; cancel
 ### PAFC05 - Fresh diagnosis and result
 
 1. Choose an approved photo without an existing current-model report and run diagnosis. Wait for processing to finish.
-2. Check the photo, displayed label, confidence, Details and saved entry. Repeat with an approved unsupported photo; record its actual output, even if it receives an accepted mango label.
+2. Check the photo, label, Details and saved entry. For V6.0.0, Unknown at 85% or above should show **Not A Mango Class** with the same gray colors as **Uncertain / Unrecognized**. Only that badge hides the photo percentage. Repeat with an approved unsupported photo and record its actual output, even if it receives an accepted mango label.
 3. In Production, check that the Debug class-probability table is absent. Close Details using its own Close control.
 
 Expected: processing produces a readable result for the selected photo, with appropriate accepted/uncertain presentation. Classifying an unsupported photo as mango is recorded separately as a model false acceptance; this function check does not establish classification accuracy.
@@ -98,7 +98,9 @@ Expected: committed reports, photographs and Details remain available.
 
 1. Search for a displayed report name, then search for text that matches nothing. Clear the search.
 2. Select available filters and check the displayed reports and counts. Open a report's Details and close it.
-3. Use enough approved reports to display more than one page. Move forward and backward with the History page controls, including after a filter or approved deletion changes the list.
+3. Use at least nine approved test reports. Check the newest Home preview and move forward and backward in History. Below 768 CSS pixels expect one preview and four per page. At or above 768 expect up to four previews and six per page.
+4. Move to a partially filled last page and back several times. Include a two-line Uncertain label on one page if available. Watch Select, the cards, the page number and the navigation buttons. The old cards and number should stay together until the new ones appear. Check for dimming, a flash of “Loading scans...”, a collapsing list or skipped pages after a quick double tap. Record any visible jump and the screen size.
+5. Find a condition present only on a later page. Check counts and Select all across the matching pages, then cancel. Clear search. After PAFC09 removes the last report on a page, check that the previous page opens. Reopen the app offline and verify the remaining reports and photos.
 
 Expected: search/filter results match the selection, Details matches its report and pages remain valid. Record a one-page-only limitation rather than assuming pagination passed.
 
@@ -114,7 +116,8 @@ Expected: the saved current-model result opens without another prediction or ext
 
 1. Select one approved disposable report and request deletion. Tap Cancel; check that it remains. Repeat cancellation with multiple reports selected.
 2. Confirm deletion of one approved report and check that only it disappears. Repeat for multiple approved reports.
-3. Check that unselected reports remain and the current History page is valid.
+3. Check that unselected reports remain and the current History page is valid. Delete only the items on the last page and confirm the preceding page appears.
+4. On a disposable test installation with only five approved test scans, select all five and confirm deletion. Record the transition. The dialog should stay busy until empty History appears. Check the recording for a brief return of the old cards, enabled Select button, pager or loading message. Repeat offline.
 
 Expected: Cancel preserves reports; confirmation removes only the selected reports. Do not delete Gallery originals or unrelated History. Record any connected-backup effect separately.
 
@@ -391,7 +394,7 @@ The IDs `FC01–FC14` identify this simplified form. Older records using `FS01�
 | FC02 — Language                          | Switch English/Bisaya. Labels/messages remain readable, controls work and the chosen language remains after reopening.                                                                                                                                         |               |                       |                  |
 | FC03 — Camera                            | Allow/deny camera permission, capture, Retake and Cancel. Review matches the centered square; cancellation creates no report. Actual close/backgrounding stops camera use.                                                                                     |               |                       |                  |
 | FC04 — Upload Photo                      | Select a gallery photo and check its preview. Cancel selection/review and use Retake. Cancellation saves nothing; gallery Retake reopens selection.                                                                                                            |               |                       |                  |
-| FC05 — Diagnosis and result              | Run fresh inference. Matching photo, class, confidence and Details appear; uncertain results display appropriately. Production omits Debug probability rows. Record prediction correctness separately.                                                         |               |                       |                  |
+| FC05 — Diagnosis and result              | Run fresh inference. Check photo, label and Details. Only V6 Not A Mango Class hides the photo percentage. Production omits Debug probability rows. Record prediction correctness separately.                                                                  |               |                       |                  |
 | FC06 — Save and reopen                   | View a successfully saved report/photo in History, open Details and restart the APK. The saved report/photo remain available.                                                                                                                                  |               |                       |                  |
 | FC07 — Search and filter                 | Search/filter History and move between pages. Matching reports/counts and valid pages appear; Details opens the selected report.                                                                                                                               |               |                       |                  |
 | FC08 — Upload the same saved photo again | First save a scan from a gallery file using the active model. Choose that exact unchanged file again through Upload Photo. “Photo already scanned” appears; View saved result opens the existing report without another prediction or extra History entry.     |               |                       |                  |

@@ -4,7 +4,7 @@
 
 The companion PWA runs in phone and desktop browsers. Use it to review the information and Android download flow. The **Android-only APK** runs the scanner in Android WebView and requires Android 8.0 or newer plus a supported, up-to-date WebView. Use the Debug APK and testing backend for development scans. Production and development browser builds leave legacy IndexedDB History in place.
 
-The [release snapshot](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) identifies app/web **0.13.3**, APK **0.1.12/code 13**, Debug **0.1.12-dev**, and Model **V5.1.0**. Ordinary Debug builds use the committed model. Use the [Android guide](docs/versions/ANDROID_APK_VERSIONING.md) for signing and packaging. Install newer compatible APKs over the same-signer package to preserve local data.
+The [checkout candidate](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) uses app/web **0.13.4**, APK **0.1.13/code 14**, Debug **0.1.13-dev**, and the adopted **v6.0.0** model. Use the [working-model Debug build](docs/versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides. Rebuild the Android host for paged History. On first database open, the APK upgrades local SQLite from schema 1 to 2. Keep the existing installation and its data. Supabase setup stays unchanged. Ordinary Debug builds use the committed model. Use the [Android guide](docs/versions/ANDROID_APK_VERSIONING.md) for signing and packaging. Install newer compatible APKs over the same-signer package to preserve local data.
 
 APK Settings contains language and private backup, with diagnostics on Debug/testing. Scans stay on the phone until verified recovery-code setup. Restore requires an explicit source code and copies completed reports while preserving the receiving phone's backup preferences. The current Settings screen has no App updates entry. Native signed OTA checks remain available to compatible Production hosts. See [current architecture](docs/ARCHITECTURE.md) and [backup security](docs/security/SECURITY-AND-SYNC.md).
 
@@ -34,7 +34,7 @@ Use the [separate testing project](docs/versions/ANDROID_APK_VERSIONING.md#separ
 
 Development browsers do not scan or upload private reports. Use the Debug APK for local scanning and optional testing-project backup after recovery-code setup. Ordinary APK startup and saved photos do not create a private identity before setup. Existing browser sessions and outboxes are left intact but the website does not start their worker.
 
-Diagnostics is available only in Debug and production APK builds. Recording stays optional; APK log download opens Android's document picker. No browser Diagnostics card is mounted at any screen size.
+Diagnostic logs are available in Debug Settings only. Recording is optional. APK log download opens Android's document picker. The production APK and website have no Diagnostics screen.
 
 - [Bun](https://bun.sh/) **1.4.4** available on the command line. Root `package.json` pins `bun@1.4.4`; both CI jobs read that field through `bun-version-file: package.json`.
 - Git and Node.js **24.22.1 or a newer stable 24.x patch** for local tooling; `.node-version` pins the reviewed default. Git for Windows supplies the hook shell.
@@ -280,6 +280,8 @@ bun run verify:export  # Run after bun run build.
 
 Findings show filenames, lines, rules, and commit IDs without credential values. Remove an unpushed secret from every affected local commit before retrying. If a real credential already reached GitHub, revoke or rotate it; deleting its latest file does not remove earlier exposure. Review false positives individually instead of broadly excluding files or history.
 
+The two V6.0.0 review records store the SHA-256 digest of the image review index in a field named `token`. The `generic-api-key` exception in `.gitleaks.toml` matches only that digest in `training/review/decisions.json` and `training/input_manifest.json` under the V6.0.0 evidence folder. [The evidence verifier](tools/verify-v6-evidence.py) recomputes the digest and checks both copies.
+
 The root `.gitleaksignore` contains three audited fingerprints for the public diagnostics localStorage name in commit `88a479d153eaeebc6487774caa9324dd4f18ec62`. They identify only those historical commit/file/rule/line combinations; no directory, file, rule, or history range is excluded. A security regression verifies that the storage-name occurrence can pass while a later synthetic credential at the same path and line still fails without printing its value. Review any future finding separately. This uses the pinned scanner's [finding fingerprints](https://github.com/gitleaks/gitleaks/blob/v8.30.1/README.md#gitleaksignore), not a skipped hook or disabled rule.
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs only for pushes to `master`, including merges. Its `security` job classifies the entire pushed commit range, installs the verified scanner and scans tracked paths/full fetched history for every push. If every changed path ends in `.md` (case-insensitive), no application dependencies, tooling tests or application job are run. Checkout, pinned Bun setup and change classification still run because the scanner needs them. A non-Markdown path anywhere in the pushed commits, including a later reverted code change or either side of a rename, requires full CI. Empty, initial, rewritten or unavailable push ranges also take the full path. This uses Git history rather than a commit-message skip or workflow-wide path filter.
@@ -315,6 +317,10 @@ To review each `master` deployment before it serves users, open Vercel **Setting
 
 Wait for CI and the approved release validation, then promote the exact tested deployment. Staged builds still use Production environment variables and do not create an isolated database. Prepared version labels and documentation may be pushed before approval, but must not claim an unpublished version has shipped. Follow the [release procedure](docs/versions/PWA_VERSIONING.md#candidate-testing-and-promotion) and [v0.9.0 preparation record](docs/versions/history/PWA_RELEASE_HISTORY.md#v090-android-and-cloud-recovery-candidate-october-23-2026). Earlier dated results remain evidence for their original builds. The [October 7 release-status confirmation](docs/versions/history/PWA_RELEASE_HISTORY.md#release-status-confirmation-october-7-2026) preserves its earlier publication and live-version report.
 
+## V6.0.0 model verification
+
+Use the [adopted notebooks](notebooks/non-experiment/v6.0.0/) and [V6.0.0 trial](docs/model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md) for the eight-class dataset, training method and evaluation. Keep executed notebooks and the original Drive run unchanged. Run `python tools/verify-v6-notebooks.py` and `python tools/verify-v6-evidence.py` from the repository root to verify the archived inputs, model files and saved results. The receipt still uses the original experimental paths. These checks require Python 3.11 or newer and do not start training.
+
 ## Threshold-fitting notebook inputs
 
 For threshold-only experiments against the existing Trial 3 model, follow the [v3.1 Colab upload checklist](docs/model-training/experiment/v3.1/THRESHOLD_FITTING_v3_1.md). It requires the original calibrated `.keras` model and `resume_info.json`, the existing `val/` and `test/` class folders, and the OOD image collection. The root Bun dependencies do not execute this Python notebook. It writes candidate results into a separate Drive folder; application deployment remains a separate step.
@@ -331,7 +337,7 @@ For the completed **V4.2.0 two-model experiment**, follow the [leaf/fruit Colab 
 
 <a id="v450-outlier-exposure-notebook-setup"></a>
 
-The earlier V4.5.0 Colab setup is in the [model history](docs/versions/history/AI_MODEL_HISTORY.md#v450-outlier-exposure-notebook-setup). For the adopted model, follow the [V5.1.0 reproduction record](docs/model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md#colab-reproduction-and-recovery-notes).
+The earlier V4.5.0 Colab setup is in the [model history](docs/versions/history/AI_MODEL_HISTORY.md#v450-outlier-exposure-notebook-setup). The previous published model has a separate [V5.1.0 reproduction record](docs/model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md#colab-reproduction-and-recovery-notes).
 
 ## Phone diagnostics and stalled operations
 
@@ -353,11 +359,13 @@ Logs contain controlled technical event names, timestamps, operation/stage durat
 
 A started event without a completion narrows the last observed step; it does not prove a specific GPU driver, precision setting, IndexedDB bug, or exact cause. Reopening is temporary recovery, not a fix supplied by diagnostics. Browser automation and controlled failure checks do not substitute for the [physical-device evidence record](docs/testing/PHYSICAL_RELIABILITY_CHECKLIST.md).
 
-New accepted and uncertain reports keep the raw classifier confidence. Scan details display up to one decimal rounded down, without `.0` (`62%`, `62.1%`, `69.8%`); a 69.99% score displays `69.9%` rather than `70%`. The 0.70 acceptance check continues using the raw score. Existing reports and duplicate reuse keep their saved precision; original discarded decimals cannot be reconstructed. This is a presentation/storage change, not retraining or evidence of higher accuracy. The current classifier explicitly forces 16-bit WebGL textures; no automatic 32-bit-first behavior or memory-failure retry is being introduced by this release.
+V6.0.0 always rejects a winning Unknown. A winning mango class requires a raw score of at least 0.85. At or above 85%, a rejected V6 report displays **Not A Mango Class** without a percentage. Below 85%, the badge displays **Uncertain / Unrecognized** with the percentage. The published V5.1.0 APK uses a 0.70 cutoff.
+
+The classifier uses 16-bit WebGL textures. New reports retain the raw winning score. Visible percentages round down to at most one decimal and omit a trailing `.0`. For example, 84.99% displays as `84.9%`. Old reports retain their saved precision. Only an exact file and model match can reuse a result.
 
 ## Common setup issues
 
-Keep the five matching V5.1.0 files together in `public/model/`. The standard APK build uses the committed model bundle. Follow the [model replacement checklist](docs/versions/AI_MODEL_VERSIONING.md#model-replacement-checklist) for a model change. Rebuild the app after changing its bundled assets.
+Keep the five matching files from the selected model together in `public/model/`. The standard APK build uses the committed model bundle. Follow the [model replacement checklist](docs/versions/AI_MODEL_VERSIONING.md#model-replacement-checklist) for a model change. Rebuild the app after changing its bundled assets.
 
 - If a push reports a missing scanner, run `bun run security:install`. If the hook cannot find Bun, make Bun available to the terminal or Git GUI's PATH and restart that application.
 - For a shallow clone, run `git fetch --unshallow` before scanning. If hooks were not registered during dependency installation, run `bun run prepare` and confirm `git config --get core.hooksPath` prints `.husky/_`.

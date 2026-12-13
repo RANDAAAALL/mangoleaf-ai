@@ -1,5 +1,34 @@
 # MangoLeaf AI: System Performance & Optimization Specifications
 
+## V6.0.0 model cache and inference (December 14, 2026)
+
+The browser worker selects `mangoleaf-model-cache-v6-0-0` and retires the earlier experiment cache. The website still has no scanner. Android packages the model locally and disables the browser worker. A resubmitted image with only older model reports requires a fresh prediction once under the adopted label.
+
+The [reviewed model](model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md#repository-adoption) retains the experimental graph and weight bytes. The eight-input WebGL comparison checks decisions. No phone latency, memory or battery improvement was measured.
+
+## History refresh after deletion (December 14, 2026)
+
+In the supplied phone recording, the dialog showed deletion in progress at 4.740 seconds. At 4.857 seconds the four old cards and enabled Select button were visible again. At 4.930 seconds the empty state appeared. These are sampled frames from one recording, so they cannot establish the exact duration of the flash or the SQLite write time.
+
+A local Chromium replay with five synthetic rows reproduced the intervening list when the page reply was delayed by 80 ms. With the updated UI, both the immediate and delayed replays went from the busy dialog directly to the empty state. The dialog waits for the local page read, including page correction if required. No extra timer or network wait is involved. See the [History tests](testing/TESTING.md#android-history-pagination) and [phone verification steps](testing/FUNCTIONAL_CHECKLIST.md#pafc09---delete-designated-test-reports). Physical retesting remains open.
+
+## SQLite pagination for Android History (December 13, 2026)
+
+In the published host 13 implementation, Android sent all visible report metadata to the WebView for filtering and slicing. It already loaded photos on demand. The host 14 candidate moves the page boundary into SQLite.
+
+| View         | Below 768 CSS pixels | At least 768 CSS pixels |
+| ------------ | -------------------: | ----------------------: |
+| Home preview |             1 record |               4 records |
+| History page |            4 records |               6 records |
+
+These are maximum records **per display response**. Home skips totals. History computes category counts for the entire search, reuses the latest counts across page changes, and invalidates them on report writes. An index orders visible scans by descending update time, then ascending ID for ties. The selected page uses `LIMIT` and `OFFSET`. A late response cannot replace a newer search. Only mounted cards and details request private photos.
+
+A page change previously cleared the cards, briefly dimmed Select and replaced the list with a loading message. The candidate keeps the last successful page mounted while the next read runs. The page number and cards change together. The grid reserves room for a full page when the final page has fewer records. On phones, the minimum row height accommodates the two-line Uncertain label. Empty grid rows request no photos. This avoids the intermediate empty layout without prefetching the next page or holding a cache of earlier pages. Individual thumbnails still load on demand, and row heights can vary with wrapped text.
+
+The first schema 1 upgrade reads existing reports in batches of 128 and builds a local index. Substring searches, category counts and deep offsets can still examine many index entries. Multi-selection can read IDs across matching pages. Private backup and recovery retain their separate complete reads. These operations have different costs from ordinary browsing.
+
+Use [History verification](testing/TESTING.md#android-history-pagination) to check the returned records and photo requests. The [December 13 checks](testing/TESTING.md#december-13-2026) verified response sizes, rollback and page behavior on synthetic data. Phone latency and peak memory still need measurements on the same device with the same data.
+
 ## Settings update observers removed (November 17, 2026)
 
 App/web 0.13.3 / APK 0.1.12/code 13 removes the Settings-only APK metadata/OTA polling observers and their cards. Current web components no longer schedule these observers or request update status/check/restart; native automatic signed-update behavior and website metadata caching remain unchanged. This records removed work, not a measured startup, battery, memory or inference-speed improvement. Model V5.1.0 and scientific settings are unchanged. Validation is recorded in [the dated testing entry](testing/TESTING.md#november-17-2026).

@@ -2,6 +2,24 @@
 
 # AI model history and archived notes
 
+## V6.0.0 repository adoption (December 14, 2026)
+
+The maintainer selected the [completed eight-class model](../../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md#repository-adoption). The [adoption receipt](../../model-training/non-experiment/v6.0.0/artifacts/review/adoption.json) maps original paths and file hashes to their preserved locations. The graph, three shards, class order, temperature and 85% rule are unchanged. Runtime labels, cache and adoption metadata now identify V6.0.0. The previous repository base is `76759e4be44b187c06e16bbd3b230b757a97126f`. Commit `cec9e1867e977f64e13825d7cd01cfa7e58e5a1f` contains the adopted model. Production verification and publication remain pending. Published APK 0.1.12 retains V5.1.0.
+
+## V6.0.0 experimental Debug integration
+
+**December 14, 2026.** Both [completed notebooks](../../../notebooks/non-experiment/v6.0.0/) matched the corresponding run receipts. The [trial archive](../../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md) retains the original exports and 25 figures. The selected checkpoint is epoch 14. A validation temperature of 0.9057985821 is folded into the graph. The model adds a supervised Unknown output after the seven mango conditions. The working app uses the same Unknown-first rejection and 85% mango cutoff as the evaluation.
+
+The Keras model correctly classified 395/408 mango photos before rejection and 829/842 on the combined test. Its 377 correct and 7 incorrect accepted mango predictions give 377/384 (98.18%) accuracy among accepted results. Correct acceptance across all mango photos is 377/408 (92.40%). On the separate reused benchmark, 994/995 unsupported photos were rejected. The accepted exception was labeled Bacterial Canker. At the same 85% cutoff the older V5.1.0 replay rejected 918/995 unsupported photos and correctly accepted 381/408 mango photos. Comparing the two models cannot isolate the effect of adding a class.
+
+A local [Debug integration record](../../model-training/non-experiment/v6.0.0/artifacts/review/debug_integration_20261214.json) identifies the exact graph, shards, runtime metadata, source fingerprint, APK and eight validation comparisons. The working tree used base commit `76759e4be44b187c06e16bbd3b230b757a97126f` plus uncommitted changes. Version labels remain app/web 0.13.4 and Debug 0.1.13-dev/code 14. At this stage V5.1.0 was the adopted and published model. The experimental build preceded the [adoption decision](#v600-repository-adoption-december-14-2026) and had no production release.
+
+The [follow-up Debug build](../../model-training/non-experiment/v6.0.0/artifacts/review/scan_badge_debug_20261214.json) distinguishes a winning Unknown at 85% or above with a **Not A Mango Class** badge and no photo percentage. The same five model files, rejection rule, and evaluation results apply.
+
+## V6.0.0 eight-class experiment preparation
+
+**December 13, 2026.** Prepared [two clean Colab notebooks](../../../notebooks/non-experiment/v6.0.0/) and the [trial protocol](../../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md). The design preserves all 2,720 mango assignments and treats the 2,511 former exposure photographs plus up to 386 reviewed additions as supervised Unknown data. The separate 995-image benchmark remains outside fitting. The 85% decision belongs to post-training evaluation only. No v6.0.0 training, adoption, application threshold change or release occurred.
+
 ## Application follow-ups retaining V5.1.0 (November 6–17, 2026)
 
 **November 17 application candidate:** app/web **0.13.3 / APK 0.1.12/code 13** removes the Settings update screen and retains adopted **V5.1.0** without changing model assets, classes, preprocessing, folded calibration or the 70% rule. This is not a model release. See the [current app/native candidate](../PWA_VERSIONING.md#current-repository-snapshot); prior dated observations remain historical.

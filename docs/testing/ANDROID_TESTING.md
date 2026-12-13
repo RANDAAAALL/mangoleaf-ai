@@ -2,6 +2,26 @@
 
 For current build labels and published asset checks, use the [Android release guide](../versions/ANDROID_APK_VERSIONING.md) and [published artifact record](../versions/history/ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification). The sections below preserve device observations and setup notes for the dated artifacts they identify.
 
+<a id="v600-experimental-debug-checks"></a>
+
+## V6.0.0 Debug checks
+
+Use the [working-model Debug build](../versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) with testing data. The [adopted Debug build](TESTING.md#december-14-2026) has SHA-256 prefix `6557c399f6ff`. Record the installed APK hash and verify `v6.0.0` in About. The earlier `v6.0.0-experiment` builds identify separate tests. The December 13 and December 14 Debug builds share `0.1.13-dev` and code 14. The [History deletion build](TESTING.md#december-14-2026) has SHA-256 prefix `60715f3ecabf`. Earlier candidates include the [badge build](../model-training/non-experiment/v6.0.0/artifacts/review/scan_badge_debug_20261214.json) and the [first V6 build](../model-training/non-experiment/v6.0.0/artifacts/review/debug_integration_20261214.json).
+
+1. Install over the matching Debug app. Verify that V5.1.0 and `v6.0.0-experiment` reports remain readable. Resubmit the exact same image from each earlier version. Confirm fresh inference with `v6.0.0` before testing duplicate reuse. Reopen an old high-confidence Unknown report and confirm its badge still hides the percentage.
+2. In airplane mode, test Take Photo and Upload Photo. For fresh Debug results, check all eight scores including Unknown. When Unknown wins at exactly 85% or higher, expect **Not A Mango Class** with no percentage on the photo. Below 85%, expect **Uncertain / Unrecognized** with its percentage for any winner. Both badges use the same gray background and text colors. A winning mango class at 85% or higher keeps its label and percentage. Use controlled scores to check the boundary.
+3. Check both rejection paths in English and Bisaya. They should offer retake guidance and no treatment advice. Only seven mango conditions have diagnosis labels. Saved and reopened results should have no probability table. Confirm the app still works after a cold restart.
+4. Keep backup unconfigured or paused for local testing. Reconnection alone must not upload test scans. Use only the testing project for an explicit backup test.
+5. Follow [PAFC09](FUNCTIONAL_CHECKLIST.md#pafc09---delete-designated-test-reports) with disposable data. Verify that a single deletion, a partial batch and Select all update the list without briefly restoring deleted cards or re-enabling Select over the old list.
+
+These are manual checks. Browser emulation and package inspection do not establish phone behavior.
+
+## SQLite upgrade checks for the host 14 candidate
+
+Use a disposable Debug installation and synthetic data. Seed host 13 with reports across several pages, a hidden pending deletion and at least one locally saved photo. Record report IDs, dates, model labels, photo hashes, settings and backup state. Install the same-signer host 14 Debug APK in place and open it offline. Verify the original data, photo access, scoped deletion queue and settings after the first launch and after a second cold start. Check a fresh installation separately. Do not clear storage, downgrade the migrated database or run these fixtures against Production.
+
+Follow the [History regression cases](TESTING.md#android-history-pagination) and confirm that backup eligibility and restore are independent of the visible page. Record simulated and physical results separately.
+
 ## Local Production update and resumed QA (November 7, 2026)
 
 The maintainer explicitly approved the signed **0.1.10/code 11 / web 0.13.1 / V5.1.0** candidate over the existing Production package. Installation and exact installed SHA-256 `6fe4ac73900477d555a3cb76f6d1d7f595a550704dd2f646c6ae3e1f0952dbc5` were verified. Recovery code, Backup On and three original History thumbnails survived without uninstall/data clearing. Original 0.1.9 cases keep their build identities and outcomes; the current phone's affected retests use 0.1.10. Installer/receipt: ignored `.tools/android-release/qa-remediation-20261106T144632Z/`.

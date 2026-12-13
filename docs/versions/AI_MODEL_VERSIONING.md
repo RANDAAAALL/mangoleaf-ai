@@ -1,24 +1,30 @@
 # MangoLeaf AI Model Versioning Guide
 
-## Current adopted model: V5.1.0 (November 3, 2026)
+<a id="v600-research-workflow"></a>
 
-The repository adopted **V5.1.0** on November 3, 2026. It is the active model in the published Android APK v0.1.12. The graph and weight shards match the adopted bundle, with the model label `v5.1.0` and service-worker model cache identity `mangoleaf-model-cache-v5-1-0`. App and APK release identities are recorded in the [current release snapshot](PWA_VERSIONING.md#current-repository-snapshot).
+## Current repository model V6.0.0
 
-The [adoption receipt](../model-training/non-experiment/v5.1.0/artifacts/adoption_20261103.json) records exact before/after runtime hashes, archive path mapping, recorded evaluation, known limits and rollback. The [trial](../model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md#repository-adoption-november-3-2026) preserves original training/evaluation receipts and candidate identities. Clean templates, completed training/evaluation notebooks and evidence moved to their `non-experiment/v5.1.0/` locations without modifying notebook cells, run artifacts or figures. Original repository paths inside immutable receipts remain historical provenance, resolved through the separate adoption mapping.
+The maintainer adopted V6.0.0 on December 14, 2026. The [trial](../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md) and [adoption receipt](../model-training/non-experiment/v6.0.0/artifacts/review/adoption.json) identify the original Colab export, preserved evidence and new metadata. The [published APK 0.1.12](PWA_VERSIONING.md#current-repository-snapshot) still carries [V5.1.0](../model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md) at 70%.
 
-| Item                        | Adopted value                                                                      |
-| --------------------------- | ---------------------------------------------------------------------------------- |
-| Model / asset label         | `v5.1.0` / `model-v5.1.0`                                                          |
-| Classes                     | Seven, in the unchanged `CLASSES` export order                                     |
-| Input                       | RGB, bilinear 224x224, float32 0-255, model-internal rescaling                     |
-| Calibration                 | Temperature already folded into exported weights; do not apply it twice            |
-| Acceptance                  | Confidence >=0.70 only; margin/entropy gates disabled                              |
-| Recorded mango test         | 396/408 raw correct (97.06%); 390/400 accepted correct (97.50%); 8 rejected        |
-| Recorded unsupported report | 802/995 rejected; 193 falsely accepted (19.40%)                                    |
-| Evidence limits             | Reused collections; cultivar/source independence and field validity remain limited |
-| Remaining research evidence | Numerical Keras/browser parity and independent field validation                    |
+| Item                       | Adopted value                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| Reports and asset label    | `v6.0.0` and `model-v6.0.0`                                                              |
+| Model                      | MobileNetV3-Large, seven mango classes plus Unknown                                      |
+| Input                      | 224 by 224 RGB, float32 values from 0 to 255, internal rescaling                         |
+| Calibration                | Temperature 0.9057985821126842 folded into weights                                       |
+| Mango test                 | 395/408 correct before rejection, 377 correct and 7 incorrect acceptances, 24 rejections |
+| Unsupported benchmark      | 994/995 rejected on the previously evaluated collection                                  |
+| Website worker model cache | `mangoleaf-model-cache-v6-0-0`                                                           |
 
-V4.5.0 remains preserved under `non-experiment/` and at published tag `v0.12.0`. Rollback must restore its entire model/configuration/constants/cache as a new reviewed candidate, never relabel V5 weights or overwrite History/photos. New reports use `v5.1.0`; older V4.5.0 and `v5.1.0-candidate` rows remain visible, with duplicate reuse allowed only for an exact active-model match.
+**Decision rule.** The seven mango classes retain their V5.1.0 order. Unknown is the eighth output (index 7). A winning mango label requires an unrounded score of at least 0.85. A winning Unknown always counts as a rejection. Both rejection paths store `Uncertain / Unrecognized` and the raw winning score. A V6 Unknown at 85% or higher displays **Not A Mango Class** without the photo percentage. Below 85% the badge keeps **Uncertain / Unrecognized** and the percentage rounded down. Neither rejection identifies a specific condition. No additional calibration, margin or entropy gate applies.
+
+**History.** Reuse requires an exact model label. Keep `v6.0.0-experiment` and earlier reports readable. Resubmitting one of those images runs the adopted model again. The high-confidence Unknown badge applies to both V6 labels.
+
+**Build selection.** Normal Android builds read the committed model and constants. Only [explicit Debug overrides](ANDROID_APK_VERSIONING.md#working-model-debug-build) use uncommitted model files. A production build requires committed inputs. The [earlier integration](history/AI_MODEL_HISTORY.md#v600-experimental-debug-integration) records the original test identity.
+
+<a id="current-adopted-model-v510-november-3-2026"></a>
+
+**Rollback.** Follow the [V5.1.0 restoration steps](../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md#rollback-to-v510). Preserve reports and use a host compatible with the installed SQLite schema. The [V5.1.0 record](../model-training/non-experiment/v5.1.0/artifacts/adoption_20261103.json) retains older rollback evidence.
 
 ## Model Versions
 
@@ -70,6 +76,7 @@ git push origin model-vX.Y.Z
 
 ## Historical records
 
+- [V6.0.0 adoption and experimental Debug evidence](history/AI_MODEL_HISTORY.md#v600-repository-adoption-december-14-2026)
 - [V5.1.0 completed training and local Debug candidate](history/AI_MODEL_HISTORY.md#v510-fresh-training-and-local-debug-candidate-november-1-2026)
 - [Chronological model decisions and experiments](history/AI_MODEL_HISTORY.md#model-timeline)
 - [V4.5.0's original adoption context](history/AI_MODEL_HISTORY.md#current-adopted-model-v450-october-16-2026)

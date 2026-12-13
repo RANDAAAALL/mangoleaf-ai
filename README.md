@@ -13,8 +13,8 @@ https://github.com/user-attachments/assets/725cc328-fce5-46dd-80a3-61efb8c146e9
 ## Features
 
 - Capture a mango leaf or fruit with a square guided camera preview and matching crop; review, retake, or upload an existing photo on phones.
-- Run on-device seven-class classification with a TensorFlow.js Graph Model.
-- Review the predicted condition, confidence percentage with up to one decimal, and treatment guidance. Uncertain results also show confidence.
+- Score seven supported mango conditions and an Unknown class on the device with TensorFlow.js.
+- Review the predicted condition and available guidance. Results show confidence to at most one decimal, except for the **Not A Mango Class** badge.
 - Switch the interface and treatment guidance between English and Cebuano/Bisaya.
 - Keep reports and photos in local History for offline access. The APK requests portrait orientation on phones.
 - Browse recent scans and manage History in the APK. The website offers Home, About and Android installation on every screen size, including local development. Phone websites use a centered header and bottom navigation with Home, About, open/install and language controls; scanning is an APK feature; Diagnostics is available in Debug/testing only.
@@ -33,6 +33,8 @@ https://github.com/user-attachments/assets/725cc328-fce5-46dd-80a3-61efb8c146e9
 - Enable optional diagnostics in the Debug APK Settings screen, reproduce an issue, and copy or download recent local events without phone DevTools. Recording is off by default.
 
 ## Download and status
+
+**Unreleased checkout** includes app/web 0.13.4, Android APK 0.1.13 (code 14) and [SQLite pagination for Home and History](docs/ARCHITECTURE.md). The repository uses **V6.0.0**. Both [Debug and Production builds](docs/versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) select the committed model by default. A winning Unknown at 85% or higher displays **Not A Mango Class** without a percentage. Any top score below 85% displays **Uncertain / Unrecognized** with the score. [Published versions](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) remain unchanged.
 
 Get the APK from the [official download page](https://mangoleafai.vercel.app/download). Verified on **December 10, 2026**, the [public website](https://mangoleafai.vercel.app/) displays **App v0.13.3 / Model V5.1.0**, and [GitHub release v0.13.3](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.3) supplies **APK v0.1.12 (code 13)**. See the [current release snapshot](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) and [versioned physical test evidence](docs/testing/TESTING.md#november-7-2026-published-production-fresh-qa).
 
@@ -107,7 +109,15 @@ The development-origin allowance supports browser requests through the tunnel; i
 
 ### Current model in the repository
 
-**MobileNetV3-Large V5.1.0 is the adopted and published model.** It uses seven classes and a 70% confidence threshold. The recorded results apply to the evaluation collections documented in the trial report.
+**MobileNetV3-Large V6.0.0** runs on the phone. It scores seven mango conditions and one Unknown class. A mango diagnosis requires a winning mango score of at least 85%. A winning Unknown always leads to rejection.
+
+- [V6.0.0 results, dataset and limits](docs/model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md)
+- [V6.0.0 notebooks and references](notebooks/non-experiment/v6.0.0/)
+- [Adoption receipt and file hashes](docs/model-training/non-experiment/v6.0.0/artifacts/review/adoption.json)
+
+### Published model and rollback baseline
+
+The published APK 0.1.12 uses V5.1.0 with seven outputs and a 70% cutoff. V6.0.0 requires a new reviewed build.
 
 - [V5.1.0 report, training evidence and saved evaluation](docs/model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md)
 - [V5.1.0 training and evaluation notebooks](notebooks/non-experiment/v5.1.0/)

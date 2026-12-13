@@ -1,5 +1,13 @@
 # MangoLeaf AI PWA release history
 
+## v0.13.4 model selection (December 14, 2026)
+
+The unreleased app/web candidate uses [V6.0.0](AI_MODEL_HISTORY.md#v600-repository-adoption-december-14-2026) and the worker cache `mangoleaf-model-cache-v6-0-0`. The worker retires the experimental cache. The companion website retains Home, About and Android installation. The published website and APK are unchanged.
+
+## v0.13.4 pagination candidate (December 13, 2026)
+
+The Android interface now asks SQLite for the current preview or History page. It keeps cross-page filtering and selection, shows loading and retry states in English and Bisaya, and ignores obsolete query responses. The shared web bundle version changes with the interface. The public browser routes and Model V5.1.0 stay unchanged. Requires APK 0.1.13/code 14. No publication or site promotion is recorded.
+
 ## Published v0.13.3 (December 10, 2026 verification)
 
 The public PWA homepage displayed **App v0.13.3 / Model V5.1.0**, and GitHub identified **v0.13.3** as the latest stable release. The [published Android record](ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification) ties the same release to the retained installer and signed OTA files. Earlier preparation records below remain dated evidence.
