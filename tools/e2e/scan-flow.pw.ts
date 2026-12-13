@@ -97,7 +97,7 @@ test("F01–F05: empty states, scan sheet, picker cancellation and retake", asyn
   await expectResult(page, "Healthy Fruit", Math.fround(0.95));
 });
 
-for (const label of CLASSES) {
+for (const label of CLASSES.filter((name) => name !== "Unknown")) {
   test(`F06/F08/F09/F12: ${label} result, Recent, History, and reload`, async ({
     page,
   }, info) => {
@@ -163,7 +163,9 @@ for (const sample of [
   { score: 0.6212, badge: "62.1%", label: uncertain },
   { score: 0.698, badge: "69.8%", label: uncertain },
   { score: 0.69999, badge: "69.9%", label: uncertain },
-  { score: 0.700001, badge: "70%", label: "Anthracnose" },
+  { score: 0.700001, badge: "70%", label: uncertain },
+  { score: 0.84999, badge: "84.9%", label: uncertain },
+  { score: 0.85, badge: "85%", label: "Anthracnose" },
 ]) {
   test(`F07: raw confidence ${sample.score} saves unchanged and displays ${sample.badge}`, async ({
     page,
@@ -171,7 +173,9 @@ for (const sample of [
     // Controlled Float32 outputs test display/storage without measuring model accuracy.
     await controlledModel(page, [
       sample.score,
-      ...Array(6).fill((1 - sample.score) / 6),
+      ...Array(CLASSES.length - 1).fill(
+        (1 - sample.score) / (CLASSES.length - 1),
+      ),
     ]);
     await openApp(page);
     const photo = photos.find((item) => item.expectedKind === "ood")!;
@@ -194,6 +198,35 @@ for (const sample of [
   });
 }
 
+for (const score of [0.84999, 0.85]) {
+  test(`F07: winning Unknown at ${score} preserves its badge on reopen`, async ({
+    page,
+  }) => {
+    const scores = CLASSES.map((name) =>
+      name === "Unknown" ? score : (1 - score) / (CLASSES.length - 1),
+    );
+    await controlledModel(page, scores);
+    await openApp(page);
+    const photo = photos.find((item) => item.expectedKind === "ood")!;
+    await runScan(page, photo.file);
+    const raw = Math.fround(score);
+    await expectResult(page, uncertain, raw);
+    expect((await records(page))[0]).toMatchObject({
+      disease_name: uncertain,
+      confidence: raw,
+      model_version: modelVersion,
+    });
+    await closeDetails(page);
+    await nav(page, "History");
+    const label = score >= 0.85 ? "Not A Mango Class" : uncertain;
+    await expect(
+      page.getByRole("img", { name: label, exact: true }),
+    ).toBeVisible();
+    await historyDetails(page).click();
+    await expectResult(page, uncertain, raw);
+  });
+}
+
 test("F07/F13/F14: rejection diagnostics and duplicate review preserve the saved result", async ({
   page,
 }, info) => {
@@ -205,7 +238,7 @@ test("F07/F13/F14: rejection diagnostics and duplicate review preserve the saved
     if (message.text().includes("Duplicate photo detected"))
       duplicateLogs.push(message.text());
   });
-  await controlledModel(page, [0.35, 0.25, 0.15, 0.1, 0.07, 0.05, 0.03]);
+  await controlledModel(page, [0.35, 0.25, 0.15, 0.1, 0.07, 0.05, 0.03, 0]);
   await openApp(page);
   const photo = photos.find((item) => item.expectedKind === "ood")!;
   await runScan(page, photo.file);
@@ -346,10 +379,15 @@ test("F13: older and unversioned diagnoses remain in History while the current m
     if (message.text().includes("---Rejected:"))
       rejectionLogs.push(message.text());
   });
-  await controlledModel(page, [0.35, 0.25, 0.15, 0.1, 0.07, 0.05, 0.03]);
+  await controlledModel(page, [0.35, 0.25, 0.15, 0.1, 0.07, 0.05, 0.03, 0]);
   await openApp(page);
   const historicalIds: string[] = [];
-  for (const [index, historicalVersion] of ["v4.1.1", null].entries()) {
+  for (const [index, historicalVersion] of [
+    "v6.0.0-experiment",
+    "v5.1.0",
+    "v4.1.1",
+    null,
+  ].entries()) {
     const photo = photos[index];
     const id = await page.evaluate(
       async ({ file, hash, historicalVersion }) => {
@@ -418,7 +456,8 @@ test("F16: uncertain results keep photo guidance across pending, empty and downl
   context,
 }) => {
   await holdGuidelineReads(page);
-  await controlledModel(page, [0.35, 0.25, 0.15, 0.1, 0.07, 0.05, 0.03]);
+  // A confident Unknown still needs retake guidance, even with cached advice.
+  await controlledModel(page, scoresFor("Unknown"));
   await openApp(page);
   await runScan(
     page,
@@ -427,6 +466,8 @@ test("F16: uncertain results keep photo guidance across pending, empty and downl
   const modal = page.locator("div.fixed.inset-0").filter({
     has: page.getByRole("button", { name: "English", exact: true }),
   });
+  await expectResult(page, uncertain, Math.fround(0.95));
+  expect((await records(page))[0].disease_name).toBe(uncertain);
   const checkReminder = async () => {
     for (const language of ["en", "bis"] as const) {
       await modal

@@ -3,6 +3,7 @@ import { type ScanListRecord } from "@/lib/scan-photo";
 import { ScanPhoto } from "@/components/scan/scan-photo";
 import { translations, type Language } from "@/lib/translations";
 import { UNCERTAIN_LABEL } from "@/lib/constants";
+import { scanBadge } from "@/lib/scan-badge";
 import { getBadgeStyles } from "@/lib/get-badge-styles";
 import { formatConfidence } from "@/lib/format-confidence";
 // This type-only import is erased from the browser bundle.
@@ -30,9 +31,9 @@ export const ScanDetailsModal = memo(function ScanDetailsModal({
 }: ScanDetailsModalProps) {
   const t = translations[language];
   const badgeClass = getBadgeStyles(scan.disease_name);
+  const badge = scanBadge(scan, language);
 
-  // These percentages are model scores,
-  // not measured accuracy. Rejected scans keep their existing diagnosis label.
+  // The Debug table retains all model scores, independent of the photo badge.
   // Compile-time product gates also protect against an accidental caller passing rows in Release/web.
   const classProbabilityTable = process.env.NEXT_PUBLIC_APP_TARGET ===
     "android" &&
@@ -84,6 +85,7 @@ export const ScanDetailsModal = memo(function ScanDetailsModal({
         <div className="w-full min-w-0 min-h-0 aspect-[4/3] md:aspect-auto bg-[#f0f5eb] relative border-b md:border-b-0 md:border-r border-[#e2ebd9] shrink-0 overflow-hidden flex items-center justify-center">
           <ScanPhoto
             scan={scan}
+            alt={badge.label}
             className="absolute inset-0 object-cover w-full h-full"
             fallback={
               <div className="w-full h-full flex flex-col items-center justify-center text-[#738a77] font-bold text-sm p-6 text-center">
@@ -105,15 +107,14 @@ export const ScanDetailsModal = memo(function ScanDetailsModal({
             }
           />
 
-          {/* Keep both badges inside the photo and let long names wrap. */}
+          {/* Let long labels wrap inside the photo. */}
           <div className="absolute bottom-3 inset-x-3 flex items-end justify-between gap-2 pointer-events-none">
             <span
               className={`min-w-0 text-[11px] leading-snug break-words font-black uppercase px-2 py-1 ${badgeClass} backdrop-blur-md rounded-2xl shadow-sm tracking-wide`}
             >
-              {scan.disease_name}
+              {badge.label}
             </span>
-            {/* AI Confidence Score Badge */}
-            {scan.disease_name && (
+            {badge.label && badge.showConfidence && (
               <span
                 className={`shrink-0 text-[11px] leading-snug font-black uppercase px-2 py-1 ${badgeClass} backdrop-blur-md rounded-full shadow-sm tracking-wide`}
               >
@@ -126,15 +127,7 @@ export const ScanDetailsModal = memo(function ScanDetailsModal({
         {/* Right Column: Diagnostic Report & Treatment Guidelines */}
         <div className="p-4 sm:p-8 flex flex-col justify-between shrink-0 md:overflow-y-auto min-h-0 min-w-0 gap-5 bg-white">
           <div className="flex flex-col gap-3.5">
-            {/* Header: Title (Full Width) */}
-            {/* <div className="flex flex-col gap-2 pr-10"> */}
             <div className="flex justify-center">
-              {/* <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#143519] leading-snug">
-                {t.diagnosisPrefix} {scan.disease_name}
-              </h3> */}
-
-              {/* Sub-header: Timestamp + Score Badge Row */}
-              {/* <div className="flex items-center justify-between gap-2 flex-wrap pt-0.5"> */}
               <span className="text-xs font-semibold text-[#526856]">
                 {t.scannedOnPrefix}{" "}
                 {new Date(scan.updated_at).toLocaleString("en-US", {
@@ -145,14 +138,6 @@ export const ScanDetailsModal = memo(function ScanDetailsModal({
                   minute: "2-digit",
                 })}
               </span>
-
-              {/* AI Confidence Score Badge */}
-              {/* {scan.disease_name !== UNCERTAIN_LABEL && (
-                  <span className="text-xs font-extrabold px-3 py-1 bg-[#e5f5e0] border border-[#c3e6ba] text-[#1b5e28] rounded-full shadow-xs">
-                    {t.scorePrefix} {formatConfidence(scan.confidence)}
-                  </span>
-                )} */}
-              {/* </div> */}
             </div>
 
             {classProbabilityTable}

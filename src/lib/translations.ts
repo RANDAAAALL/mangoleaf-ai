@@ -1,3 +1,5 @@
+import { hasUnknownClass } from "./model-policy";
+
 export type Language = "en" | "bis";
 
 export const translations = {
@@ -388,6 +390,7 @@ export const translations = {
     scannedOnPrefix: "Scanned on",
     scorePrefix: "Score:",
     preTreatmentGuidelines: "Treatment Guidelines",
+    notMangoClassLabel: "Not A Mango Class",
     uncertainPhotoHeading: "Try another photo",
     uncertainPhotoReminder:
       "Couldn't confidently identify this photo. Please try again with a clear and proper one photo of green mango fruit or mango leaf.",
@@ -455,8 +458,9 @@ export const translations = {
     diseaseMangoScab: "Mango Scab",
     healthyLabel: "Healthy Leaf and Healthy Fruit",
     healthyDesc: "Separate healthy results for mango leaves and fruit.",
-    diagnosticScope:
-      "The model checks Anthracnose, Sooty Mold, Bacterial Canker, Bacterial Black Spot, Mango Scab, Healthy Leaf, and Healthy Fruit. A result below 70% confidence is Uncertain.",
+    diagnosticScope: hasUnknownClass
+      ? "The model checks Anthracnose, Sooty Mold, Bacterial Canker, Bacterial Black Spot, Mango Scab, Healthy Leaf, and Healthy Fruit. If Unknown scores highest at 85% or above, the app shows Not A Mango Class. A top score below 85% is Uncertain."
+      : "The model checks Anthracnose, Sooty Mold, Bacterial Canker, Bacterial Black Spot, Mango Scab, Healthy Leaf, and Healthy Fruit. A result below 70% confidence is Uncertain.",
 
     // Bottom Navigation & Scan Sheet
     navScan: "Scan",
@@ -548,8 +552,9 @@ export const translations = {
     termsScopeText:
       "MangoLeaf AI is specifically designed to assist Filipino smallholder farmers in detecting pre-harvest diseases affecting Philippine Carabao Mango (Mangifera indica L.) leaves and green fruit.",
     termsConfidenceTitle: "2. Diagnostic AI Confidence Threshold:",
-    termsConfidenceText:
-      "The highest raw mango-class score must be at least 70% for a diagnosis to be accepted. Below that, the result is Uncertain / Unrecognized. Both accepted and uncertain results show that highest score, not a score for an extra Uncertain class or a guarantee of correctness. New reports preserve the raw score; the confidence badge rounds down to at most one decimal and omits a trailing .0, such as 69.8% or 70%. Older reports retain their previously saved precision, so an older Uncertain report may still show 70%.",
+    termsConfidenceText: hasUnknownClass
+      ? "The app accepts a mango diagnosis when a mango class scores highest at 85% or above. If Unknown wins at 85% or above, the photo shows Not A Mango Class without a percentage. This means the model could not match the photo to a supported condition. Below 85%, the photo shows Uncertain / Unrecognized and the top score. The app uses the full score before rounding down for display. Confidence does not guarantee a correct diagnosis."
+      : "The highest raw mango-class score must be at least 70% for a diagnosis to be accepted. Below that, the result is Uncertain / Unrecognized. Both accepted and uncertain results show that highest score, not a score for an extra Uncertain class or a guarantee of correctness. New reports preserve the raw score; the confidence badge rounds down to at most one decimal and omits a trailing .0, such as 69.8% or 70%. Older reports retain their previously saved precision, so an older Uncertain report may still show 70%.",
     termsGuidanceTitle: "3. Treatment Guidance Disclaimer:",
     termsGuidanceText:
       "Treatment guidance draws on reviewed agricultural references, including DOST-PCAARRD and BAFS materials. It provides general decision support and does not replace advice from qualified local agricultural professionals. Updated advice requires a working connection; offline users see the guidance already saved on their device.",
@@ -955,6 +960,7 @@ export const translations = {
     scannedOnPrefix: "Na-scan niadtong",
     scorePrefix: "Puntos:",
     preTreatmentGuidelines: "Mga Pagtambal ug Pahinumdom",
+    notMangoClassLabel: "Dili Klase sa Mangga",
     uncertainPhotoHeading: "Sulayi og laing litrato",
     uncertainPhotoReminder:
       "Dili maka diagnose ang application og resulta basi sa litrato. Sulayi usab og gamit usa ka laing litrato nga tarong og klaro nga bunga o dahon sa mangga, nga adunay igo nga tama-tama kahayag sa background.",
@@ -1024,8 +1030,9 @@ export const translations = {
     healthyLabel: "Himsog nga Dahon ug Himsog nga Bunga",
     healthyDesc:
       "Lahi ang himsog nga resulta para sa dahon ug bunga sa mangga.",
-    diagnosticScope:
-      "Ang model mosusi sa Anthracnose, Sooty Mold, Bacterial Canker, Bacterial Black Spot, Mango Scab, Healthy Leaf, ug Healthy Fruit. Ang resulta nga ubos sa 70% confidence mahimong Uncertain.",
+    diagnosticScope: hasUnknownClass
+      ? "Ang modelo mosusi sa Anthracnose, Sooty Mold, Bacterial Canker, Bacterial Black Spot, Mango Scab, Healthy Leaf, ug Healthy Fruit. Kon Unknown ang pinakataas og score ug moabot kini sa 85% o labaw pa, Dili Klase sa Mangga ang ipakita. Uncertain ang resulta kon ubos sa 85% ang pinakataas nga score."
+      : "Ang model mosusi sa Anthracnose, Sooty Mold, Bacterial Canker, Bacterial Black Spot, Mango Scab, Healthy Leaf, ug Healthy Fruit. Ang resulta nga ubos sa 70% confidence mahimong Uncertain.",
 
     // Bottom Navigation & Scan Sheet
     navScan: "I-scan",
@@ -1117,8 +1124,9 @@ export const translations = {
     termsScopeText:
       "Ang MangoLeaf AI gidisenyo alang sa mga mag-uuma sa mangga sa Pilipinas aron makatabang sa pag-diagnose sa pre-harvest nga sakit sa dahon ug prutas sa Carabao Mango (Mangifera indica L.).",
     termsConfidenceTitle: "2. AI Confidence Threshold sa Diagnosis:",
-    termsConfidenceText:
-      "Dawaton lamang ang diagnosis kon ang pinakataas nga raw score sa klase sa mangga labing menos 70%. Kon ubos niini, Uncertain / Unrecognized ang resulta. Ang dawaton ug uncertain nga resulta parehong magpakita sa pinakataas nga score, dili score sa dugang nga Uncertain nga klase o garantiya nga husto ang resulta. Tipigan sa bag-ong report ang raw score; ang confidence badge ipaubos ngadto sa labing daghan usa ka decimal ug dili ipakita ang kataposang .0, sama sa 69.8% o 70%. Ang karaang report magpabilin sa score nga natipigan kaniadto, busa mahimong 70% gihapon ang makita sa karaang Uncertain nga report.",
+    termsConfidenceText: hasUnknownClass
+      ? "Dawaton ang diagnosis kon usa sa mga kondisyon sa mangga ang pinakataas og score ug moabot kini sa 85% o labaw pa. Kon Unknown ang pinakataas ug 85% o labaw pa ang score, Dili Klase sa Mangga ang ipakita sa litrato nga walay porsiyento. Wala matugma sa modelo ang litrato sa usa sa mga kondisyon nga nailhan niini. Kon ubos sa 85% ang pinakataas nga score, ipakita ang Uncertain / Unrecognized ug ang porsiyento. Gigamit ang tibuok score sa pagdesisyon. Dili garantiya ang kumpiyansa nga husto ang diagnosis."
+      : "Dawaton lamang ang diagnosis kon ang pinakataas nga raw score sa klase sa mangga labing menos 70%. Kon ubos niini, Uncertain / Unrecognized ang resulta. Ang dawaton ug uncertain nga resulta parehong magpakita sa pinakataas nga score, dili score sa dugang nga Uncertain nga klase o garantiya nga husto ang resulta. Tipigan sa bag-ong report ang raw score; ang confidence badge ipaubos ngadto sa labing daghan usa ka decimal ug dili ipakita ang kataposang .0, sama sa 69.8% o 70%. Ang karaang report magpabilin sa score nga natipigan kaniadto, busa mahimong 70% gihapon ang makita sa karaang Uncertain nga report.",
     termsGuidanceTitle: "3. Pahinumdom sa Pagtambal:",
     termsGuidanceText:
       "Ang giya sa pagtambal naggikan sa gisusi nga mga reperensiya sa agrikultura, lakip ang mga materyal sa DOST-PCAARRD ug BAFS. Kinatibuk-ang tabang kini sa pagdesisyon ug dili puli sa tambag sa kwalipikadong lokal nga eksperto sa agrikultura. Kinahanglan og koneksiyon aron makuha ang bag-ong tambag; kon offline, ang daang giya nga natipig sa device ang makita.",

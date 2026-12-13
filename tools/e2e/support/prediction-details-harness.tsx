@@ -5,14 +5,26 @@ import { UNCERTAIN_LABEL, modelVersion } from "@/lib/constants";
 import type { Language } from "@/lib/translations";
 
 // Fixed display scores exercise build policy and rejection presentation, not model accuracy.
-const rows = [
+const lowConfidenceRows = [
   { Class: "Healthy Leaf", Probability: "63.0000%" },
   { Class: "Anthracnose", Probability: "14.0000%" },
   { Class: "Bacterial Canker", Probability: "7.0000%" },
   { Class: "Sooty Mold", Probability: "6.0000%" },
   { Class: "Mango Scab", Probability: "4.0000%" },
   { Class: "Bacterial Black Spot", Probability: "3.0000%" },
-  { Class: "Healthy Fruit", Probability: "3.0000%" },
+  { Class: "Healthy Fruit", Probability: "2.0000%" },
+  { Class: "Unknown", Probability: "1.0000%" },
+];
+
+// Reproduce the phone example, where Unknown has the entire displayed score.
+const unknownRows = [
+  { Class: "Unknown", Probability: "100.00%" },
+  ...lowConfidenceRows
+    .filter((r) => r.Class !== "Unknown")
+    .map(({ Class }) => ({
+      Class,
+      Probability: "0.00%",
+    })),
 ];
 
 declare global {
@@ -22,6 +34,8 @@ declare global {
 }
 
 function PredictionDetailsHarness() {
+  const unknown = new URLSearchParams(window.location.search).has("unknown");
+  const rows = unknown ? unknownRows : lowConfidenceRows;
   const [language, setLanguage] = useState<Language>("en");
   const [saved, setSaved] = useState(false);
   useEffect(() => {
@@ -32,7 +46,7 @@ function PredictionDetailsHarness() {
       scan={{
         id: "controlled-score-result",
         disease_name: UNCERTAIN_LABEL,
-        confidence: 0.63,
+        confidence: unknown ? 1 : 0.63,
         image_url: "",
         image_hash: "0".repeat(64),
         updated_at: "2026-11-03T01:00:00.000Z",

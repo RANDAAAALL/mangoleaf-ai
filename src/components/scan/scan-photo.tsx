@@ -4,6 +4,7 @@ import type { ScanListRecord } from "@/lib/scan-photo";
 
 interface ScanPhotoProps {
   scan: ScanListRecord;
+  alt: string;
   className: string;
   loading?: "lazy" | "eager";
   fallback: ReactNode;
@@ -12,6 +13,7 @@ interface ScanPhotoProps {
 /** Share local-only display; refreshed metadata retries failed files without replacing successful images. */
 export function ScanPhoto({
   scan,
+  alt,
   className,
   loading,
   fallback,
@@ -25,7 +27,7 @@ export function ScanPhoto({
   return url && !failed ? (
     <img
       src={url}
-      alt={scan.disease_name}
+      alt={alt}
       loading={loading}
       className={className}
       onError={() => setFailedPhoto({ scan, url })}

@@ -185,8 +185,9 @@ test("R03: thirty-minute mixed-use session with fresh real predictions", async (
     inputHashes["public/model/model_config.json"],
   );
   expect(configuration.modelVersion).toBe(`model-${modelVersion}`);
+  expect(configuration.alwaysRejectClass).toBe("unknown");
   expect(configuration.thresholds).toEqual({
-    confidenceThreshold: 0.7,
+    confidenceThreshold: 0.85,
     marginThreshold: null,
     entropyThreshold: null,
   });

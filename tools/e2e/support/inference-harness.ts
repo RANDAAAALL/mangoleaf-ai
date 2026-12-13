@@ -52,8 +52,13 @@ async function initialize() {
           (sum, p) => sum + (p > 0 ? p * Math.log(p) : 0),
           0,
         ) / Math.log(probabilities.length);
+      const rawClass = CLASSES[probabilities.indexOf(confidence)];
       const failedGates = [
-        ...(confidence < 0.7 ? ["confidence"] : []),
+        ...(rawClass === "Unknown"
+          ? ["unknown"]
+          : confidence < config.thresholds.confidenceThreshold
+            ? ["confidence"]
+            : []),
         ...(typeof config.thresholds.marginThreshold === "number" &&
         margin < config.thresholds.marginThreshold
           ? ["margin"]
@@ -65,7 +70,7 @@ async function initialize() {
       ];
       return {
         ...result,
-        rawClass: CLASSES[probabilities.indexOf(confidence)],
+        rawClass,
         rawConfidence: confidence,
         margin,
         entropy,

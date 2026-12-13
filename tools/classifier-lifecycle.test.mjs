@@ -4,7 +4,7 @@ import { expect, test } from "bun:test";
 const setup = String.raw`
 import assert from "node:assert/strict";
 import { mock } from "bun:test";
-const scores = Float32Array.from([0.8, 0.05, 0.04, 0.03, 0.03, 0.03, 0.02]);
+const scores = Float32Array.from([0.9, 0.03, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01]);
 const input = { cast() { return this; }, expandDims() { return this; } };
 let loadGraphModel = async () => { throw new Error("No controlled model configured"); };
 mock.module("@tensorflow/tfjs", () => ({
@@ -86,20 +86,56 @@ assert.equal(classifier.isMangoInferencePending(), false);
 `);
 });
 
-test("classifier retains raw confidence on both sides of the unchanged 70% gate", () => {
+test("classifier retains raw confidence on both sides of the experimental 85% gate", () => {
   runScenario(String.raw`
 const model = { predict: () => ({ data: async () => scores, dispose() {} }) };
 for (const [probability, label] of [
-  [0.698, UNCERTAIN_LABEL],
-  [0.69999, UNCERTAIN_LABEL],
-  [0.700001, CLASSES[0]],
-  [0.75, CLASSES[0]],
+  [0.70, UNCERTAIN_LABEL],
+  [0.849999, UNCERTAIN_LABEL],
+  [0.85, CLASSES[0]],
+  [0.850001, CLASSES[0]],
 ]) {
+  scores.fill((1 - probability) / (scores.length - 1));
   scores[0] = probability;
   const result = await classifier.predictMangoDisease(model, {});
   assert.equal(result.diseaseName, label);
   assert.equal(result.confidence, scores[0], "Saving must not round the model output");
 }
+`);
+});
+
+test("Unknown retains the highest score but never gets a mango diagnosis", () => {
+  runScenario(String.raw`
+const model = { predict: () => ({ data: async () => scores, dispose() {} }) };
+for (const confidence of [0.52, 0.85, 0.999]) {
+  scores.fill(0);
+  scores[0] = 1 - confidence;
+  scores[7] = confidence;
+  const result = await classifier.predictMangoDisease(model, {});
+  assert.equal(result.diseaseName, UNCERTAIN_LABEL);
+  assert.equal(result.confidence, scores[7]);
+  assert.equal(result.diagnosedResultTabular.length, 8);
+  assert.equal(result.diagnosedResultTabular[0].Class, "Unknown");
+}
+`);
+});
+
+test("an incompatible graph or class order cannot enter the warm cache", () => {
+  runScenario(String.raw`
+const config = await Bun.file("public/model/model_config.json").json();
+let disposed = 0;
+let values = scores.slice(0,7);
+loadGraphModel = async () => ({
+  predict: () => ({ data: async () => values, dispose() {} }),
+  dispose() { disposed++; },
+});
+await assert.rejects(classifier.loadMangoModel(), /output count/);
+values = scores;
+globalThis.fetch = async () => ({ ok: true, json: async () => ({...config, classes: [...config.classes].reverse()}) });
+await assert.rejects(classifier.loadMangoModel(), /configuration/);
+assert.equal(disposed, 2);
+globalThis.fetch = async () => ({ ok: true, json: async () => config });
+await classifier.loadMangoModel();
 `);
 });
 

@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { type ScanListRecord } from "@/lib/scan-photo";
 import { translations, type Language } from "@/lib/translations";
+import { scanBadge } from "@/lib/scan-badge";
 import { getBadgeStyles } from "@/lib/get-badge-styles";
 import { UNCERTAIN_LABEL } from "@/lib/constants";
 import { formatTimeAgo } from "@/lib/format-time-ago";
@@ -34,13 +35,12 @@ export const ScanCard = memo(function ScanCard({
 }: ScanCardProps) {
   const t = translations[language];
   const badgeClass = getBadgeStyles(scan.disease_name);
+  const { label } = scanBadge(scan, language);
   const timeAgoText = formatTimeAgo(scan.updated_at, language);
   // Explicit phone lines let the badge fit its longest line. Balancing wrapped
   // text alone leaves the box at the wider available width.
   const uncertainLabelParts =
-    scan.disease_name === UNCERTAIN_LABEL
-      ? scan.disease_name.split(" / ")
-      : null;
+    label === UNCERTAIN_LABEL ? label.split(" / ") : null;
 
   // History changes grid columns in selection mode, so only colors transition.
   return (
@@ -56,10 +56,7 @@ export const ScanCard = memo(function ScanCard({
             checked={selected}
             disabled={disabled}
             onChange={() => onToggleSelection?.(scan.id)}
-            aria-label={t.historySelectScanLabel.replace(
-              "{name}",
-              scan.disease_name,
-            )}
+            aria-label={t.historySelectScanLabel.replace("{name}", label)}
             className="h-6 w-6 accent-[#277839] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#277839] disabled:cursor-wait"
           />
         </label>
@@ -72,6 +69,7 @@ export const ScanCard = memo(function ScanCard({
       >
         <ScanPhoto
           scan={scan}
+          alt={label}
           loading="lazy"
           className={`absolute inset-0 w-full h-full object-cover transition-transform duration-300 ${compact ? "md:group-hover:scale-103" : "group-hover:scale-103"}`}
           fallback={
@@ -97,7 +95,7 @@ export const ScanCard = memo(function ScanCard({
             <span
               className={`text-[10px] uppercase font-extrabold px-2.5 py-1 rounded-md border shadow-xs ${badgeClass}`}
             >
-              {scan.disease_name}
+              {label}
             </span>
           </div>
         )}
@@ -119,7 +117,7 @@ export const ScanCard = memo(function ScanCard({
         >
           {compact && (
             <span
-              aria-label={scan.disease_name}
+              aria-label={label}
               className={`inline-block self-start w-fit max-w-full rounded-md border px-2 py-1 text-[11px] font-extrabold leading-snug break-words md:absolute md:top-3 md:right-3 ${selectionMode ? "md:max-w-[calc(100%_-_4.5rem)]" : "md:max-w-[calc(100%_-_1.5rem)]"} md:w-auto md:px-2.5 md:text-[10px] md:uppercase md:shadow-xs ${badgeClass}`}
             >
               {uncertainLabelParts ? (
@@ -132,7 +130,7 @@ export const ScanCard = memo(function ScanCard({
                   </span>
                 </>
               ) : (
-                scan.disease_name
+                label
               )}
             </span>
           )}
@@ -145,10 +143,7 @@ export const ScanCard = memo(function ScanCard({
                 type="button"
                 onClick={() => onDelete(scan.id)}
                 title={t.deleteScanBtn}
-                aria-label={t.deleteScanLabel.replace(
-                  "{name}",
-                  scan.disease_name,
-                )}
+                aria-label={t.deleteScanLabel.replace("{name}", label)}
                 disabled={disabled}
                 className={`${compact ? "hidden h-11 w-11 shrink-0 items-center justify-center md:flex md:h-auto md:w-auto md:p-1" : "p-1"} text-rose-600 sm:text-slate-300 sm:hover:text-rose-600 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#277839] disabled:cursor-wait disabled:opacity-60`}
               >
@@ -164,7 +159,7 @@ export const ScanCard = memo(function ScanCard({
           disabled={selectionMode || disabled}
           aria-label={
             compact
-              ? t.historyDetailsScanLabel.replace("{name}", scan.disease_name)
+              ? t.historyDetailsScanLabel.replace("{name}", label)
               : undefined
           }
           className={

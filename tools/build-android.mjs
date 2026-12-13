@@ -65,7 +65,7 @@ source.push(
 );
 const inputs = new Map();
 for (const file of source.sort()) {
-  // Preserve local V5 experimentation; the default APK uses the adopted committed model.
+  // Preserve local experimentation; the default APK uses the adopted committed model.
   const committedModel =
     !useWorkingModel &&
     (file.startsWith("public/model/") || file === "src/lib/constants.ts");
@@ -75,6 +75,16 @@ for (const file of source.sort()) {
       ? git(["show", `${commit}:${file}`], true)
       : readFileSync(file),
   );
+}
+// Never ship a research bundle, even if someone commits a local model override.
+const modelConfig = JSON.parse(
+  inputs.get("public/model/model_config.json").toString("utf8"),
+);
+if (
+  cloudEnvironment === "production" &&
+  (useWorkingModel || modelConfig.localTestOnly)
+) {
+  throw new Error("Production builds require an adopted, committed model.");
 }
 const seed = "android/starter-guidelines.json";
 if (!existsSync(seed))

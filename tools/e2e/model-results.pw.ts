@@ -101,7 +101,10 @@ for (const photo of photos) {
     });
     await closeDetails(page);
     const savedPhoto = page.getByRole("img", {
-      name: prediction.diseaseName,
+      name:
+        prediction.rawClass === "Unknown" && prediction.confidence >= 0.85
+          ? "Not A Mango Class"
+          : prediction.diseaseName,
       exact: true,
     });
     if (page.viewportSize()!.width >= 768) {

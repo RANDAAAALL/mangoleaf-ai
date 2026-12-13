@@ -1,6 +1,11 @@
 import * as tf from "@tensorflow/tfjs";
 import { CLASSES, UNCERTAIN_LABEL } from "./constants";
 import {
+  diagnosisLabel,
+  matchesModelPolicy,
+  validateProbabilities,
+} from "./model-policy";
+import {
   createDiagnosticOperation,
   diagnosticErrorName,
   getDiagnosticsSnapshot,
@@ -14,21 +19,6 @@ export interface DiagnosisResult {
   }[];
   diseaseName: string;
   confidence: number;
-}
-
-/**
- * The 70% minimum confidence rule is fixed by specification, not tuned, so it
- * lives in code instead of model_config.json. If a config file disagrees, this
- * value wins and a warning is logged.
- */
-const CONFIDENCE_THRESHOLD = 0.7;
-
-/** Optional extra rejection thresholds, fitted in the training notebook. */
-interface ModelConfigThresholds {
-  /** Minimum gap between the top two probabilities. null = check disabled. */
-  marginThreshold: number | null;
-  /** Maximum normalized entropy, 0 to 1. null = check disabled. */
-  entropyThreshold: number | null;
 }
 
 // Loaded and warmed once, then reused across every mount, remount, and
@@ -104,20 +94,9 @@ function recordRuntimePrecision(operation: string) {
   }
 }
 
-// Null until model_config.json is read, so only the confidence check runs. That
-// is the intended default: the notebook exports null for both whenever it had no
-// out-of-scope image set to fit them against.
-let thresholds: ModelConfigThresholds = {
-  marginThreshold: null,
-  entropyThreshold: null,
-};
-
-/**
- * Reads the rejection thresholds shipped with the model weights. Never throws:
- * a missing, malformed, or offline config leaves both thresholds null, which
- * turns those two checks off and keeps the 70% rule.
- */
-async function loadModelConfig(): Promise<void> {
+// The bundled policy still applies offline. Never use metadata to lower the
+// threshold or enable another decision rule for the same model version.
+async function loadModelConfig(): Promise<boolean> {
   const operation = createDiagnosticOperation("model-config");
   const started = performance.now();
   recordDiagnostic("model.config.started", { operation });
@@ -129,34 +108,17 @@ async function loadModelConfig(): Promise<void> {
         reason: "response-unavailable",
         durationMs: Math.round(performance.now() - started),
       });
-      console.log("---No model_config.json — using the 70% check only.---");
-      return;
+      return true;
     }
-    const config = await response.json();
-
-    const margin = config?.thresholds?.marginThreshold;
-    const entropy = config?.thresholds?.entropyThreshold;
-    thresholds = {
-      marginThreshold: typeof margin === "number" ? margin : null,
-      entropyThreshold: typeof entropy === "number" ? entropy : null,
-    };
-
-    const configured = config?.thresholds?.confidenceThreshold;
-    if (typeof configured === "number" && configured !== CONFIDENCE_THRESHOLD) {
-      console.warn(
-        `---model_config.json asks for a ${configured} confidence threshold, ` +
-          `but ${CONFIDENCE_THRESHOLD} is fixed by specification. Using ${CONFIDENCE_THRESHOLD}.---`,
-      );
-    }
-
-    console.log(
-      `---Model config loaded: margin=${thresholds.marginThreshold}, ` +
-        `entropy=${thresholds.entropyThreshold} (null means the check is off).---`,
+    const matches = matchesModelPolicy(await response.json());
+    recordDiagnostic(
+      matches ? "model.config.completed" : "model.config.failed",
+      {
+        operation,
+        durationMs: Math.round(performance.now() - started),
+      },
     );
-    recordDiagnostic("model.config.completed", {
-      operation,
-      durationMs: Math.round(performance.now() - started),
-    });
+    return matches;
   } catch (error) {
     recordDiagnostic("model.config.fallback", {
       operation,
@@ -164,9 +126,7 @@ async function loadModelConfig(): Promise<void> {
       errorName: diagnosticErrorName(error),
       durationMs: Math.round(performance.now() - started),
     });
-    console.log(
-      "---model_config.json unreadable — using the 70% check only.---",
-    );
+    return true;
   }
 }
 
@@ -196,7 +156,7 @@ function warmMangoModel(model: tf.GraphModel): Promise<tf.GraphModel> {
         });
         try {
           // predict() submits GPU work; readback confirms it has finished.
-          await warmupOutput.data();
+          validateProbabilities(await warmupOutput.data());
         } finally {
           warmupOutput.dispose();
         }
@@ -294,14 +254,11 @@ export async function loadMangoModel(): Promise<tf.GraphModel> {
       );
     }
 
-    // Fetched together, not one after the other. The config is only 567 bytes,
-    // but on rural 3G a sequential request adds a round trip before the GPU
-    // warmup can start. Nothing reads the thresholds until the first prediction,
-    // so the order does not matter.
+    // Fetch both assets concurrently and verify their policy before warmup.
     const modelPath = "/model/model.json";
     const assetsStarted = performance.now();
     recordDiagnostic("model.assets.started", { operation });
-    const [model] = await Promise.all([
+    const [model, compatible] = await Promise.all([
       tf.loadGraphModel(modelPath).then((loaded) => {
         recordDiagnostic("model.assets.completed", {
           operation,
@@ -309,11 +266,14 @@ export async function loadMangoModel(): Promise<tf.GraphModel> {
         });
         return loaded;
       }),
-      // Non-fatal on purpose: if this file is missing the classifier keeps the
-      // confidence check and skips margin and entropy, so a config problem can
-      // never block a scan.
       loadModelConfig(),
     ]);
+    if (!compatible) {
+      model.dispose();
+      throw new Error(
+        "Model configuration differs from the bundled classification policy.",
+      );
+    }
     console.log("---Graph model JSON loaded from assets.---");
 
     // Compile the shaders now, so the first real scan is not the one that pays.
@@ -367,8 +327,7 @@ function downscaleToCanvas(
 
 /**
  * Preprocesses an image and runs on-device WebGL inference with the given Graph
- * Model. Returns UNCERTAIN_LABEL when the prediction fails the 70% confidence
- * rule, or the margin and entropy rules when model_config.json supplies them.
+ * Model. Rejected predictions retain their highest score for display.
  *
  * Two speed decisions worth knowing:
  * - Photos are downscaled to 224x224 on a canvas before becoming a tensor, so no
@@ -480,7 +439,8 @@ async function runPrediction(
   }
   signal?.throwIfAborted();
 
-  // Top two probabilities in one pass. The runner-up feeds the margin check.
+  validateProbabilities(results);
+  // The runner-up and entropy are diagnostics only.
   let maxIndex = 0;
   let maxProb = -1;
   let secondProb = -1;
@@ -497,9 +457,7 @@ async function runPrediction(
 
   const margin = maxProb - secondProb;
 
-  // Normalized Shannon entropy: 0 when one class takes everything, 1 when all
-  // classes are equally likely. Dividing by log(number of classes) is what makes it
-  // comparable to the threshold fitted in the training notebook.
+  // Normalize entropy across all outputs, including Unknown.
   let entropy = 0;
   for (let i = 0; i < results.length; i++) {
     const p = results[i];
@@ -507,19 +465,9 @@ async function runPrediction(
   }
   const normalizedEntropy = entropy / Math.log(results.length);
 
-  // Compare the RAW probability, never a rounded one. Rounding first would let
-  // 0.695 clear a 0.70 gate, silently lowering the real threshold to 69.5%.
-  const meetsConfidence = maxProb >= CONFIDENCE_THRESHOLD;
-  const meetsMargin =
-    thresholds.marginThreshold === null || margin >= thresholds.marginThreshold;
-  const meetsEntropy =
-    thresholds.entropyThreshold === null ||
-    normalizedEntropy <= thresholds.entropyThreshold;
-
-  // Preserve the raw score in saved reports; percentage formatting belongs in the UI.
   const confidence = maxProb;
-
-  const accepted = meetsConfidence && meetsMargin && meetsEntropy;
+  const diseaseName = diagnosisLabel(CLASSES[maxIndex], confidence);
+  const accepted = diseaseName !== UNCERTAIN_LABEL;
   // Keep this table in development and production for technical review in DevTools.
   // Sort copies so class order and raw scores used by rejection rules stay unchanged.
   const ranked = Array.from(results, (probability, index) => ({
@@ -545,14 +493,12 @@ async function runPrediction(
   }));
 
   console.groupEnd();
-  // if (!accepted) {
   console.log(
     `---${accepted ? "Accepted" : "Rejected"}: Raw PredictedDisease=${CLASSES[maxIndex]} confidence=${maxProb.toFixed(4)} margin=${margin.toFixed(4)} ` +
       `entropy=${normalizedEntropy.toFixed(4)}---`,
   );
   // }
 
-  const diseaseName = accepted ? CLASSES[maxIndex] : UNCERTAIN_LABEL;
   recordDiagnostic("inference.completed", {
     operation: diagnosticOperation ?? "unknown",
     durationMs: Math.round(performance.now() - started),

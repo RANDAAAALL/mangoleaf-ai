@@ -462,10 +462,12 @@ export async function records(page: Page): Promise<ScanRecord[]> {
 
 export async function expectResult(
   page: Page,
-  label: string,
+  savedLabel: string,
   confidence: number,
 ) {
   const modal = details(page);
+  const unknown = savedLabel === uncertain && confidence >= 0.85;
+  const label = unknown ? "Not A Mango Class" : savedLabel;
   await expect(modal.getByText(label, { exact: true })).toBeVisible();
   const image = modal.getByRole("img", { name: label, exact: true });
   await expect(image).toBeVisible();
@@ -476,11 +478,14 @@ export async function expectResult(
       ),
     )
     .toBe(true);
-  await expect(
-    modal.getByText(`${Math.floor(confidence * 1000) / 10}%`, {
-      exact: true,
-    }),
-  ).toBeVisible();
+  const photoBadges = modal.getByText(label, { exact: true }).locator("..");
+  if (unknown) await expect(photoBadges).not.toContainText("%");
+  else
+    await expect(
+      photoBadges.getByText(`${Math.floor(confidence * 1000) / 10}%`, {
+        exact: true,
+      }),
+    ).toBeVisible();
   // Bounding boxes catch badges that exist in the DOM but are clipped by the photo.
   const photoBox = await image.boundingBox();
   const badgeBox = await modal.getByText(label, { exact: true }).boundingBox();

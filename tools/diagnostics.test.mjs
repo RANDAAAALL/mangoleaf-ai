@@ -260,7 +260,7 @@ document.createElement = () => ({ getContext: () => ({ drawImage() {} }) });
 const classifier = await import("./src/lib/classifier.ts");
 let disposed = false;
 const model = { predict: () => ({
-  data: async () => Float32Array.from([0.8, 0.05, 0.04, 0.03, 0.03, 0.03, 0.02]),
+  data: async () => Float32Array.from([0.9, 0.03, 0.02, 0.01, 0.01, 0.01, 0.01, 0.01]),
   dispose() { disposed = true; },
 }) };
 await classifier.predictMangoDisease(model, {});
