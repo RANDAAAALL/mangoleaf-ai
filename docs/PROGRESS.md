@@ -1359,14 +1359,12 @@ The [timeline](#timeline) covers repository history and local work since July 18
 - **R03 endurance.** The [30-minute Chromium mobile run](testing/TESTING.md) passed with 528 fresh predictions on V6.0.0. All 112 recorded inputs matched the adoption checkout. Physical Android checks remain separate.
 - **Android developer guides.** Added shared instructions for [Debug installation](guides/RUN_DEBUG_APK.md), [local Production installation](guides/RUN_PRODUCTION_APK.md) and [shipping a signed release](guides/SHIP_PRODUCTION_APK.md). The guides cover wired USB debugging, receipt checks and separate approval for publication.
 - **Documentation review.** Moved older model comparisons, proposed tests and past release plans into the [related records](#related-documentation). The training and release guides now cover recurring checks.
+- **V6.0.0 Android checks.** The maintainer [confirmed the SQLite upgrade, History, duplicate handling and offline results](testing/TESTING.md#v600-android-confirmation). The [local APK and OTA comparison](versions/history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) matched the model files and found a difference in the recorded source commit.
+- **Published v0.13.4.** The [live site and GitHub release](versions/history/PWA_RELEASE_HISTORY.md#published-v0134-december-14-2026) were verified separately from the Web v0.13.5 patch. All four published file hashes matched the retained files. The receipts identify `ec1bbf5` and the release tag points to `dea9c7c`. Only test code and testing documentation changed between them.
 
 ## Next Work
 
-The December 14, 2026 plan covers three checks for the V6.0.0 build.
-
-1. Verify the [SQLite upgrade](testing/ANDROID_TESTING.md#sqlite-upgrade-checks-for-the-host-14-candidate) on Android. Confirm that existing History opens and that duplicate scans reuse results only for the active model.
-2. Check [offline results](testing/ANDROID_TESTING.md#v600-debug-checks) for a winning Unknown class and for predictions below 85%. Record the installed APK, web bundle and model versions.
-3. Match the [adopted model](model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md#repository-adoption) and signed APK receipts to the final committed inputs. Confirm CI, applicable reliability evidence, signing and [release approval](guides/SHIP_PRODUCTION_APK.md#4-confirm-release-approval) for the exact build before [promotion or publication](versions/PWA_VERSIONING.md#candidate-testing-and-promotion).
+For the next release, compare the approved commit with both receipt commits and the tag target before publication. Use the [release checklist](guides/SHIP_PRODUCTION_APK.md#4-confirm-release-approval). Preserve the [v0.13.4 records](versions/history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) as published.
 
 ## Related Documentation
 

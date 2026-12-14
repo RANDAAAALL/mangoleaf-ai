@@ -1,6 +1,6 @@
 # MangoLeaf AI V6.0.0 training and evaluation
 
-**Adopted in the repository on December 14, 2026.** The calibrated eight-class Keras model correctly classified **395 of 408 mango test photos (96.81%)** before rejection. Under the 85% rule it accepted 377 correct and 7 incorrect diagnoses. It rejected 994 of 995 previously evaluated unsupported images. The app uses the TensorFlow.js export. The published APK 0.1.12 still uses V5.1.0.
+**Adopted in the repository on December 14, 2026.** The calibrated eight-class Keras model correctly classified **395 of 408 mango test photos (96.81%)** before rejection. Under the 85% rule it accepted 377 correct and 7 incorrect diagnoses. It rejected 994 of 995 previously evaluated unsupported images. The app uses the TensorFlow.js export. The [published APK 0.1.13 and OTA archive](../../../versions/history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) contain the adopted V6.0.0 model files. The previous APK 0.1.12 used V5.1.0.
 
 ## Repository adoption
 

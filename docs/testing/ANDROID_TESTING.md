@@ -2,7 +2,7 @@
 
 For phone setup, use [Run the Debug APK](../guides/RUN_DEBUG_APK.md) or [Run the Production APK](../guides/RUN_PRODUCTION_APK.md). Both installation paths require a USB data cable and USB debugging.
 
-For current build labels and published asset checks, use the [Android release guide](../versions/ANDROID_APK_VERSIONING.md) and [published artifact record](../versions/history/ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification). The sections below preserve device observations and setup notes for the dated artifacts they identify.
+For current build labels and published asset checks, use the [Android release guide](../versions/ANDROID_APK_VERSIONING.md) and [published artifact record](../versions/history/ANDROID_APK_HISTORY.md#v600-receipt-comparison). The sections below preserve device observations and setup notes for the dated artifacts they identify.
 
 <a id="v600-experimental-debug-checks"></a>
 

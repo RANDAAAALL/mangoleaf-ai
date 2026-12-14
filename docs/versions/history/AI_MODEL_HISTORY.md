@@ -8,6 +8,8 @@ Each entry describes the model and evidence available on its date. For today's m
 
 The maintainer selected the [completed eight-class model](../../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md#repository-adoption). The [adoption receipt](../../model-training/non-experiment/v6.0.0/artifacts/review/adoption.json) maps original paths and file hashes to their preserved locations. The graph, three shards, class order, temperature and 85% rule are unchanged. Runtime labels, cache and adoption metadata now identify V6.0.0. The previous repository base is `76759e4be44b187c06e16bbd3b230b757a97126f`. Commit `cec9e1867e977f64e13825d7cd01cfa7e58e5a1f` contains the adopted model. Production verification and publication remain pending. Published APK 0.1.12 retains V5.1.0.
 
+**December 14 follow-up.** The [published asset and receipt comparison](ANDROID_APK_HISTORY.md#v600-receipt-comparison) verified all five V6.0.0 model files in the APK and OTA archive against the local app tag. It also records the difference between the tag and receipt commits.
+
 ## V6.0.0 experimental Debug integration
 
 **December 14, 2026.** Both [completed notebooks](../../../notebooks/non-experiment/v6.0.0/) matched the corresponding run receipts. The [trial archive](../../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md) retains the original exports and 25 figures. The selected checkpoint is epoch 14. A validation temperature of 0.9057985821 is folded into the graph. The model adds a supervised Unknown output after the seven mango conditions. The working app uses the same Unknown-first rejection and 85% mango cutoff as the evaluation.

@@ -1,5 +1,9 @@
 # MangoLeaf AI PWA release history
 
+## Published v0.13.4 (December 14, 2026)
+
+The [public website](https://mangoleafai.vercel.app/) returned HTTP 200 with `App v0.13.4 / Modelo v6.0.0` in its default HTML. [GitHub release v0.13.4](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.4) published APK 0.1.13/code 14 and OTA sequence 11. The [Android record](ANDROID_APK_HISTORY.md#v600-receipt-comparison) documents the four asset digests and the difference between the build and tag commits. The website observation establishes the visible version only.
+
 ## v0.13.4 model selection (December 14, 2026)
 
 The unreleased app/web candidate uses [V6.0.0](AI_MODEL_HISTORY.md#v600-repository-adoption-december-14-2026) and the worker cache `mangoleaf-model-cache-v6-0-0`. The worker retires the experimental cache. The companion website retains Home, About and Android installation. The published website and APK are unchanged.

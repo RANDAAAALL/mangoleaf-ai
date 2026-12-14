@@ -4,6 +4,25 @@
 
 The unreleased host 14 candidate now targets [V6.0.0](AI_MODEL_HISTORY.md#v600-repository-adoption-december-14-2026). Bridge 1, SQLite 2, the backup protocol and host bounds 14-14 remain unchanged. The pre-commit tests used the [working-model Debug build](../ANDROID_APK_VERSIONING.md#working-model-debug-build). Default builds now read V6.0.0 from Git. Verify the packaged receipt and model separately from the host version. Production signing, physical checks and publication remain pending.
 
+### V6.0.0 receipt comparison
+
+On December 14, 2026, [GitHub release v0.13.4](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.4) was the latest stable release. It includes APK 0.1.13/code 14 with web 0.13.4, Model V6.0.0 and OTA sequence 11 for host 14. The maintainer [confirmed the Android checks](../../testing/TESTING.md#v600-android-confirmation). Two retained Production builds have the same APK and web labels. The earlier one contains V5.1.0. The published APK hash matches the later V6.0.0 build.
+
+All four local file hashes matched the SHA-256 digests reported by GitHub.
+
+| Published asset    | SHA-256                                                            |
+| ------------------ | ------------------------------------------------------------------ |
+| `mangoleaf-ai.apk` | `37aa6053e07e14783618afb57637e7ebab9ed3f7402e3467647a6928a4909f41` |
+| `update.json`      | `0b7c2a83281c8e3b584ea6405f9cd19d165b9d6446e061ecd2f1a23f4319616f` |
+| `update.sig`       | `3db112640c7ba1b54dc94aca3eaf85dfdfd99e753740bab91c46c73e76c1528d` |
+| `web-update.zip`   | `85da2bee98746f20662205d633553f18ba0e598404f5c424f214dce6b7f12247` |
+
+- The APK and `web-update.zip` SHA-256 digests matched their respective receipts. The OTA receipt identified the same host APK. Both receipts recorded the same input fingerprint and model identity.
+- All five [adopted model files](../../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md#repository-adoption) in both archives matched the local `v0.13.4` tag byte for byte.
+- Both receipts name `ec1bbf504cbf4b79434e57fed0bad1960e9ba743`. Both the local and GitHub tags point to `dea9c7c20b86c7e984a48c10fee598fb124b6bcb`. The only differences between the commits were `tools/e2e/support/fixtures.ts` and `docs/testing/TESTING.md`. Of 111 staged web inputs compared with the tag, 23 matched exactly and 88 differed only in line endings.
+
+The published files match the retained artifacts, but the receipts do not identify the tagged commit. Preserve both records. For future releases, [compare the exact commit and artifact identities](../../guides/SHIP_PRODUCTION_APK.md#3-prepare-the-signed-web-update) before publication. This comparison did not inspect the installed phone or independently revalidate signatures.
+
 ## APK v0.1.13/code 14 pagination candidate (December 13, 2026)
 
 Unreleased app/web 0.13.4, Debug 0.1.13-dev, host range 14-14, bridge 1, SQLite 2, Model V5.1.0. The host adds `storage.report.page` and `storage.report.matchingIds` while retaining `storage.report.list` for complete backup reads and compatibility. The local migration builds search keys and a visible-row index without rewriting stored JSON or photos. [Upgrade and rollback](../ANDROID_APK_VERSIONING.md#current-native-identity) require a compatible APK. Host 13 receipts keep their original schema and bounds. Production signing, physical upgrade checks and publication remain pending.

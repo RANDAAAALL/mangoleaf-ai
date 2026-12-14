@@ -1,6 +1,6 @@
 # Current and older model notebooks
 
-**V6.0.0** is the adopted repository model. The published APK 0.1.12 still uses V5.1.0.
+**V6.0.0** is the adopted repository model and ships in [APK 0.1.13](../../docs/versions/history/ANDROID_APK_HISTORY.md#v600-receipt-comparison). The previous APK 0.1.12 used V5.1.0.
 
 This folder contains the current adopted model and older models kept as evidence. A version being here does not mean the app still uses it.
 
