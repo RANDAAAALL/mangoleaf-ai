@@ -1357,6 +1357,7 @@ This file tracks the project work from the first committed implementation throug
 - **History after deletion.** Home and History keep the confirmation dialog busy until the refreshed local page, empty state or read error is ready. This prevents the previous cards and Select button from flashing after deletion. A read retry cannot repeat the deletion. The existing SQLite transaction and private backup queue are unchanged.
 - **V6.0.0 adopted in source.** Moved the [notebooks](../notebooks/non-experiment/v6.0.0/) and [verified trial](model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md#repository-adoption) to `non-experiment/`. Updated the model label, worker cache and [system overview](ARCHITECTURE.md#system-overview). Moved the [V6.0.0 diagram](diagrams/mangoleaf-architecture-v6-0-0.svg) to `docs/diagrams/` alongside earlier versions. Kept earlier reports and the original eight-output graph, weights and 85% rule. The published app remains on V5.1.0.
 - **R03 endurance.** The [30-minute Chromium mobile run](testing/TESTING.md) passed with 528 fresh predictions on V6.0.0. All 112 recorded inputs matched the adoption checkout. Physical Android checks remain separate.
+- **Android developer guides.** Added shared instructions for [Debug installation](guides/RUN_DEBUG_APK.md), [local Production installation](guides/RUN_PRODUCTION_APK.md) and [shipping a signed release](guides/SHIP_PRODUCTION_APK.md). The guides cover wired USB debugging, receipt checks and separate approval for publication.
 
 ## Current Notebook Decision
 

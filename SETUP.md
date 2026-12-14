@@ -4,7 +4,7 @@
 
 The companion PWA runs in phone and desktop browsers. Use it to review the information and Android download flow. The **Android-only APK** runs the scanner in Android WebView and requires Android 8.0 or newer plus a supported, up-to-date WebView. Use the Debug APK and testing backend for development scans. Production and development browser builds leave legacy IndexedDB History in place.
 
-The [checkout candidate](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) uses app/web **0.13.4**, APK **0.1.13/code 14**, Debug **0.1.13-dev**, and the adopted **v6.0.0** model. Use the [working-model Debug build](docs/versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides. Rebuild the Android host for paged History. On first database open, the APK upgrades local SQLite from schema 1 to 2. Keep the existing installation and its data. Supabase setup stays unchanged. Ordinary Debug builds use the committed model. Use the [Android guide](docs/versions/ANDROID_APK_VERSIONING.md) for signing and packaging. Install newer compatible APKs over the same-signer package to preserve local data.
+The [checkout candidate](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) uses app/web **0.13.4**, APK **0.1.13/code 14**, Debug **0.1.13-dev**, and the adopted **v6.0.0** model. Use the [working-model Debug build](docs/versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides. Rebuild the Android host for paged History. On first database open, the APK upgrades local SQLite from schema 1 to 2. Keep the existing installation and its data. Supabase setup stays unchanged. Ordinary Debug builds use the committed model. Use the [Production guide](docs/guides/RUN_PRODUCTION_APK.md) for signing and packaging. Install newer compatible APKs over the same-signer package to preserve local data.
 
 APK Settings contains language and private backup, with diagnostics on Debug/testing. Scans stay on the phone until verified recovery-code setup. Restore requires an explicit source code and copies completed reports while preserving the receiving phone's backup preferences. The current Settings screen has no App updates entry. Native signed OTA checks remain available to compatible Production hosts. See [current architecture](docs/ARCHITECTURE.md) and [backup security](docs/security/SECURITY-AND-SYNC.md).
 
@@ -28,7 +28,9 @@ See the [archived Android setup snapshots](docs/versions/history/ANDROID_APK_HIS
 
 ## Prerequisites
 
-For Java Android development, follow [Android build and recovery setup](docs/versions/ANDROID_APK_VERSIONING.md). JDK 21, SDK platform 36, and the checked-in Gradle Wrapper build the APK from VS Code/PowerShell. `bun run android:guidelines` prepares public offline advice; `bun run android:bundle` stages the separate Android export. Browser instructions below start the landing/download website; use the Debug APK for supported scanner testing. Cloud backup needs the additional reviewed SQL and provisioning function; no service-role secret belongs in the web environment.
+For Android development on Windows, install **JDK 21**, **Android SDK Platform 36**, **Platform-Tools** (includes ADB) and stable **Build Tools**. Android Studio's SDK Manager can install the SDK components. Use the checked-in Gradle Wrapper. Set `ANDROID_HOME` to the SDK directory if it is outside `%LOCALAPPDATA%\Android\Sdk`. Set `JAVA_HOME` to your JDK if needed. The Windows helpers can use Android Studio's bundled Java runtime when `JAVA_HOME` is unset.
+
+Use VS Code with PowerShell at the repository root. To install either APK, connect one unlocked Android phone with a **USB data cable**, enable **USB debugging** and authorize this computer. A charge-only cable cannot transfer the APK. See [connect a phone](docs/guides/RUN_DEBUG_APK.md#1-connect-one-phone-over-usb) for the connection check.
 
 Use the [separate testing project](docs/versions/ANDROID_APK_VERSIONING.md#separate-testing-project) for development cloud tests. Keep production public settings in `.env.local`; put the testing URL/public key under the same variable names in ignored `.env.testing.local`. `bun run dev` and default `bun run android:bundle` explicitly select testing, including when Bun inherited production variables. The six public production guideline rows were copied with permission on October 21; production reports/photos/users were not copied. Restart the development server after configuration changes.
 
@@ -144,17 +146,7 @@ The APK writes accepted guidance updates to SQLite. It seeds an empty store from
 
 ## Debug APK shortcuts on Windows
 
-From the project root in PowerShell, use these after installing the Android prerequisites and setting up `.env.testing.local`:
-
-| Command                         | Action                                                            |
-| ------------------------------- | ----------------------------------------------------------------- |
-| `bun run android:devices`       | List connected phones and emulators with their connection status. |
-| `bun run android:debug:install` | Install the existing Debug APK without rebuilding.                |
-| `bun run android:debug`         | Check, build, verify and install a fresh Debug APK.               |
-
-For installation, connect one USB phone, unlock it, enable USB debugging and accept its authorization prompt. The helper selects USB with `-d`, refuses unavailable/ambiguous targets, and uses `install -r` to retain the matching app's data. A listing also includes emulators; installation does not select them. With several USB phones, use the manual `adb -s <serial>` workflow in the [Android guide](docs/versions/ANDROID_APK_VERSIONING.md#build-in-vs-code-on-windows).
-
-`tools/android-debug.ps1` finds ADB through `ANDROID_HOME`, `ANDROID_SDK_ROOT`, the standard `%LOCALAPPDATA%\Android\Sdk` location or `PATH`. The full command runs the Node security check, the testing-target `android:bundle`, then Gradle `assembleDebug verifyDebugBundle --no-daemon --max-workers=2`; it stops on any failure before installation. It uses Android Studio's JBR if `JAVA_HOME` is unset and the shared ignored Gradle cache if `GRADLE_USER_HOME` is unset. It restores its environment/location and does not change `ANDROID_USER_HOME` or the existing Debug signing identity. Output remains `android/app/build/outputs/apk/debug/app-debug.apk`; these shortcuts do not create timestamped release folders or prepare production signing/OTA files. No app/model version bump accompanies these developer shortcuts. Run the separate source/native/reliability release checks when required.
+For scanner development, use [Run the Debug APK](docs/guides/RUN_DEBUG_APK.md). It covers wired USB debugging, building from your latest code, reinstalling an existing APK and checking the result. Debug uses `.env.testing.local` and a separate app package.
 
 ## Run locally
 
@@ -208,41 +200,14 @@ Open this repository in your AI coding agent, reference `@docs/CODEBASE_REVIEW.m
 bun run build
 ```
 
-The project uses `output: "export"` in `next.config.ts`, so the build creates static output in `out/`. Deploy the contents through a static host that serves the generated service worker and model files from the site root.
+This command builds the **website**. The static export in `out/` includes the service worker and model files. Use a static host that serves them from the site root. For an Android installer, choose a guide below.
 
 ## Release workflow shortcuts
 
-Use the exact source/artifacts approved for the intended release. The old `release-v0.10.1-assets-latest.json` and `.tools/release-v0101-6ed5e60/` remain historical; they do not select the v0.11.0 candidate.
+- [Run a Production APK locally](docs/guides/RUN_PRODUCTION_APK.md) to build, verify and install a signed APK over wired USB. You can stop after testing on the phone.
+- [Ship a Production APK](docs/guides/SHIP_PRODUCTION_APK.md) to prepare the corresponding signed web update, check release approval, create and push the approved tag, publish the four files and verify delivery.
 
-| Command                                         | Purpose                                                                                                       |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `bun run android:release:windows -Action build` | Build/sign/verify the production APK and save its receipt.                                                    |
-| `bun run android:release:windows -Action ota`   | With APK/receipt/sequence/tag arguments, prepare the three signed OTA assets.                                 |
-| `bun run android:release:install`               | With `-Apk` and `-Receipt`, verify and install that production APK over USB.                                  |
-| `bun run test:reliability:r03`                  | Check Node, build/reuse the isolated export and run only the 30-minute R03 case.                              |
-| `bun run release:tag`                           | With `--tag` and an explicit full `--commit`, create an annotated local release tag; push only with `--push`. |
-
-After both build actions, the four public assets are `mangoleaf-ai.apk`, `web-update.zip`, `update.json` and `update.sig`. Keep their receipts/private signing material local. These preparation commands do not publish or promote anything. See [production signing and OTA arguments](docs/versions/ANDROID_APK_VERSIONING.md#production-signing-and-candidate-preparation).
-
-Default release folder labels use Philippine time (`Asia/Manila`, UTC+08:00), independently of the laptop's timezone: for example `apk-2026-10-25T07-50-02-394-PHT` and `ota-2026-10-25T07-56-08-511-PHT`. Receipt/protocol timestamps retain their original UTC representation; folder naming does not rewrite artifact bytes or signatures. Existing explicitly named output directories remain the caller's choice. If an existing folder is renamed, use its new path for installation/OTA arguments and preserve the old-to-new path/hash receipt.
-
-To test a newly built production APK before GitHub upload, connect one authorized USB phone and replace both timestamp placeholders with paths printed by that same build:
-
-```powershell
-bun run android:release:install -Apk ".tools/android-release/apk-<timestamp>/mangoleaf-ai.apk" -Receipt ".tools/android-release/apk-<timestamp>/release-receipt.json"
-```
-
-The installer uses the public signer pin from the external `signing-config.json`; it does not load DPAPI passwords or private signing keys. It checks the APK hash/receipt, production package/backend, non-Debug flag, signer, packaged files and alignment before any ADB command. It then checks one USB target and runs `install -r`. Matching package/signer updates retain existing app data. It neither builds a new APK nor reads an old release manifest, and installation needs no published GitHub asset or OTA file. Phone internet is independent of this USB transfer; production backup may still run according to the installed app's preferences.
-
-Run `bun run test:reliability:r03` from the source copy you mean to test. The existing runner checks Node before building/testing, so a separate runtime command is optional. `Push-Location` is needed only to intentionally select another source copy; entering the old v0.10.1 copy tests that old source. Total runtime includes build/setup beyond the 30-minute session. Preserve the report/input hashes and keep `.test-app/` out of deployments. This shortcut does not switch commits or run the entire reliability suite.
-
-After the required CI, artifact and release checks, replace `FULL_APPROVED_COMMIT_SHA` with the full 40-character commit you approved:
-
-```powershell
-bun run release:tag --tag v0.11.0 --commit FULL_APPROVED_COMMIT_SHA --message "MangoLeaf AI v0.11.0 - Recovery-code-first backup"
-```
-
-The helper checks the version in that exact commit, never guesses `HEAD`, and refuses mismatched/lightweight local tags. An existing annotated local tag at the same commit can be reused without changing its object/message. Add `--push` to explicitly push only that tag to `origin`; it checks the remote first, refuses an existing remote tag and never forces, moves or deletes tags. It disables `push.followTags` for that push so a user's Git settings cannot include other annotated tags. A failed push retains the local tag for a safe retry. This is not a CI/physical-validation approval checker, a branch push, a GitHub Release or a Vercel promotion. No app/model version bump is needed for these tooling shortcuts.
+Keep the matching receipts and signing material private. See [Android signing and compatibility](docs/versions/ANDROID_APK_VERSIONING.md#production-signing-and-candidate-preparation) and [release policy](docs/versions/PWA_VERSIONING.md#candidate-testing-and-promotion).
 
 ## Required pre-commit checks
 
@@ -306,6 +271,8 @@ bun run test:report
 On Linux, include `--with-deps` when installing browsers. `test:e2e` prepares a production export in ignored `.test-app/`, compiles only local mock backend settings, and serves it on `127.0.0.1:4173`. It reuses the export only when input hashes match. It never overwrites the normal `out/` build or manually edits `public/sw.js`. Never deploy `.test-app/`; it contains test backend settings and tooling. Keep port 4173 free and run browser suites one at a time.
 
 Run `bun run test:reliability` explicitly for 30 real predictions per supplied photo and a 30-minute mixed-use session. It defaults to one emulated Chromium phone; select another supported project explicitly to repeat measurements. These long checks are not in Husky or per-push CI. Reports are under ignored `playwright-report/` and `test-results/`; preserve formal evidence before rerunning. See [TESTING.md](docs/testing/TESTING.md) for case IDs, report-only rejection diagnostics, fixture labels, limitations, and the manual physical-device checklist.
+
+To repeat only R03, run `bun run test:reliability:r03` from the intended source checkout. It checks Node and prepares the isolated export before the 30-minute session. Keep the report and input hashes. This shortcut covers only R03.
 
 The core CI suite includes guided-camera, installation-guide, and diagnostics cases. R03 now alternates gallery uploads and synthetic guided-camera captures, including photo review, Retake, stream cleanup, and actual inference. Updating this protocol does not execute it; the October 9 alignment task did not run R03. Physical camera/lens behavior, permission recovery, OS background behavior, and cached offline capture still require recorded phone checks. For manual camera use, open HTTPS or localhost; an ordinary HTTP LAN address cannot provide the live camera API.
 

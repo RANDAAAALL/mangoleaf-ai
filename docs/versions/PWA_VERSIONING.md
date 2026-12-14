@@ -75,19 +75,11 @@ Also run the applicable security, export, tooling, browser, and reliability chec
 
 ## Creating a GitHub Release
 
-The optional `bun run release:tag --tag vX.Y.Z --commit FULL_APPROVED_COMMIT_SHA` helper replaces only the manual annotated-tag command below. It requires an explicit full commit and checks that commit's app version; `--message` supplies a custom annotation. Add `--push` only to intentionally push that tag after approval. The helper preserves an existing matching annotated local tag, refuses different/lightweight or existing remote tags, and never forces or publishes. The caller still supplies CI, exact-artifact and physical/reliability approval; these are not inferred from a tag or a version. See [complete shortcut instructions](../../SETUP.md#release-workflow-shortcuts).
+Use the [shipping guide](../guides/SHIP_PRODUCTION_APK.md#5-create-the-local-tag-and-review-it) for the annotated app tag, separate tag push and [release assets](../guides/SHIP_PRODUCTION_APK.md#7-publish-and-verify). Follow the [Android compatibility rules](ANDROID_APK_VERSIONING.md#custom-ota-through-github-releases) when reusing an existing APK for a web-only release.
 
-- Use the exact approved commit. Replace `vX.Y.Z` and `TESTED_COMMIT_SHA` below; do not reuse a published tag.
-- If the approved local tag already exists, verify its target and push it rather than recreating it.
-- In GitHub, open **Releases**, choose **Draft a new release**, and select the pushed tag. Describe the change, validation, and material limitations.
-- A GitHub Release does not deploy the PWA. Only app tags receive GitHub Releases; model tags are separate provenance records.
+The tag must match `package.json` in the explicitly approved commit. The tag helper checks the version and full SHA. It cannot verify CI, device testing, deployment or release approval. An existing annotated local tag can be reused only for the same commit. Never force a tag. GitHub publication and Vercel promotion are separate actions.
 
-```bash
-git tag -a vX.Y.Z TESTED_COMMIT_SHA -m "MangoLeaf AI vX.Y.Z"
-git push origin vX.Y.Z
-```
-
-When adopting a different model, follow the [model adoption checklist](AI_MODEL_VERSIONING.md#model-replacement-checklist) and create its provenance tag on the commit containing the reviewed assets.
+Only app tags receive GitHub Releases. Select the existing pushed tag for the approved commit when drafting a release. For model adoption, follow the [model replacement checklist](AI_MODEL_VERSIONING.md#model-replacement-checklist). The separate model tag identifies the commit containing the reviewed assets.
 
 ## App Releases
 

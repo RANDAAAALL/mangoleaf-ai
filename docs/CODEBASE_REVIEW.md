@@ -178,7 +178,7 @@ For every performance concern, identify the exact work performed and why it migh
 - Separate controlled UI scores, actual saved-model observations, repeatability checks, and model accuracy/OOD evaluation.
 - Verify which commands build isolated test output and which checks run in hooks versus CI. Do not direct automated scans at production Supabase.
 - Read the dependency-security review and preserved alert inventory. Distinguish active application dependencies from historical training-package evidence. Do not assume a recorded remediation closed every current remote alert.
-- Read the separate PWA/model version guides. Distinguish candidate preparation, local verification, remote CI, production promotion, and tag/release publication.
+- Compare the shared APK guides with the build, USB install and release scripts. Read the PWA, Android and model version rules. Distinguish candidate preparation, local verification, remote CI, production promotion and tag publication. Do not run installation or release commands during the review.
 - Report only recorded checks and their source snapshots. Do not claim a fresh test pass, deployment, or completed evaluation during this read-only review.
 
 ### Phase 8: Deliver the report
@@ -221,12 +221,14 @@ These documents help the agent navigate the repository. It must still check impl
 - [Repository instructions](../AGENTS.md)
 - [Application overview](../README.md)
 - [Setup instructions](../SETUP.md)
+- Windows APK walkthroughs for [Debug](guides/RUN_DEBUG_APK.md), [local Production testing](guides/RUN_PRODUCTION_APK.md) and [publishing](guides/SHIP_PRODUCTION_APK.md)
 - [Architecture and data flow](ARCHITECTURE.md)
 - [Performance mechanisms and dated review](PERFORMANCE.md)
 - [Functional and browser-test guide](testing/TESTING.md)
 - [Supabase ownership, security, and synchronization](security/SECURITY-AND-SYNC.md)
 - [Dependency-security review](security/DEPENDENCY_SECURITY.md)
 - [App version rules and release steps](versions/PWA_VERSIONING.md)
+- [Android version, signing and compatibility rules](versions/ANDROID_APK_VERSIONING.md)
 - [Full app release history](versions/history/PWA_RELEASE_HISTORY.md#release-timeline)
 - [Active model, version rules, and adoption steps](versions/AI_MODEL_VERSIONING.md)
 - [Full model history and training records](versions/history/AI_MODEL_HISTORY.md#model-timeline)

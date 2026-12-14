@@ -2,6 +2,8 @@
 
 Start with the [current release snapshot](../versions/PWA_VERSIONING.md#current-repository-snapshot). The website and Android APK have separate test surfaces. Published artifacts, browser/mocks, and physical-device observations each have their own evidence. Record the exact installed APK, active web bundle, and model before APK testing. The [November 17 regression record](#november-17-2026) covers removal of App updates, backup navigation, and Debug-only diagnostics. The [published APK record](../versions/history/ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification) identifies the release bytes.
 
+For wired USB setup, use [Run the Debug APK](../guides/RUN_DEBUG_APK.md) for routine phone tests or [Run the Production APK](../guides/RUN_PRODUCTION_APK.md) for authorized manual checks. Follow the [release checklist](../guides/SHIP_PRODUCTION_APK.md#4-confirm-release-approval) before publishing.
+
 **Current manual forms:** the [functional checklist](FUNCTIONAL_CHECKLIST.md) defines PAFC phone-app, PWFC phone-website and DFC desktop-website checks; the [physical reliability checklist](PHYSICAL_RELIABILITY_CHECKLIST.md) defines RC01-RC04. Their fictional samples show how to answer every current row. The [manual evidence overview](MANUAL_EVIDENCE_REVIEW_CHECKLIST.md) links the forms and explains recording/review. Record actual outcomes, dates and evidence basis; distinguish tester-reported results from independent video observations. Historical records and automated R01-R04 retain their original scopes.
 
 ## Current website and scanner test scope

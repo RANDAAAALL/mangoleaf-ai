@@ -35,7 +35,7 @@ Previous installers, receipts and OTA bundles retain their original host bounds.
 - `versionName` is the human-readable APK version. `versionCode` is Android's integer update number; increase it for a newer distributed APK. Debug adds `-dev` and uses the separate `com.mangoleaf.ai.debug` package; Release uses `com.mangoleaf.ai`.
 - A changed Java host, manifest, permission, native dependency or compatibility requirement needs a rebuilt, signed APK. Review its native version/code and bundle host bounds together. Web OTA cannot add native metadata or methods to an installed APK.
 - Compatible web-only OTA changes need a sequence higher than every published sequence. Do not confuse that sequence with the APK's version code or the shared web version.
-- Give changed shipped web builds their reviewed distinct app label under [PWA versioning](PWA_VERSIONING.md). Follow [model versioning](AI_MODEL_VERSIONING.md) before adopting another model; an APK version bump does not adopt V5.
+- Give changed shipped web builds a distinct app label under [PWA versioning](PWA_VERSIONING.md). Follow [model versioning](AI_MODEL_VERSIONING.md) to adopt a different model. The APK version and model version are independent.
 - Record the tested commit, input fingerprint, APK hash, signing certificate, model identity and cloud target. A version label alone cannot distinguish multiple uncommitted candidate attempts. Documentation-only moves do not require a version bump.
 
 ### Installing a newer APK versus reopening an old installer
@@ -46,15 +46,19 @@ Opening the app can check for signed, compatible web-bundle updates; it does not
 
 ## Build in VS Code on Windows
 
-Use JDK 21, Android SDK platform 36, a current Android System WebView and the checked-in Gradle Wrapper. Gradle is pinned to 8.13 and AGP to 8.13.2; Java source compatibility is 17. Android Studio can supply SDK/emulator tools while VS Code and PowerShell run builds. See [SETUP.md](../../SETUP.md) for prerequisites and environment configuration.
+Start with [Android prerequisites](../../SETUP.md#prerequisites). Gradle is pinned to 8.13 and the Android Gradle plugin to 8.13.2. Java source compatibility is 17.
 
-After changing code, build the web files, then the APK, then install the newly built APK. `adb install -r` alone installs the existing file; it does not compile source changes.
+- [Run the Debug APK](../guides/RUN_DEBUG_APK.md) for development and testing.
+- [Run a signed Production APK](../guides/RUN_PRODUCTION_APK.md) to test locally over wired USB.
+- [Ship the Production APK](../guides/SHIP_PRODUCTION_APK.md) for OTA preparation, tagging and publication.
 
-For the routine Windows USB workflow, use `bun run android:devices` to list devices, `bun run android:debug:install` to install the existing Debug file, or `bun run android:debug` to check the runtime, stage testing app files, build/verify and install. These commands use `tools/android-debug.ps1`, require one authorized USB phone for installation, retain the same Debug signer/data, and stop before installation on any failed prerequisite/build check. See [shortcut prerequisites and SDK discovery](../../SETUP.md#debug-apk-shortcuts-on-windows). The full shortcut verifies packaged assets; the additional unit/lint/instrumentation/reliability checks below remain separate release evidence.
+For additional native verification without installing on a phone, run this block at the repository root. It includes unit tests and lint beyond the routine Debug installation. Instrumentation and reliability checks remain separate.
 
 ```powershell
 bun run security:runtime
+if ($LASTEXITCODE -ne 0) { throw 'Runtime check failed.' }
 bun run android:bundle
+if ($LASTEXITCODE -ne 0) { throw 'Android staging failed.' }
 Push-Location android
 try {
     .\gradlew.bat testDebugUnitTest lintDebug assembleDebug verifyDebugBundle --no-daemon --max-workers=2
@@ -64,7 +68,7 @@ try {
 }
 ```
 
-Debug output is `android/app/build/outputs/apk/debug/app-debug.apk`. List devices with `adb devices -l`; select one with `adb -s <device-serial> install -r <apk-path>` when several are connected. Keep the matching signing key and package ID. Do not uninstall or clear app data to update an existing installation.
+Keep the matching signing key and package ID when updating an installation. The [Debug installer](../guides/RUN_DEBUG_APK.md#install-an-existing-debug-apk) can install this verified file over wired USB.
 
 `android:bundle` stages an isolated static export with Serwist disabled. It normally reads model assets/constants from committed `HEAD`, preserving local experiments. `--working-model` is an explicit research override, not adoption. `build-inputs.json` records the selected source/model/backend identity. Refresh the public offline guideline snapshot only when intended with `bun run android:guidelines`.
 
@@ -72,7 +76,7 @@ Debug output is `android/app/build/outputs/apk/debug/app-debug.apk`. List device
 
 ## Working-model Debug build
 
-The adopted model has eight outputs. It rejects Unknown and requires at least 85% for the winning mango class. The ordinary `android:debug` shortcut rebuilds from committed model assets and constants. It selects V6.0.0 by default. To test an uncommitted model in Debug, configure the [Android prerequisites](../../SETUP.md#debug-apk-shortcuts-on-windows) and run the following commands at the repository root.
+Use the [ordinary Debug workflow](../guides/RUN_DEBUG_APK.md) for the adopted model. To test an uncommitted model in Debug, configure the [Android prerequisites](../../SETUP.md#prerequisites) and run the following commands at the repository root.
 
 ```powershell
 bun run security:runtime
@@ -88,24 +92,17 @@ try {
 }
 ```
 
-Check `android/app/build/outputs/apk/debug/packaged-bundle-receipt.json` for `working-tree-explicit`, `testing` and `model-v6.0.0`. With one authorized USB test phone connected, `bun run android:debug:install` installs that verified build without rebuilding it. Confirm the [on-device checks](../testing/ANDROID_TESTING.md#v600-debug-checks). Production staging still rejects working-model overrides and local-only configs. Release builds require the committed model, the correct host and separate approval. No cloud migration or additional guideline row is needed.
+Check `android/app/build/outputs/apk/debug/packaged-bundle-receipt.json` for `working-tree-explicit`, `testing` and the intended experimental model version. [Install that existing Debug APK](../guides/RUN_DEBUG_APK.md#install-an-existing-debug-apk) without rebuilding and complete the [on-device checks](../testing/ANDROID_TESTING.md#v600-debug-checks). Production staging rejects working-model overrides and local-only configurations.
 
 ## Production signing and candidate preparation
 
-From the repository root, using the approved external signing setup:
+Follow [Run the Production APK](../guides/RUN_PRODUCTION_APK.md) for Windows build, receipt and USB instructions. The build verifies the Production export, signature, package, alignment and packaged files before saving the APK and its receipt under ignored `.tools/android-release/`. On other systems, `bun run android:release check` and `bun run android:release build` use external Gradle properties or environment values.
 
-```powershell
-bun run android:release:windows -Action check
-bun run android:release:windows -Action build
-```
-
-The build checks configuration, prepares the production Android export, signs/lints the APK, verifies packaged assets and independently checks the SDK signer/package/alignment. It writes a fresh unpublished `mangoleaf-ai.apk` and `release-receipt.json` under ignored `.tools/android-release/apk-<timestamp>/`. Debug stays testing-only and cannot substitute for a signed production artifact. On other systems use the equivalent `bun run android:release check` / `build` with external Gradle properties/environment values.
-
-Default APK and OTA folder timestamps now use `Asia/Manila` with a `-PHT` suffix, for example `apk-2026-10-25T07-50-02-394-PHT`. This is a developer output-label change; receipt UTC timestamps, signed metadata, hashes, native/web/model versions and explicit `--output`/`-OutputDirectory` choices remain unchanged. Renaming an existing local candidate requires a preserved path mapping and matching before/after file hashes, rather than editing or re-signing its contents.
+Default APK and OTA folders use `Asia/Manila` time and a `-PHT` suffix. Receipt timestamps stay in UTC. Explicit `--output` or `-OutputDirectory` names are preserved. If an existing folder is renamed, keep the old and new paths and verify matching file hashes.
 
 Permanent keys live outside Git under `%USERPROFILE%\.mangoleaf-ai\signing`: APK key `release.p12` (alias `mangoleaf-release`) and separate encrypted OTA key `ota-private.pem`. Windows credentials are CurrentUser DPAPI-protected; the wrapper restores its environment and withholds private signing values from web/SDK children. Missing credentials fail closed. Never regenerate keys to bypass missing access. **Back up both keys and their passwords portably before publication**; copying DPAPI credentials alone is insufficient on a replacement Windows account.
 
-For local production-artifact testing before upload, use `bun run android:release:install -Apk "<verified-apk-path>" -Receipt "<matching-release-receipt-path>"` with one authorized USB phone. This invokes the Windows wrapper's `-Action install`, loads only the public signer configuration, verifies the exact production artifact with the existing SDK/receipt checks, then uses `adb -d install -r`. It updates a matching installed production package without uninstalling or clearing data; it neither builds nor publishes anything and does not require the three OTA assets. Select paths from the new build, not a previous version's manifest. See [release shortcuts](../../SETUP.md#release-workflow-shortcuts) for arguments and evidence limits. R03-only execution is available as `bun run test:reliability:r03` from the intended source copy.
+For an existing APK, the [verified USB installer](../guides/RUN_PRODUCTION_APK.md#4-verify-and-install) reads the public signer configuration only. It checks the APK and receipt before using `adb -d install -r`. Signing keys, OTA files and GitHub publication are unnecessary for this installation.
 
 ## Runtime and data preservation
 
@@ -138,17 +135,11 @@ Existing production/testing resources are deployed; this guide does not authoriz
 
 ### Installed and available APK versions
 
-The APK footer shows the installed native `hostVersionName` and the active model. The published Production APK shows `Android APK v0.1.12 / Model v5.1.0` in English. A Debug build from the current checkout with the default model shows `Android APK v0.1.13-dev / Model v5.1.0`. About shows the independently versioned active web bundle. Website footers show the app and model labels. If the APK host version is unavailable or invalid, the footer uses the app/model labels as a fallback.
+The APK footer shows the installed native `hostVersionName` and the active model. The published Production APK shows `Android APK v0.1.12 / Model v5.1.0` in English. A Debug build from the current checkout with the default model shows `Android APK v0.1.13-dev / Model v6.0.0`. About shows the independently versioned active web bundle. Website footers show the app and model labels. If the APK host version is unavailable or invalid, the footer uses the app/model labels as a fallback.
 
 The website's download page distinguishes the GitHub release tag from the available native APK version. After validating the stable release and exact uploaded `mangoleaf-ai.apk` asset, it accepts an asset **label** such as `Android APK v0.1.12`. The release builder and OTA helper print the label from the verified APK receipt; copy it when publishing. An unlabeled older release remains downloadable without a guessed native version. This is publisher-supplied display metadata, not browser verification of the APK's certificate/manifest and not an installed-version check.
 
-When using GitHub CLI after release approval, its supported `file#label` syntax sets the label without renaming the asset. For example, replacing the tag/path and using the actual version printed by the build:
-
-```powershell
-gh release upload <approved-tag> ".tools/android-release/apk-<timestamp>/mangoleaf-ai.apk#Android APK v0.1.13"
-```
-
-The required four release assets remain `mangoleaf-ai.apk`, `web-update.zip`, `update.json` and `update.sig`. On a web-only release, keep the reused APK's native label even when the GitHub/web version changes. Never label a Debug APK as production. See [GitHub's upload-label syntax](https://cli.github.com/manual/gh_release_upload).
+Follow the [release upload checklist](../guides/SHIP_PRODUCTION_APK.md#7-publish-and-verify). Keep the filename `mangoleaf-ai.apk` and supply the verified native version as its asset label. For GitHub CLI, see [upload label syntax](https://cli.github.com/manual/gh_release_upload). Never distribute a Debug build as Production.
 
 Confirmed Android installations can use a fixed-package user-tapped intent with a same-origin `/download` fallback. Unknown installations open the guide with a primary download action and a separate explicit Open app link; never dispatch an intent and mount the guide in the same tap. The download document does not offer an unconfirmed self-fallback intent. A supported browser's positive exact-package result shows **Open app**; empty, failed, timed-out or unsupported results remain unknown. Confirmed installations make another APK download a deliberate reinstall/update choice. This hint is never Auth/bridge authorization or proof from a browser shortcut.
 
@@ -156,13 +147,9 @@ Release `asset_statements` associates only `https://mangoleafai.vercel.app`; Deb
 
 ## Custom OTA through GitHub Releases
 
-After finalizing and testing source, prepare signed compatible web files with a new sequence:
+Use the [shipping guide](../guides/SHIP_PRODUCTION_APK.md#3-prepare-the-signed-web-update) for a new APK and matching OTA. The sequence must be higher than every published sequence, including rollbacks, and higher than the installed APK's bundled sequence. The wrapper verifies the signed APK, receipt, public trust, committed model, host, bridge, schema and signed archive. Preparation saves local files only. See [earlier low-level commands](history/ANDROID_APK_HISTORY.md#custom-ota-through-github-releases).
 
-```powershell
-bun run android:release:windows -Action ota -Apk ".tools/android-release/apk-<timestamp>/mangoleaf-ai.apk" -Receipt ".tools/android-release/apk-<timestamp>/release-receipt.json" -Sequence <next-higher-integer> -Tag "<approved-tag>"
-```
-
-Replace placeholders and choose a sequence higher than **every published sequence**, including rollbacks. The wrapper checks the signed APK/receipt/public trust, committed model, host/bridge/schema compatibility and finished signed archive. Its local output remains unpublished. The detailed earlier low-level commands are preserved in [OTA history](history/ANDROID_APK_HISTORY.md#custom-ota-through-github-releases).
+For a **web-only release**, reuse a previously approved signed APK and its original receipt only if the host, model, bridge and schema remain compatible. Preserve that APK's hash and native label. Verify the new OTA against the reused APK and the new approved web commit. The APK and web commits can differ in this case. Publish all four files together under the new app tag.
 
 The native updater uses Java/OkHttp, TLS, a pinned GitHub repository and RSA signature verification, then checks hashes, complete inventory and compatibility. There is no unsigned fallback. Downloads stage separately from SQLite/photos/credentials. The current interface has no App updates screen, update dialog or inline restart action. Existing native startup/reconnection checks, staging and cold-start activation remain. Older compatible bundles may still request an explicit restart through the retained bridge; that operation waits for native writes and rechecks the bundle before recreating the trusted Activity. Ordinary recreation does not activate it. Cold-start selection retains health acknowledgment and rollback. Debug disables production OTA.
 

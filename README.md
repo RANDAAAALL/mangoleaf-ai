@@ -34,7 +34,7 @@ https://github.com/user-attachments/assets/725cc328-fce5-46dd-80a3-61efb8c146e9
 
 ## Download and status
 
-**Unreleased checkout** includes app/web 0.13.4, Android APK 0.1.13 (code 14) and [SQLite pagination for Home and History](docs/ARCHITECTURE.md). The repository uses **V6.0.0**. Both [Debug and Production builds](docs/versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) select the committed model by default. A winning Unknown at 85% or higher displays **Not A Mango Class** without a percentage. Any top score below 85% displays **Uncertain / Unrecognized** with the score. [Published versions](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) remain unchanged.
+**Unreleased checkout** includes app/web 0.13.4, Android APK 0.1.13 (code 14) and [SQLite pagination for Home and History](docs/ARCHITECTURE.md). The repository uses **V6.0.0**. Both [Debug and Production builds](#android-developer-guides) select the committed model by default. A winning Unknown at 85% or higher displays **Not A Mango Class** without a percentage. Any top score below 85% displays **Uncertain / Unrecognized** with the score. [Published versions](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) remain unchanged.
 
 Get the APK from the [official download page](https://mangoleafai.vercel.app/download). Verified on **December 10, 2026**, the [public website](https://mangoleafai.vercel.app/) displays **App v0.13.3 / Model V5.1.0**, and [GitHub release v0.13.3](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.3) supplies **APK v0.1.12 (code 13)**. See the [current release snapshot](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) and [versioned physical test evidence](docs/testing/TESTING.md#november-7-2026-published-production-fresh-qa).
 
@@ -79,7 +79,7 @@ Start the development server:
 bun run dev
 ```
 
-Open `http://localhost:3000` on the same computer. Development and production browsers provide the same landing/download experience without scanning, History controls, Diagnostics or private backup uploads. Use the Debug APK for scan testing against the separate testing project. Existing browser reports remain stored without migration or deletion. See [Android setup](docs/versions/ANDROID_APK_VERSIONING.md) and the [Windows Debug APK shortcuts](SETUP.md#debug-apk-shortcuts-on-windows).
+Open `http://localhost:3000` on the same computer. Development and production browsers provide the same landing/download experience without scanning, History controls, Diagnostics or private backup uploads. Use the Debug APK for scan testing against the separate testing project. Existing browser reports remain stored without migration or deletion. See [Run the Debug APK](docs/guides/RUN_DEBUG_APK.md) for wired USB installation.
 
 Dependency installation registers Husky hooks. Before a commit, `lint-staged` formats staged files using the project's Prettier configuration. Pushes run local secret/history, TypeScript, lint and formatting checks. GitHub CI also builds and tests the application on `master` pushes; automation uses a local mock backend. See [local checks and CI](SETUP.md#local-security-checks-and-github-ci).
 
@@ -143,6 +143,14 @@ These research records document experimental models such as V5.0.0. See the repo
 - [V1 older model report](docs/model-training/non-experiment/v1/TRIAL_v1.md)
 - [Current and older model training notebooks](notebooks/non-experiment/README.md)
 
+### Android developer guides
+
+After [setting up the project](SETUP.md#prerequisites), choose the task you need. Both phone installation guides use Windows PowerShell, a USB data cable and **USB debugging**.
+
+- [Run the Debug APK](docs/guides/RUN_DEBUG_APK.md) to test scanner changes with the testing project.
+- [Run the Production APK](docs/guides/RUN_PRODUCTION_APK.md) to install a signed build locally before publication.
+- [Ship the Production APK](docs/guides/SHIP_PRODUCTION_APK.md) to prepare a signed web update, verify approvals, tag the commit and publish the release.
+
 ### Project guides
 
 - [Setup guide](SETUP.md)
@@ -162,7 +170,7 @@ These research records document experimental models such as V5.0.0. See the repo
 - [Treatment-guideline review and proposed English/Bisaya corrections](docs/treatment-guidelines/TREATMENT-GUIDELINES-REVIEW-2026-10-02.md)
 - [PWA version rules and release steps](docs/versions/PWA_VERSIONING.md) · [Full release history](docs/versions/history/PWA_RELEASE_HISTORY.md#release-timeline)
 - [Active AI model, version rules, and adoption steps](docs/versions/AI_MODEL_VERSIONING.md) · [Full model history](docs/versions/history/AI_MODEL_HISTORY.md#model-timeline)
-- [Android APK version, signing and release steps](docs/versions/ANDROID_APK_VERSIONING.md) · [Full Android APK history](docs/versions/history/ANDROID_APK_HISTORY.md)
+- [Android APK version, signing and compatibility rules](docs/versions/ANDROID_APK_VERSIONING.md) · [Full Android APK history](docs/versions/history/ANDROID_APK_HISTORY.md)
 
 <details>
 <summary>Earlier README candidate bookmarks</summary>
@@ -212,7 +220,7 @@ See [application testing](docs/testing/TESTING.md) for browser installation and 
 | `bun run release:tag`                           | With explicit `--tag`/full `--commit`, create an annotated tag; push only with `--push`.                 |
 | `bun run start`                                 | Run `next start`; this is not the deployment path while `output: "export"` is enabled.                   |
 
-For Debug APK rebuild/install commands and production APK/OTA signing, follow the [Android guide](docs/versions/ANDROID_APK_VERSIONING.md). Those steps are separate from building or deploying the website.
+Use the [Android developer guides](#android-developer-guides) for the full steps, required inputs and expected results. Building the website alone does not create an APK.
 
 Before committing, run these checks in order:
 

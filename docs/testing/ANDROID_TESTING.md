@@ -1,12 +1,14 @@
 # Android candidate verification
 
+For phone setup, use [Run the Debug APK](../guides/RUN_DEBUG_APK.md) or [Run the Production APK](../guides/RUN_PRODUCTION_APK.md). Both installation paths require a USB data cable and USB debugging.
+
 For current build labels and published asset checks, use the [Android release guide](../versions/ANDROID_APK_VERSIONING.md) and [published artifact record](../versions/history/ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification). The sections below preserve device observations and setup notes for the dated artifacts they identify.
 
 <a id="v600-experimental-debug-checks"></a>
 
 ## V6.0.0 Debug checks
 
-Use the [working-model Debug build](../versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) with testing data. The [adopted Debug build](TESTING.md#december-14-2026) has SHA-256 prefix `6557c399f6ff`. Record the installed APK hash and verify `v6.0.0` in About. The earlier `v6.0.0-experiment` builds identify separate tests. The December 13 and December 14 Debug builds share `0.1.13-dev` and code 14. The [History deletion build](TESTING.md#december-14-2026) has SHA-256 prefix `60715f3ecabf`. Earlier candidates include the [badge build](../model-training/non-experiment/v6.0.0/artifacts/review/scan_badge_debug_20261214.json) and the [first V6 build](../model-training/non-experiment/v6.0.0/artifacts/review/debug_integration_20261214.json).
+Use the [standard Debug build](../guides/RUN_DEBUG_APK.md#2-choose-one-installation-method) with testing data for the adopted model. Reserve the [working-model build](../versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) for explicitly requested uncommitted model tests. The [adopted Debug build](TESTING.md#december-14-2026) has SHA-256 prefix `6557c399f6ff`. Record the installed APK hash and verify `v6.0.0` in About. The earlier `v6.0.0-experiment` builds identify separate tests. The December 13 and December 14 Debug builds share `0.1.13-dev` and code 14. The [History deletion build](TESTING.md#december-14-2026) has SHA-256 prefix `60715f3ecabf`. Earlier candidates include the [badge build](../model-training/non-experiment/v6.0.0/artifacts/review/scan_badge_debug_20261214.json) and the [first V6 build](../model-training/non-experiment/v6.0.0/artifacts/review/debug_integration_20261214.json).
 
 1. Install over the matching Debug app. Verify that V5.1.0 and `v6.0.0-experiment` reports remain readable. Resubmit the exact same image from each earlier version. Confirm fresh inference with `v6.0.0` before testing duplicate reuse. Reopen an old high-confidence Unknown report and confirm its badge still hides the percentage.
 2. In airplane mode, test Take Photo and Upload Photo. For fresh Debug results, check all eight scores including Unknown. When Unknown wins at exactly 85% or higher, expect **Not A Mango Class** with no percentage on the photo. Below 85%, expect **Uncertain / Unrecognized** with its percentage for any winner. Both badges use the same gray background and text colors. A winning mango class at 85% or higher keeps its label and percentage. Use controlled scores to check the boundary.

@@ -20,7 +20,7 @@ The maintainer adopted V6.0.0 on December 14, 2026. The [trial](../model-trainin
 
 **History.** Reuse requires an exact model label. Keep `v6.0.0-experiment` and earlier reports readable. Resubmitting one of those images runs the adopted model again. The high-confidence Unknown badge applies to both V6 labels.
 
-**Build selection.** Normal Android builds read the committed model and constants. Only [explicit Debug overrides](ANDROID_APK_VERSIONING.md#working-model-debug-build) use uncommitted model files. A production build requires committed inputs. The [earlier integration](history/AI_MODEL_HISTORY.md#v600-experimental-debug-integration) records the original test identity.
+**Build selection.** [Debug](../guides/RUN_DEBUG_APK.md) and [Production](../guides/RUN_PRODUCTION_APK.md) builds normally read the committed model and constants. Only [explicit Debug overrides](ANDROID_APK_VERSIONING.md#working-model-debug-build) use uncommitted model files. A production build requires committed inputs. The [earlier integration](history/AI_MODEL_HISTORY.md#v600-experimental-debug-integration) records the original test identity.
 
 <a id="current-adopted-model-v510-november-3-2026"></a>
 
@@ -63,7 +63,7 @@ Treat weights, class order, preprocessing, calibration, and rejection configurat
 4. **Replace the whole reviewed bundle.** Copy graph, shards, and `model_config.json` into `public/model/`; remove superseded shards after preserving the baseline. Match the configuration's class order with `CLASSES` in `src/lib/constants.ts` and confirm preprocessing matches the export.
 5. **Update its identities together.** Set `modelVersion` in `src/lib/constants.ts`, update the model-cache identity in `src/sw.ts`, and add the previous cache to `OUTDATED_MODEL_CACHES`. Review model-related claims in both languages in `src/lib/translations.ts`.
 6. **Update the evidence and guides.** Keep the trial report, adoption receipt, and hashes together. On adoption, move the preserved candidate notebooks/report into their `non-experiment/` locations and update links without changing their scientific contents.
-7. **Build and release the reviewed commit.** Confirm the assets appear in `git status --short public/model/`, complete required checks, and follow the [PWA release procedure](PWA_VERSIONING.md#candidate-testing-and-promotion). Generate `public/sw.js` through the build; do not edit it manually.
+7. **Build and release the reviewed commit.** Confirm the intended asset changes with `git status --short public/model/` and complete the required checks. Generate `public/sw.js` through the build. Follow the [PWA release procedure](PWA_VERSIONING.md#candidate-testing-and-promotion) and [APK shipping guide](../guides/SHIP_PRODUCTION_APK.md) for a new Android release.
 
 ### Model provenance tag
 

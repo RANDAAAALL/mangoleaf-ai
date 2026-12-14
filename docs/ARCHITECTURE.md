@@ -64,7 +64,7 @@ Both rejection paths save the existing uncertain label and raw winning score. Th
 
 Resubmitting a photo saved under `v6.0.0-experiment` or V5.1.0 triggers fresh inference under `v6.0.0`. Earlier reports stay readable.
 
-The model's class list travels with the staged constants. Initialization checks available configuration against that list and the decision rule. It checks the output count and probabilities during warmup and prediction. The graph already includes temperature scaling. The [Debug build instructions](versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) distinguish working files from the committed model.
+The model's class list travels with the staged constants. Initialization checks available configuration against that list and the decision rule. It checks the output count and probabilities during warmup and prediction. The graph already includes temperature scaling. The [standard Debug build](guides/RUN_DEBUG_APK.md) uses committed model files. The [working-model procedure](versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) covers intentional overrides.
 
 #### Diagnosis recovery
 
@@ -159,6 +159,7 @@ The [current release snapshot](versions/PWA_VERSIONING.md#current-repository-sna
 
 | Path                                                                              | Responsibility                                                                                                                                               |
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [docs/guides](guides/)                                                            | Windows walkthroughs for installing Debug and Production APKs over USB and shipping a signed release.                                                        |
 | [docs/testing](testing/) and [docs/PERFORMANCE.md](PERFORMANCE.md)                | Test procedures, device checklists, dated validation and performance evidence                                                                                |
 | [docs/security](security/) and [docs/treatment-guidelines](treatment-guidelines/) | Dependency and cloud security records, treatment literature, and bilingual guidance reviews                                                                  |
 | [docs/versions](versions/) and [docs/versions/history](versions/history/)         | Current version rules and dated website, APK, and model records                                                                                              |
