@@ -55,32 +55,22 @@ test("A05: APK footers use installed Release/Debug versions and hide missing or 
   page,
 }) => {
   for (const language of ["en", "bis"] as const) {
-    const t = translations[language];
+    const model = `${language === "en" ? "Model" : "Modelo"} ${modelVersion}`;
+    const footer = page.locator("footer");
     for (const debug of [false, true]) {
-      await openHarness(
-        page,
-        `?${language === "bis" ? "bis&" : ""}${debug ? "debug" : "release"}`,
-      );
-      await expect(page.locator("footer")).toContainText(
-        t.footerApkVersions
-          .replace("{apkVersion}", debug ? "0.1.4-dev" : "0.1.4")
-          .replace("{modelVersion}", modelVersion),
-      );
-      await expect(page.locator("footer")).not.toContainText(
-        t.footerVersions
-          .replace("{appVersion}", "v9.8.7")
-          .replace("{modelVersion}", modelVersion),
-      );
+      const query = `?${language === "bis" ? "bis&" : ""}${debug ? "debug" : "release"}`;
+      await openHarness(page, query);
+      const host = debug ? "0.1.4-dev" : "0.1.4";
+      await expect(footer).toContainText(`Android APK v${host} / ${model}`);
+      await expect(footer).not.toContainText(/Web v|App v/);
+
+      // The fixture's bundle version stays visible when the host label is unusable.
+      for (const flag of ["missing-version", "bad-version"]) {
+        await openHarness(page, `${query}&${flag}`);
+        await expect(footer).toContainText(`App v9.8.7 / ${model}`);
+        await expect(footer).not.toContainText(/Android APK|Web v/);
+      }
     }
-  }
-  for (const flag of ["missing-version", "bad-version"]) {
-    await openHarness(page, `?${flag}`);
-    await expect(page.locator("footer")).toContainText(
-      translations.en.footerVersions
-        .replace("{appVersion}", "v9.8.7")
-        .replace("{modelVersion}", modelVersion),
-    );
-    await expect(page.locator("footer")).not.toContainText("Android APK");
   }
 });
 

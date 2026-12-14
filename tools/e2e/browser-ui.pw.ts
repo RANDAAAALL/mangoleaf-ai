@@ -322,7 +322,7 @@ test("R04: website navigation and reload preserve legacy Blobs, tombstones, meta
   ).toEqual([]);
 });
 
-test("R04: About and footer show the current app and model versions in both languages", async ({
+test("R04: website footer shows Web and the current model in both languages", async ({
   page,
 }) => {
   await openWebsite(page);
@@ -339,11 +339,16 @@ test("R04: About and footer show the current app and model versions in both lang
     await expect(
       page.getByText(t.aboutModelVersionLabel, { exact: true }),
     ).toBeVisible();
-    const versions = t.footerVersions
-      .replace("{appVersion}", `v${packageInfo.version}`)
-      .replace("{modelVersion}", modelVersion);
-    await expect(page.getByText(versions, { exact: true })).toBeVisible();
-    await expect(page.locator("footer")).not.toContainText("Android APK");
+    // Verify the public wording independently of the translation under test.
+    const modelLabel = language === "en" ? "Model" : "Modelo";
+    const footer = page.locator("footer");
+    await expect(
+      footer.getByText(
+        `Web v${packageInfo.version} / ${modelLabel} ${modelVersion}`,
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(footer).not.toContainText(/Android APK|App v/);
     for (const type of ["privacy", "terms"] as const) {
       await page
         .getByRole("button", {

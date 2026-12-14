@@ -2,6 +2,7 @@ import { memo } from "react";
 import { translations, type Language } from "@/lib/translations";
 import { Logo } from "@/components/brand/logo";
 import { modelVersion } from "@/lib/constants";
+import { isAndroidBuild } from "@/lib/native-bridge";
 import { useAndroidVersion } from "@/hooks/useAndroidVersion";
 
 interface FooterProps {
@@ -10,7 +11,6 @@ interface FooterProps {
   onOpenTerms?: () => void;
 }
 
-/** APK identity comes from the installed host; browser app/model labels remain independent. */
 export const Footer = memo(function Footer({
   language,
   onOpenPrivacy,
@@ -18,6 +18,12 @@ export const Footer = memo(function Footer({
 }: FooterProps) {
   const t = translations[language];
   const apkVersion = useAndroidVersion();
+  // A pending or unavailable host version still belongs to the Android build.
+  const versionTemplate = !isAndroidBuild()
+    ? t.footerWebVersions
+    : apkVersion
+      ? t.footerApkVersions
+      : t.footerApkFallbackVersions;
 
   return (
     <footer className="border-t border-[#e2ebd9] bg-[#edf4e8]/60 mt-16 pt-12 pb-28 md:pb-12 text-center transition-colors">
@@ -32,7 +38,7 @@ export const Footer = memo(function Footer({
         <div className="flex flex-col gap-1 text-xs text-[#526856]">
           <p>{t.footerCopyright}</p>
           <p className="font-medium text-[#66786a]">
-            {(apkVersion ? t.footerApkVersions : t.footerVersions)
+            {versionTemplate
               .replace("{apkVersion}", apkVersion ?? "")
               .replace(
                 "{appVersion}",

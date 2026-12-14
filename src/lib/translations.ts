@@ -510,7 +510,8 @@ export const translations = {
     diagnosticsCleared: "Diagnostic logs cleared. Scan history is unchanged.",
 
     // Footer
-    footerVersions: "App {appVersion} / Model {modelVersion}",
+    footerWebVersions: "Web {appVersion} / Model {modelVersion}",
+    footerApkFallbackVersions: "App {appVersion} / Model {modelVersion}",
     footerApkVersions: "Android APK v{apkVersion} / Model {modelVersion}",
     aboutWebVersion: "Web app {version}",
     footerCopyright:
@@ -1085,7 +1086,8 @@ export const translations = {
     // Footer
     footerCopyright:
       "© 2026 MangoLeaf AI. Gidisenyo alang sa Kaugmaon sa Agrikultura sa Pilipinas.",
-    footerVersions: "App {appVersion} / Modelo {modelVersion}",
+    footerWebVersions: "Web {appVersion} / Modelo {modelVersion}",
+    footerApkFallbackVersions: "App {appVersion} / Modelo {modelVersion}",
     footerApkVersions: "Android APK v{apkVersion} / Modelo {modelVersion}",
     aboutWebVersion: "Bersyon sa web app {version}",
     privacyPolicy: "Polisiya sa Pribasya",
