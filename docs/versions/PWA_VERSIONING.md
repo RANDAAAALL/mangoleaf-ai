@@ -4,21 +4,20 @@
 
 | Item                     | Verified identity                                        |
 | ------------------------ | -------------------------------------------------------- |
-| Shared app/web bundle    | `0.13.6` in the checkout (unreleased)                    |
-| Public website           | `Web v0.13.5 / Modelo v6.0.0` observed December 14, 2026 |
-| Production APK candidate | `0.1.14` / code `15`                                     |
-| Debug APK candidate      | `0.1.14-dev` / code `15`                                 |
-| Published Production APK | `v0.1.13` / code `14`                                    |
-| Bundled web version      | `0.13.4` in the published APK                            |
-| OTA                      | Published sequence `11` for host code `14`               |
+| Shared app/web bundle    | `0.13.6`                                                 |
+| Public website           | `Web v0.13.6 / Modelo v6.0.0` observed December 15, 2026 |
+| Published Production APK | `0.1.14` / code `15`                                     |
+| Local Debug APK          | `0.1.14-dev` / code `15`                                 |
+| Bundled web version      | `0.13.6` in the published APK                            |
+| OTA                      | Published sequence `12` for host code `15`               |
 | Bridge / SQLite schema   | `1` / `2` on hosts 14 and 15                             |
 | Adopted repository model | MobileNetV3-Large V6.0.0 with Unknown and an 85% cutoff  |
 
-The [live website](history/PWA_RELEASE_HISTORY.md#v0135-website-footer-december-14-2026) displays Web v0.13.5. The website provides information and Android installation. Scanning runs in the APK. [V6.0.0](AI_MODEL_VERSIONING.md#current-repository-model-v600) remains the default model. Use the [explicit Debug build](ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides.
+The [live website](history/PWA_RELEASE_HISTORY.md#published-v0136-december-15-2026) provides information and Android installation. Scanning runs in the APK. [V6.0.0](AI_MODEL_VERSIONING.md#current-repository-model-v600) remains the default model. Use the [explicit Debug build](ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides.
 
-Web v0.13.6 adds a bilingual [About guide to scan results](history/PWA_RELEASE_HISTORY.md#v0136-scan-results-guide-december-14-2026). The [new Android candidate](ANDROID_APK_VERSIONING.md#current-native-identity) packages the same bundle for host 15. Website deployment is independent of Android installation. The default 15-15 bundle cannot activate on a code 14 phone.
+Web v0.13.6 adds a bilingual [About guide to scan results](history/PWA_RELEASE_HISTORY.md#v0136-scan-results-guide-december-14-2026). The [Android APK](ANDROID_APK_VERSIONING.md#current-native-identity) packages the same version for host 15. Website deployment is independent of Android installation. Code 14 users need to install the new APK before their phones can use sequence 12.
 
-[GitHub release v0.13.4](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.4) lists the official APK and signed OTA assets. The [public website](https://mangoleafai.vercel.app/) is the companion PWA. Users install and update the Android APK through Android's package installer. Current APK Settings keeps language and private backup, plus Diagnostic logs in Debug. Native signed web-bundle checks remain available on compatible Production builds. See the [published artifact record](history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) for the four matching file hashes and the difference between the receipt and tag commits.
+[GitHub release v0.13.6](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.6) lists the official APK and signed OTA assets. Users install and update the APK through Android's package installer. APK Settings keeps language and private backup, plus Diagnostic logs in Debug. Native signed web updates remain available on compatible Production builds. See the [published artifact record](history/ANDROID_APK_HISTORY.md#v0136-release) for the tag, receipt checks, asset hashes and APK label.
 
 <details>
 <summary>Earlier release preparation bookmarks</summary>

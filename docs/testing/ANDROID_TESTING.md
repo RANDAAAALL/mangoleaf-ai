@@ -2,7 +2,7 @@
 
 For phone setup, use [Run the Debug APK](../guides/RUN_DEBUG_APK.md) or [Run the Production APK](../guides/RUN_PRODUCTION_APK.md). Both installation paths require a USB data cable and USB debugging.
 
-For current build labels and published asset checks, use the [Android release guide](../versions/ANDROID_APK_VERSIONING.md) and [published artifact record](../versions/history/ANDROID_APK_HISTORY.md#v600-receipt-comparison). The sections below preserve device observations and setup notes for the dated artifacts they identify.
+For current build labels and published asset checks, use the [Android release guide](../versions/ANDROID_APK_VERSIONING.md) and [published artifact record](../versions/history/ANDROID_APK_HISTORY.md#v0136-release). The sections below preserve device observations and setup notes for the dated artifacts they identify.
 
 <a id="v600-experimental-debug-checks"></a>
 
@@ -10,7 +10,7 @@ For current build labels and published asset checks, use the [Android release gu
 
 Two [recorded Debug builds](TESTING.md#host-15-about-checks) use version `0.1.14-dev` and code 15. The APK with SHA-256 prefix `92c9486c67f0` includes the revised expert disclaimer. The earlier build starts with `de66c33c5d7d`. Record the full hash of the APK you test. A fresh build may have a different hash.
 
-Install the [code 15 candidate](../versions/ANDROID_APK_VERSIONING.md#current-native-identity) over the same-signer code 14 Debug app. Verify existing History, photos, language and backup preferences after a cold start. In English, check the footer for `Android APK v0.1.14-dev` and About for `Web app v0.13.6` and `v6.0.0`. Check the [scan guide](FUNCTIONAL_CHECKLIST.md#about-page-checks-for-pafc02-pwfc02-and-dfc02) in both languages. Code 14 already uses schema 2. The older schema upgrade test below covers a different starting point.
+Install the [code 15 Debug build](../versions/ANDROID_APK_VERSIONING.md#current-native-identity) over the same-signer code 14 Debug app. Verify existing History, photos, language and backup preferences after a cold start. In English, check the footer for `Android APK v0.1.14-dev` and About for `Web app v0.13.6` and `v6.0.0`. Check the [scan guide](FUNCTIONAL_CHECKLIST.md#about-page-checks-for-pafc02-pwfc02-and-dfc02) in both languages. Code 14 already uses schema 2. The older schema upgrade test below covers a different starting point.
 
 Use the [standard Debug build](../guides/RUN_DEBUG_APK.md#2-choose-one-installation-method) with testing data for the adopted model. Reserve the [working-model build](../versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) for explicitly requested uncommitted model tests. The [earlier code 14 Debug build](TESTING.md#december-14-2026) has SHA-256 prefix `6557c399f6ff`. Record the installed APK hash and verify `v6.0.0` in About. The earlier `v6.0.0-experiment` builds identify separate tests. The earlier December 13 and December 14 Debug builds share `0.1.13-dev` and code 14. The [History deletion build](TESTING.md#december-14-2026) has SHA-256 prefix `60715f3ecabf`. Earlier candidates include the [badge build](../model-training/non-experiment/v6.0.0/artifacts/review/scan_badge_debug_20261214.json) and the [first V6 build](../model-training/non-experiment/v6.0.0/artifacts/review/debug_integration_20261214.json).
 

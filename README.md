@@ -34,11 +34,11 @@ https://github.com/user-attachments/assets/725cc328-fce5-46dd-80a3-61efb8c146e9
 
 ## Download and status
 
-**Next build, pending release.** Web v0.13.6 and Android v0.1.14 (Debug v0.1.14-dev, both code 15) include the bilingual [About guide](docs/versions/history/PWA_RELEASE_HISTORY.md#v0136-scan-results-guide-december-14-2026). It explains offline assessment, treatment guidance and the three scan outcomes.
+**Current release.** [Web v0.13.6](docs/versions/history/PWA_RELEASE_HISTORY.md#published-v0136-december-15-2026) and Android APK v0.1.14 (code 15) include a bilingual About guide. It explains offline assessment, treatment guidance and the three scan outcomes.
 
-The published Android APK 0.1.13 (code 14) includes [SQLite pagination for Home and History](docs/ARCHITECTURE.md). The repository uses **V6.0.0**. Both [Debug and Production builds](#android-developer-guides) select the committed model by default. A winning Unknown at 85% or higher displays **Not A Mango Class** without a percentage. Any top score below 85% displays **Uncertain / Unrecognized** with the score.
+The APK uses [SQLite pagination for Home and History](docs/ARCHITECTURE.md). Both [Debug and Production builds](#android-developer-guides) use the committed **V6.0.0** model by default. A winning Unknown at 85% or higher displays **Not A Mango Class** without a percentage. Any top score below 85% displays **Uncertain / Unrecognized** with the score.
 
-Get the APK from the [official download page](https://mangoleafai.vercel.app/download). On December 14, 2026, the [public website](https://mangoleafai.vercel.app/) displayed **Web v0.13.5 / Modelo v6.0.0**. [GitHub release v0.13.4](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.4) supplies APK 0.1.13 and OTA sequence 11. The [release record](docs/versions/history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) documents the asset hashes and the difference between the build and tag commits.
+Get the APK from the [official download page](https://mangoleafai.vercel.app/download). [GitHub release v0.13.6](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.6) supplies the installer and signed OTA sequence 12 for host 15. The [release record](docs/versions/history/ANDROID_APK_HISTORY.md#v0136-release) lists verified hashes and the APK display label observed at publication.
 
 ## Technology
 
@@ -119,7 +119,7 @@ The development-origin allowance supports browser requests through the tunnel; i
 
 ### Published model and rollback baseline
 
-APK 0.1.13 ships V6.0.0. The previous APK 0.1.12 used V5.1.0 with seven outputs and a 70% cutoff.
+APK 0.1.14 retains V6.0.0, introduced in APK 0.1.13. APK 0.1.12 used V5.1.0 with seven outputs and a 70% cutoff.
 
 - [V5.1.0 report, training evidence and saved evaluation](docs/model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md)
 - [V5.1.0 training and evaluation notebooks](notebooks/non-experiment/v5.1.0/)

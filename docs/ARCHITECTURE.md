@@ -8,7 +8,7 @@ The diagram shows the **repository model, MobileNetV3-Large V6.0.0**. TensorFlow
 
 ![MangoLeaf AI system overview showing Android WebView running V6.0.0 locally, the companion website, SQLite, private photos, public guidance and optional backup](diagrams/mangoleaf-architecture-v6-0-0.svg)
 
-The [current source](versions/PWA_VERSIONING.md#current-repository-snapshot) pairs Web 0.13.6 with Android 0.1.14/code 15. The public website displays Web 0.13.5. The published APK 0.1.13/code 14 includes Web 0.13.4. Both Android versions use V6.0.0, bridge 1 and SQLite schema 2. The [earlier diagram](diagrams/mangoleaf-architecture-v5-1-0.svg) shows V5.1.0 in APK 0.1.12.
+The [website and published Android APK](versions/PWA_VERSIONING.md#current-repository-snapshot) both use Web 0.13.6. APK 0.1.14 (code 15) includes V6.0.0, bridge 1 and SQLite schema 2. [Signed OTA sequence 12](versions/history/ANDROID_APK_HISTORY.md#v0136-release) targets host 15 only. Code 14 uses the same model and database schema with an earlier web bundle. The [earlier diagram](diagrams/mangoleaf-architecture-v5-1-0.svg) shows V5.1.0 in APK 0.1.12.
 
 ## Application layers
 

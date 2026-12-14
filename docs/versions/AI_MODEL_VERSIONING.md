@@ -4,7 +4,7 @@
 
 ## Current repository model V6.0.0
 
-The maintainer adopted V6.0.0 on December 14, 2026. The [trial](../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md) and [adoption receipt](../model-training/non-experiment/v6.0.0/artifacts/review/adoption.json) identify the original Colab export, preserved evidence and new metadata. The [published APK 0.1.13 and OTA archive](history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) contain all five V6.0.0 model files. The earlier APK 0.1.12 used [V5.1.0](../model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md) at 70%.
+The maintainer adopted V6.0.0 on December 14, 2026. The [trial](../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md) and [adoption receipt](../model-training/non-experiment/v6.0.0/artifacts/review/adoption.json) identify the original Colab export, preserved evidence and new metadata. The [published APK 0.1.14 and OTA sequence 12](history/ANDROID_APK_HISTORY.md#v0136-release) contain the same five V6.0.0 model files as [APK 0.1.13](history/ANDROID_APK_HISTORY.md#v600-receipt-comparison). The earlier APK 0.1.12 used [V5.1.0](../model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md) at 70%.
 
 | Item                       | Adopted value                                                                            |
 | -------------------------- | ---------------------------------------------------------------------------------------- |
