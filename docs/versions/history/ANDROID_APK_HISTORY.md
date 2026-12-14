@@ -173,6 +173,8 @@ Prepared shared app 0.10.0/native 0.1.5/code 6, default bounds 6-6, bridge/schem
 
 Preparing shared web `0.9.0` and local candidate tag `v0.9.0-rc.1` leaves native `0.1.4`/code `5`, Debug `0.1.4-dev`, bridge/schema `1`/`1`, host bounds `5-5` and adopted model `v4.5.0` unchanged. Local V5 overrides remain excluded. Finalize the categorized commits before rebuilding publication APK/OTA receipts; web-0.8.0 artifacts below remain historical. CI, reliability/device approval, portable key backup and public release/promotion remain pending. See the [shared release record](PWA_RELEASE_HISTORY.md#v090-android-and-cloud-recovery-candidate-october-23-2026).
 
+**October 23 patch follow-up.** The [shared release record](PWA_RELEASE_HISTORY.md#v090-public-readme-and-security-follow-up-october-23-2026) ties CI and the R03 session to the pre-patch candidate. The revised plan kept the original release candidate and its assets intact, excluded unrelated notebook edits and local V5 files, and called for new signed APK and OTA files, protected signing backups and fresh checks on the patched source. The [later publication record](PWA_RELEASE_HISTORY.md#v090-stable-publication) identifies the released commit separately.
+
 # Android APK history
 
 ## Native 0.1.5 branding and APK transfer candidate (October 24, 2026)

@@ -165,7 +165,7 @@ After [setting up the project](SETUP.md#prerequisites), choose the task you need
 - [Functional checklist answer example (fictional)](docs/testing/FUNCTIONAL_CHECKLIST_SAMPLE.md)
 - [Physical reliability checklist](docs/testing/PHYSICAL_RELIABILITY_CHECKLIST.md)
 - [Physical checklist answer example (fictional)](docs/testing/PHYSICAL_RELIABILITY_CHECKLIST_SAMPLE.md)
-- [Development progress](docs/PROGRESS.md)
+- [Development timeline](docs/PROGRESS.md#timeline) · [Next work](docs/PROGRESS.md#next-work) · [Project references](docs/PROGRESS.md#related-documentation)
 - [Dependency security: app patches and archived training advisories](docs/security/DEPENDENCY_SECURITY.md)
 - [Treatment-guideline review and proposed English/Bisaya corrections](docs/treatment-guidelines/TREATMENT-GUIDELINES-REVIEW-2026-10-02.md)
 - [PWA version rules and release steps](docs/versions/PWA_VERSIONING.md) · [Full release history](docs/versions/history/PWA_RELEASE_HISTORY.md#release-timeline)

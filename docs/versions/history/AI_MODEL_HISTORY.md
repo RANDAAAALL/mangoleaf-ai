@@ -2,6 +2,8 @@
 
 # AI model history and archived notes
 
+Each entry describes the model and evidence available on its date. For today's model, see the [model versioning guide](../AI_MODEL_VERSIONING.md). For older records, see [notebook locations](#training-notebooks), [Trial 3 results and review notes](#trial-3-release-baseline) and [the V4.5.0 baseline during V5 testing](#v450-and-the-local-v5-comparisons).
+
 ## V6.0.0 repository adoption (December 14, 2026)
 
 The maintainer selected the [completed eight-class model](../../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md#repository-adoption). The [adoption receipt](../../model-training/non-experiment/v6.0.0/artifacts/review/adoption.json) maps original paths and file hashes to their preserved locations. The graph, three shards, class order, temperature and 85% rule are unchanged. Runtime labels, cache and adoption metadata now identify V6.0.0. The previous repository base is `76759e4be44b187c06e16bbd3b230b757a97126f`. Commit `cec9e1867e977f64e13825d7cd01cfa7e58e5a1f` contains the adopted model. Production verification and publication remain pending. Published APK 0.1.12 retains V5.1.0.
@@ -108,6 +110,12 @@ The model version identifies the weights, class list, rejection settings, and ev
 
   - Its notebooks and helper remain under `notebooks/experiment/v5.0.0/`; no V5.0.0 weights or evaluation results exist.
 
+### V4.5.0 and the local V5 comparisons
+
+The [October 16 adoption](#october-16-2026-v450-repository-adoption) replaced [V4.3.0 Combined](#completed-v430-local-candidate-october-1-2026). The [app 0.9.0 candidate](ANDROID_APK_HISTORY.md#shared-web-v090-candidate-october-23-2026) still used the V4.5.0 TensorFlow.js graph with temperature `0.8002093839891747` folded into its weights. Its outputs, in order, were Anthracnose, Bacterial Black Spot, Bacterial Canker, Healthy Fruit, Healthy Leaf, Mango Scab and Sooty Mold. Both healthy classes used the same guidance row. The [confidence-only results](#current-adopted-model-v450-october-16-2026) and the original fitting run used different decision rules.
+
+Two local comparisons left that committed baseline intact at the time. The [October 19 V5.0.0 comparison](#october-19-2026-v500-completed-review-and-local-candidate) used `v5.0.0-candidate` alongside committed app `0.7.0`. The [November 1 Debug comparison](#v510-fresh-training-and-local-debug-candidate-november-1-2026) used `v5.1.0-candidate` with a verified V4.5.0 backup. The later [November 3 adoption](#v510-repository-adoption-november-3-2026) was a separate decision. Neither comparison established numerical browser parity or field accuracy.
+
 ## Model Versions
 
 - Model versions should be separate from app versions because the app can change without a new model, and the model can be retrained without a major UI change.
@@ -152,6 +160,10 @@ model-v4.5.0  adopted V4.5.0 OE export in repository source; confidence-only 0.7
   - The two numbers are measured on different test sets and should never be presented as a regression.
 
 ## Training Notebooks
+
+The original notebooks moved out of the repository root on August 25, 2026 (`6858465`). After the [August 30 recovery](#august-30-2026-recovered-completed-notebooks), the team grouped all ten files by trial on September 8 (`f0b91d5`). Earlier entries keep the paths used at the time. The inventory below reflects the V4.5.0 period. References to the “current” model in those notes apply to that period. For the adopted model and its predecessors, see the [notebook index](../../../notebooks/README.md), [workflow comparisons](#how-the-experimental-workflows-differed) and [current training guide](../AI_MODEL_VERSIONING.md#training-notebooks).
+
+The Trial 2 template lacked perceptual-hash deduplication, class weighting, frozen BatchNorm, temperature calibration and resume exports. The 33-code-cell Trial 2.1 template became the basis for Trial 3. Its [completed Trial 2.1 run](../../../notebooks/non-experiment/v2.1/MangoLeaf_AI_Training_v2_1_Post_Training.ipynb) preserved 97.12% accuracy and `T = 0.754966`. Trial 3 also saved `run_record.json` and `figures/per_class_metrics.csv` separately. Those files allowed the team to check the reported figures against the weights while the notebooks were missing.
 
 - Historical and adopted trial notebooks live under `notebooks/non-experiment/v{n}/`.
 
@@ -255,7 +267,15 @@ notebooks/experiment/v4.1/MangoLeaf_AI_Training_v4_1.ipynb  same seven-class ima
 - exported model format
 - exported file size and checksum
 
+### How the experimental workflows differed
+
+- The V3 template saved the calibrated `.keras` model, `y_prob_cal.npy`, `y_true.npy` and `resume_info.json` to Drive. The [V3.1 threshold-only workflow](../../model-training/experiment/v3.1/THRESHOLD_FITTING_v3_1.md) used validation images with the original V3 weights. Keep its [completed fit](../../../notebooks/experiment/v3.1/MangoLeaf_AI_Threshold_Fitting_v3_1_Results.ipynb) and exports separate from the [V3.1 background training and V3.2 fitting experiment](#september-18-2026-background-experiment-and-paired-threshold-fitting).
+- [V4](../../model-training/experiment/v4/TRIAL_v4.md) split the two healthy classes. It saved the calibrated model, validation probabilities, split ZIP, provenance and completion record before fitting, without generating test probabilities during training. [V4.1](../../model-training/experiment/v4.1/TRIAL_v4_1.md) compared four background and lighting recipes. Its separate figures notebook reads completed results. [V4.1.1](../../model-training/experiment/v4.1.1/TRIAL_v4_1_1.md) preserved guided templates and executed copies. The [V4.4.0 trial](../../model-training/experiment/v4.4.0/TRIAL_v4_4_0.md) used a fresh split and reused unsupported-image evidence, limiting direct comparisons.
+- The [V4.5.0 trial](../../model-training/non-experiment/v4.5.0/TRIAL_v4_5_0.md) and [adoption receipt](../../model-training/non-experiment/v4.5.0/artifacts/adoption_20261016.json) record the October 16 move into the adopted group. [V5.1.0](../../model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md) retains three reference inputs, repair helpers and the executed training copy with its earlier Step 4 perceptual-hash error and later 15-epoch output. [V6.0.0](#v600-repository-adoption-december-14-2026) preserves two templates, two executed notebooks and two references.
+
 ## Model replacement checklist
+
+This checklist documents the earlier replacement process. Use the [current adoption checklist](../AI_MODEL_VERSIONING.md#model-replacement-checklist) for new models.
 
 - **Coordinate the replacement:** the first three steps keep weights, labels, and cached files matched. Step 4 checks the displayed claims. Do not update only one part of the model bundle.
 
@@ -334,6 +354,21 @@ grep -o "'url':'[^']*'" public/sw.js | grep -v _next/static
 
 - **Current maintenance rule:** review any displayed model claims in both language blocks of `src/lib/translations.ts` whenever the model evidence changes. The historical `aiEngineDesc` example above does not mean the current interface still contains that key or a fixed accuracy claim.
 
+### Trial 3 release baseline
+
+The August 26, 2026 MobileNetV3-Large run combined healthy fruit and leaf into one `healthy` class, giving six outputs. The [v0.4.8 app](PWA_RELEASE_HISTORY.md#v048-scan-photo-fix-and-reliability-testing) still carried `v3.0.0` before the [V4.3.0 adoption](#v049-adoption-of-v430-combined-october-2-2026).
+
+| Measure                                                                                                   | Historical result                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Test classification](../../model-training/non-experiment/v3/TRIAL_v3.md#phase-5-results)                 | 97.46% accuracy on 393 images, loss 0.0686, approximate 95% Wilson interval 95.4% to 98.6%                                                                                       |
+| Calibration and [acceptance rules](../../model-training/non-experiment/v3/TRIAL_v3.md#shipped-thresholds) | Temperature `1.188751` folded into the final dense layer reduced confidence. The model used a 70% confidence floor, selected margin `0.40` and fitted normalized entropy `0.40`. |
+| Mango retention and accepted accuracy                                                                     | 374 of 393 retained (95.17%). Accuracy among retained predictions was 99.20%.                                                                                                    |
+| Unsupported photographs                                                                                   | 59 of 84 rejected on the reporting half (70.24%, 95% interval 60.5% to 80.0%).                                                                                                   |
+
+The August 28 manuscript proposal was to update the Trial 2.1 notes in `MANUSCRIPT_MODIFICATIONS.md` and distinguish accepted accuracy from overall accuracy. Both 86.90% and the refit cell's Section D value of 85.7% described the tuning half. The reporting set later influenced threshold and precision decisions. These are historical measurements with [documented limitations](../../model-training/non-experiment/v3/TRIAL_v3.md#limitations). The [three trials used different test sets](../../PERFORMANCE.md#accuracy-and-runtime-evidence), so their percentages cannot establish a trend.
+
+The proposed data review covered 49 unresolved Anthracnose versus Healthy duplicate pairs across two trials and a reduction in unique Mango Scab images from 291 to 225. The team proposed checking the labels manually, rebuilding the Scab collection before Trial 4 and testing longer fine-tuning because both Trial 2.1 and Trial 3 reached their lowest validation loss in the last epoch. These proposals describe the data available then.
+
 ### August 30, 2026: recovered completed notebooks
 
 - **All ten notebooks were deleted from `notebooks/` at some point on August 26 or 27, 2026, and all ten are now committed.** The five Trial 1 through 2.1 files were committed at the time and were restored with `git checkout -- notebooks/`.
@@ -346,6 +381,14 @@ grep -o "'url':'[^']*'" public/sw.js | grep -v _next/static
 
   - A completed training run is evidence, and evidence that exists in one Google Drive is not backed up.
   - `MangoLeaf_AI_Training_v3_1st_to_8th_Cells_Results.ipynb` had additionally never appeared in any document, so it could have been lost without anyone noticing it was missing.
+
+#### Review of the recovered Trial 3 cells
+
+The August 30 review identified the following limits. Record corrections in a new template or a dated addendum. Preserve the original cells and outputs.
+
+- The [fitting template](../../../notebooks/non-experiment/v3/MangoLeaf_AI_Threshold_Fitting_v3.ipynb) has eight code cells. The [executed notebook](../../../notebooks/non-experiment/v3/MangoLeaf_AI_Threshold_Fitting_v3_Results.ipynb) retained that header after adding a ninth code cell. Cell 9's `marginSelection` overstates the search. The [88 tied pairs](../../model-training/non-experiment/v3/TRIAL_v3.md#choosing-among-the-ties) spanned margins 0.00 to 0.43. Only 0.40 and 0.43 were checked against the measured half-precision band. The evidence cannot establish 0.40 as the largest margin meeting the 95% retention floor.
+- Both fitting notebooks list `model-v2.1.1` and `model-v3.0.0` in the version table for `src/lib/constants.ts`. The app labels were `v2.1.1` and `v3.0.0`. The `model-` prefix belonged to the exported configuration.
+- The training notebook's cell 32 required a [separate review of the overflowing variance tensor](../../PERFORMANCE.md#trial-3-weight-precision-proposal). Markdown cell 0 referred to `tune/` and `report/` in Drive. The repository alone could not verify those folders.
 
 ### September 17, 2026: threshold-fitting notebook revision v3.1
 

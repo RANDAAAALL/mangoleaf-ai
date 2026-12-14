@@ -60,7 +60,7 @@ A **candidate** is a proposed release. A pushed commit, published GitHub tag, an
 5. **Wait for CI and required approval.** Match the commit, deployment URL, app/model labels, asset hashes, and recorded results. A version number alone does not prove a build was tested or deployed.
 6. **Promote and verify.** Promote that exact tested deployment, then confirm the live app/model labels and intended cached assets. Publish the tag and release for the tested commit.
 
-Run formatting first, then keep the required check order:
+Before publishing an app release, run these commands in order on the final source. If formatting changes any inputs, use the formatted files for all subsequent checks.
 
 ```bash
 bun run format

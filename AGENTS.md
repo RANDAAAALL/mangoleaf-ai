@@ -92,7 +92,7 @@ Every implementation task must include a documentation-impact review before it i
 Use these rules when maintaining documentation:
 
 - Keep historical entries intact; add a new dated or versioned entry instead of rewriting past results as if they happened differently.
-- In `docs/PROGRESS.md`, group updates from the same exact date under one daily heading with topic bullets. Preserve historical content and old heading anchors when consolidating; date ranges remain separate.
+- Keep [development progress](docs/PROGRESS.md) focused on the dated timeline, [Next Work](docs/PROGRESS.md#next-work) and [Related Documentation](docs/PROGRESS.md#related-documentation). Group updates from the same exact date under one heading with topic bullets. Keep date ranges separate. Link to recurring instructions in the relevant guide and to older proposals and evidence in the matching history. Preserve historical content and old bookmarks when moving material.
 - Use the same date/topic layout for the history in `docs/testing/TESTING.md`, oldest first. Keep current test instructions separate from dated evidence, and keep the blank physical checklist and fictional sample in workflow order. Preserve existing bookmarks, measurements, and evidence limits when reorganizing.
 - Update only documents affected by the change. Do not create progress noise for formatting-only edits, comment-only clarification, or generated-file changes unless they affect project behavior or maintenance instructions.
 - Ensure examples describe the current repository and installed dependency versions rather than generic templates.

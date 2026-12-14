@@ -308,6 +308,14 @@ References: [Playwright CI](https://playwright.dev/docs/ci), [emulation](https:/
 
 Records are grouped by date, oldest first. Each topic retains its original build identities, outcomes, evidence, and limitations. Older cloud workflows and superseded UI expectations describe those historical builds. Grouping records does not rerun tests or establish release/deployment approval.
 
+### August 29, 2026
+
+- **Trial 3 phone check.** One real Mango Scab photograph was accepted on app `v0.4.0`. The historical [classification report](../model-training/non-experiment/v3/TRIAL_v3.md#trial-3-classification-report--f1-scores) gave Scab the lowest F1-score (0.9014). Six of the ten test errors involved Scab. The proposed follow-up was to try one real photograph from each of the five remaining classes on a Production build and record each confidence value. The single scan cannot establish an acceptance rate.
+
+### August 31, 2026
+
+- **Footer check.** The [v0.4.1 observation](../PROGRESS.md#august-31-2026) applied to that build alone. It did not verify the subsequent scan sheet or layout changes.
+
 ### September 29, 2026
 
 - **Historical V4.1.1 rollback**
@@ -377,6 +385,15 @@ Records are grouped by date, oldest first. Each topic retains its original build
   - All automated runs use the isolated export, fresh contexts, and local mock backend. Husky and CI need no model-specific changes: the core suite remains in `master` push CI, and R01/R03 remain explicit local reliability runs. The dated notes below preserve what was checked at the time; the adoption receipt records final v0.4.9 evidence.
 
 ### October 3, 2026
+
+- <a id="historical-phone-checks"></a> **Earlier phone checks carried forward for review**
+
+  The older plan covered cumulative changes from `v0.4.2` through `v0.4.6` and the later History layout. It fell outside the `v0.5.0` validation plan. The reference checkout was app `v0.4.8` with `v3.0.0`, and the separate local model was `v4.3.0-candidate`. The plan called for the exact staged commit, HTTPS URL, active service worker and footer versions. These proposed checks have no recorded pass in that plan. Current Android testing uses the [functional checklist](FUNCTIONAL_CHECKLIST.md).
+
+  - **Camera and descriptions.** A 390 px emulated viewport showed both scan choices. Physical confirmation was still needed that **Take Photo** opened the camera and that both descriptions avoided the icons at 10 px and at 12 px from 40 rem upward.
+  - **How it works.** The three icons and two arrows moved from `w-7 h-7` sizing to the shared `size` property. The plan called for comparing their appearance, aligning the three card bottoms in landscape or on a tablet and checking arrow centering with `items-center` inside the stretched row. The calculated contrast was 8.06:1 for `#223d27` text at 90% opacity on `#edf6e9`. The proposed daylight check would assess washout and whether the card fill needed darkening.
+  - **Gestures and accessibility.** A short drag should track the finger and snap back as React clears the inline `transform`. A longer drag should dismiss the sheet. The backdrop should dim without blur. Historical iOS Reduce Motion and Android Remove animations checks targeted instant opening and closing, including the `0.01ms` animation's `forwards` end state. These describe the older browser implementation.
+  - **History.** Proposed checks covered a single-row pager, tall and wide photos, long disease names, uncertainty badges and scrolling to the close button in the details modal.
 
 - <a id="v050-candidate-validation-october-3-2026"></a> **v0.5.0 candidate validation**
 

@@ -55,13 +55,19 @@ Treat weights, class order, preprocessing, calibration, and rejection configurat
 - Historical package snapshots are evidence, not installation instructions for a new runtime. Review dependency advisories before reusing a workflow.
 - Use the [complete notebook inventory](history/AI_MODEL_HISTORY.md#training-notebooks) when locating a specific older run.
 
+### Evidence for each training run
+
+1. **Before training**, freeze the dataset snapshot. When several photographs show the same physical leaf, keep them together in one split. Record class counts, split membership, the random seed and the augmentation plan.
+2. **On the day of the run**, commit the clean template and any partial or completed notebooks with their original outputs. The [Trial 3 recovery](history/AI_MODEL_HISTORY.md#august-30-2026-recovered-completed-notebooks) shows why a single Drive copy is risky.
+3. **With the results**, save the metrics, confusion matrix, model size and export checksums. Keep `run_record.json` and `figures/per_class_metrics.csv` outside the notebook. Preserve the weights and supporting files needed to resume the run or repeat threshold fitting.
+
 ## Model replacement checklist
 
 1. **Preserve the baseline.** Back up the current bundle, configuration, labels, cache identity, and rollback instructions before changing them.
 2. **Review the candidate's evidence.** Identify training inputs, split membership, calibration, rejection rules, and model hashes. Record accuracy/OOD results with clear denominators and known reuse or overlap. Confirm the exported model's predictions and browser compatibility; repeatability alone does not establish accuracy.
 3. **Make adoption explicit.** Preparing or evaluating a candidate does not select it for the app. Record the adoption decision and the exact approved bundle.
 4. **Replace the whole reviewed bundle.** Copy graph, shards, and `model_config.json` into `public/model/`; remove superseded shards after preserving the baseline. Match the configuration's class order with `CLASSES` in `src/lib/constants.ts` and confirm preprocessing matches the export.
-5. **Update its identities together.** Set `modelVersion` in `src/lib/constants.ts`, update the model-cache identity in `src/sw.ts`, and add the previous cache to `OUTDATED_MODEL_CACHES`. Review model-related claims in both languages in `src/lib/translations.ts`.
+5. **Update its identities together.** Set `modelVersion` in `src/lib/constants.ts`, update the model-cache identity in `src/sw.ts`, and add the previous cache to `OUTDATED_MODEL_CACHES`. When accuracy changes, search `src/` for the old figure. Check every displayed model claim in both English and Bisaya in `src/lib/translations.ts` against the adopted trial.
 6. **Update the evidence and guides.** Keep the trial report, adoption receipt, and hashes together. On adoption, move the preserved candidate notebooks/report into their `non-experiment/` locations and update links without changing their scientific contents.
 7. **Build and release the reviewed commit.** Confirm the intended asset changes with `git status --short public/model/` and complete the required checks. Generate `public/sw.js` through the build. Follow the [PWA release procedure](PWA_VERSIONING.md#candidate-testing-and-promotion) and [APK shipping guide](../guides/SHIP_PRODUCTION_APK.md) for a new Android release.
 

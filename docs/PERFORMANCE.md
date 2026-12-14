@@ -577,6 +577,18 @@ The [V4.3.0 report](model-training/non-experiment/v4.3.0/TRIAL_v4_3_0.md) preser
 >
 > The three trial figures are not a trend line. Trial 2 scored 98.25% on a test set that contained near-duplicate copies of its own training images, so part of that score measured memorization. Perceptual-hash deduplication removed the duplicates before splitting, which is why Trial 2.1's 97.12% on 417 images is the honest figure rather than a regression. Trial 3 then changed the image pool, so its 97.46% is measured on a different 393-image test set again. Each number describes its own test set and none of them is a higher or lower version of another. See [model-training/non-experiment/v3/TRIAL_v3.md](model-training/non-experiment/v3/TRIAL_v3.md) for the previous released model and [model-training/non-experiment/v2.1/TRIAL_v2_1.md](model-training/non-experiment/v2.1/TRIAL_v2_1.md) for the deduplication work. V4 through V4.3.0 use seven classes; their reused-set results describe a different task and still need independent field evaluation.
 
+### Trial 3 weight precision proposal
+
+The [August 26, 2026 export](model-training/non-experiment/v3/TRIAL_v3.md#phase-8-export-and-half-float-verification) used a TensorFlow.js Graph Model with unquantized float32 weights. Three shards plus `model.json` totaled 12,094,133 bytes (11.53 MiB), with a separate `model_config.json`. WebGL requested half-float textures. None of the 212 exported tensors exceeded 65,504. The largest weight was 117.53. That check covered the stored values only.
+
+By October 2, 2026, the team estimated that a float16 export could reduce weight transfer from 11.33 to 5.67 MiB (11.88 to 5.94 MB). Training cell 32 reported unchanged accuracy of 0.974555 and no changes to class or gate decisions on 393 images. However, the Keras cast overflowed a [variance tensor folded away during conversion](model-training/non-experiment/v3/TRIAL_v3.md#the-overflow-that-does-not-reach-the-phone). The proposal called for correcting the probe in a new template and comparing actual exported predictions, all three gates, artifact identities and device behavior. Neither the cast nor the weight check established numerical browser parity.
+
+## Earlier rendering and cache proposals
+
+The August 31, 2026 review counted six inline callback props in the former `src/app/page.tsx` at lines 319, 399, 407, 413, 414 and 423. The original count was nine before the `v0.4.2` scan-sheet `onClose` and `v0.4.3` `onScanPress` changes. New function references could prevent five memoized children from skipping renders on Dexie queries or sync changes. The proposal prioritized the continuously mounted `BottomNav` and its `onLanguageToggle` handler. The [current entry point](ARCHITECTURE.md#app-shell-and-orchestration) separates the website from the Android application.
+
+The August 2026 notes also considered whether to track `public/sw.js`. Its precache manifest depends on `_next/static` chunk hashes even when the app version text lives in the page bundle. The file remains tracked. The [current build procedure](../SETUP.md#required-pre-commit-checks) regenerates it from source.
+
 ---
 
 ## Responsive scan lists and batch deletion: October 6, 2026

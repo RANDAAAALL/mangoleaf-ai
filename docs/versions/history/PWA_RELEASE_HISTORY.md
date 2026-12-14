@@ -1020,6 +1020,8 @@ If a scan cannot save because browser storage is full, the translated dialog say
 
 ### v0.6.1: uncertain result scores prepared release (October 16, 2026)
 
+- **Earlier release plan.** The last reported live version at preparation was [v0.5.3](#release-status-confirmation-october-7-2026). The plan called for recording local and camera checks against the candidate, confirming CI and promoting the tested deployment before tagging the same commit. The [October 18 handoff](#october-18-2026-v070-scanner-follow-up-and-branch-handoff) records the next candidate separately. The [October 23 revision](#v090-public-readme-and-security-follow-up-october-23-2026) explains why earlier evidence could not certify a changed build.
+
 - **Status: prepared candidate; final-commit CI, release approval, and production promotion are pending.** App `0.6.1` displays the saved highest mango-class percentage in scan details for Uncertain / Unrecognized reports as well as accepted results.
 
   - This is a display change, not an extra model class or a change to the acceptance rule.

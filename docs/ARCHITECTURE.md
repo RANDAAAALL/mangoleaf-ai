@@ -159,6 +159,7 @@ The [current release snapshot](versions/PWA_VERSIONING.md#current-repository-sna
 
 | Path                                                                              | Responsibility                                                                                                                                               |
 | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [docs/PROGRESS.md](PROGRESS.md)                                                   | Dated milestones, pending work and links to supporting records.                                                                                              |
 | [docs/guides](guides/)                                                            | Windows walkthroughs for installing Debug and Production APKs over USB and shipping a signed release.                                                        |
 | [docs/testing](testing/) and [docs/PERFORMANCE.md](PERFORMANCE.md)                | Test procedures, device checklists, dated validation and performance evidence                                                                                |
 | [docs/security](security/) and [docs/treatment-guidelines](treatment-guidelines/) | Dependency and cloud security records, treatment literature, and bilingual guidance reviews                                                                  |
