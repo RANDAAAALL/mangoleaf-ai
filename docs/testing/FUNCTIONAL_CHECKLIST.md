@@ -25,7 +25,7 @@ Fill once per exact build, environment and test session. Use separate dates/reco
 - Evidence location on the phone or other approved storage:
 - Required cases / cases outside scope with reasons:
 
-APK footer identifies the installed host/model; About identifies the separate web bundle. Browser labels do not prove which APK was installed. Never include recovery codes, credentials or personal photographs in the tracked template. Keep Production and testing targets distinct; do not copy Production reports into testing or use automated scans against Production.
+APK footer identifies the installed host/model; About identifies the separate web bundle. The website footer shows `Web` and the model in both languages. Verify the installed APK version separately. Never include recovery codes, credentials or personal photographs in the tracked template. Keep Production and testing targets distinct; do not copy Production reports into testing or use automated scans against Production.
 
 ## Plain-English button guide
 

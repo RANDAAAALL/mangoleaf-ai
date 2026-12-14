@@ -8,7 +8,7 @@ The diagram shows the **repository model, MobileNetV3-Large V6.0.0**. TensorFlow
 
 ![MangoLeaf AI system overview showing Android WebView running V6.0.0 locally, the companion website, SQLite, private photos, public guidance and optional backup](diagrams/mangoleaf-architecture-v6-0-0.svg)
 
-The [published APK 0.1.12](versions/PWA_VERSIONING.md#current-repository-snapshot) still uses [V5.1.0](diagrams/mangoleaf-architecture-v5-1-0.svg). Installing that APK does not install the new model.
+The [published APK 0.1.13](versions/PWA_VERSIONING.md#current-repository-snapshot) includes V6.0.0. The [earlier diagram](diagrams/mangoleaf-architecture-v5-1-0.svg) shows V5.1.0 in APK 0.1.12.
 
 ## Application layers
 
@@ -24,7 +24,7 @@ The Java host observes the active default network through Android's `Connectivit
 
 ### User interface
 
-The APK has Home, About, Scan, History, and Settings. Settings offers language and private backup in both variants. Debug/testing also offers Diagnostic logs. App updates and its restart card were removed from current Settings. About identifies the active web bundle and model. The APK footer identifies the installed Android host and active model, while the browser footer shows the website app and model labels.
+The APK has Home, About, Scan, History, and Settings. Settings offers language and private backup in both variants. Debug/testing also offers Diagnostic logs. App updates and its restart card were removed from current Settings. About identifies the active web bundle and model. The shared footer uses the build target to choose its label. The website shows `Web` and the model. Android shows `Android APK` with the installed host version and model. Until a valid host version is available, Android shows `App` with the active bundle version and model.
 
 Phone websites use a centered header and a bottom navigation bar with Home, About, Open or install, and the current language. Wider website layouts put navigation in the header. Website pages present project and APK download information. Scanning, History, Diagnostic logs, and private backup are APK functions.
 
@@ -50,7 +50,7 @@ Shared translations provide English and Bisaya for browser and Android interface
 
 The APK includes the TensorFlow.js graph, three binary weight shards, and model configuration under [public/model](../public/model/). [Classifier](../src/lib/classifier.ts) loads and warms the graph locally in WebView. It prepares a 224 × 224 RGB input using the model's expected pixel range and built-in rescaling, then selects the highest calibrated class score.
 
-The [published V5.1.0 baseline](model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md) has seven outputs and uses a 70% cutoff. The following rules describe the adopted repository model.
+The [previous V5.1.0 baseline](model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md) has seven outputs and uses a 70% cutoff. The following rules describe the adopted repository model.
 
 The [adopted V6.0.0 model](model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md) keeps the seven mango classes in their original order. The eighth output is Unknown. The [decision rule](../src/lib/model-policy.ts) uses the highest unrounded score. If Unknown wins, the app never substitutes a lower-ranked mango class.
 

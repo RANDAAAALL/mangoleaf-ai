@@ -1,6 +1,6 @@
 # MangoLeaf AI Android APK Versioning Guide
 
-The [published v0.13.3 release](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.3) supplies **APK v0.1.12 / code 13** and signed OTA sequence **10** for host code **13**. The current APK has language and private backup in Settings, with Diagnostic logs on Debug/testing builds. New native versions are installed through Android using a compatible same-signer APK. The native host can still stage signed compatible web bundles and apply them at a cold process start. [Published asset verification](history/ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification)
+The [published v0.13.4 release](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.4) supplies **APK v0.1.13 / code 14** and signed OTA sequence **11** for host code **14**. The current APK has language and private backup in Settings, with Diagnostic logs on Debug/testing builds. New native versions are installed through Android using a compatible same-signer APK. The native host can still stage signed compatible web bundles and apply them at a cold process start. [Published asset verification and commit discrepancy](history/ANDROID_APK_HISTORY.md#v600-receipt-comparison)
 
 <details>
 <summary>Earlier Android preparation bookmarks</summary>
@@ -23,10 +23,10 @@ See the [November 17 APK preparation](history/ANDROID_APK_HISTORY.md#apk-v0112co
 | Android update number         | `14`             | `versionCode` in `android/app/build.gradle`            |
 | Default compatible host range | `14-14`          | `tools/android-bundle.mjs`                             |
 | Native bridge / SQLite schema | `1` / `2`        | APK BuildConfig and bundle descriptor                  |
-| Shared website / web bundle   | `0.13.4`         | Root `package.json`                                    |
+| Shared website / web bundle   | `0.13.5`         | Root `package.json`                                    |
 | Adopted repository model      | `v6.0.0`         | [Adoption and build selection](AI_MODEL_VERSIONING.md) |
 
-The [unreleased pagination candidate](history/ANDROID_APK_HISTORY.md) requires host 14. Install a compatible same-signer APK over the existing app. Web OTA alone cannot add the new SQLite queries. The first database open upgrades schema 1 to 2 transactionally. If storage is full, free space outside the app and retry. Never clear app data to retry. For rollback after migration, deliver a compatible fix in a newer APK that understands schema 2. Do not downgrade to a schema 1 host or send host 13 bundles to this build. Supabase, private photo files and archive format 1 remain unchanged.
+The [published pagination update](history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) requires host 14. Install a compatible same-signer APK over the existing app. Web OTA alone cannot add the new SQLite queries. The first database open upgrades schema 1 to 2 transactionally. If storage is full, free space outside the app and retry. Never clear app data to retry. For rollback after migration, deliver a compatible fix in a newer APK that understands schema 2. Do not downgrade to a schema 1 host or send host 13 bundles to this build. Supabase, private photo files and archive format 1 remain unchanged.
 
 Previous installers, receipts and OTA bundles retain their original host bounds. Rebuild with the existing package/signing identity and record the actual installed host separately from the active web-bundle version.
 
@@ -42,7 +42,7 @@ Previous installers, receipts and OTA bundles retain their original host bounds.
 
 The APK in a phone's Downloads folder is a fixed installer file. Opening it does not fetch a newer release. Android's **Update** prompt indicates an installation over an existing package; it does not establish that the selected file is newer than the installed version. For a native update, download the current approved APK from the official website or its exact GitHub Release, install it over the existing same-signer app, then check the installed APK version. Do not uninstall or clear app data to update.
 
-Opening the app can check for signed, compatible web-bundle updates; it does not silently install a new native APK. OTA cannot change the native version shown in the footer. For example, the published sequence-10 bundle requires host code 13. Install the matching APK first on an older host. See [Android's versioning rules](https://developer.android.com/studio/publish/versioning).
+Opening the app can check for signed, compatible web-bundle updates; it does not silently install a new native APK. OTA cannot change the native version shown in the footer. For example, the published sequence-11 bundle requires host code 14. Install the matching APK first on an older host. See [Android's versioning rules](https://developer.android.com/studio/publish/versioning).
 
 ## Build in VS Code on Windows
 
@@ -135,7 +135,9 @@ Existing production/testing resources are deployed; this guide does not authoriz
 
 ### Installed and available APK versions
 
-The APK footer shows the installed native `hostVersionName` and the active model. The published Production APK shows `Android APK v0.1.12 / Model v5.1.0` in English. A Debug build from the current checkout with the default model shows `Android APK v0.1.13-dev / Model v6.0.0`. About shows the independently versioned active web bundle. Website footers show the app and model labels. If the APK host version is unavailable or invalid, the footer uses the app/model labels as a fallback.
+The APK footer shows the installed native `hostVersionName` and the active model. The published Production APK shows `Android APK v0.1.13 / Model v6.0.0` in English. A Debug build from the current checkout with the default model shows `Android APK v0.1.13-dev / Model v6.0.0`. About shows the independently versioned active web bundle. While the host version is loading, missing or invalid, the APK footer keeps `App` with the bundle version and model. Only the website uses `Web`.
+
+The [website footer patch](history/PWA_RELEASE_HISTORY.md#v0135-website-footer-december-14-2026) leaves the native version, code and host compatibility unchanged. Deploying the website does not change the bundle in an installed APK or require a new OTA sequence.
 
 The website's download page distinguishes the GitHub release tag from the available native APK version. After validating the stable release and exact uploaded `mangoleaf-ai.apk` asset, it accepts an asset **label** such as `Android APK v0.1.12`. The release builder and OTA helper print the label from the verified APK receipt; copy it when publishing. An unlabeled older release remains downloadable without a guessed native version. This is publisher-supplied display metadata, not browser verification of the APK's certificate/manifest and not an installed-version check.
 

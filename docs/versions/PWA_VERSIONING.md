@@ -2,22 +2,22 @@
 
 ## Current repository snapshot
 
-| Item                     | Verified identity                                          |
-| ------------------------ | ---------------------------------------------------------- |
-| Shared app/web bundle    | `0.13.4` in the checkout (unreleased)                      |
-| Public website           | `App v0.13.3` / Model V5.1.0 observed on December 10, 2026 |
-| Published Production APK | `v0.1.12` / code `13`                                      |
-| Candidate APK            | `0.1.13` / code `14` (unreleased)                          |
-| Debug build label        | `0.1.13-dev` / code `14` in the checkout                   |
-| OTA                      | Published sequence `10`, compatible with host code `13`    |
-| Bridge / SQLite schema   | Candidate `1` / `2`, published host 13 `1` / `1`           |
-| Adopted repository model | MobileNetV3-Large V6.0.0 with Unknown and an 85% cutoff    |
+| Item                     | Verified identity                                        |
+| ------------------------ | -------------------------------------------------------- |
+| Shared app/web bundle    | `0.13.5` in the checkout (unreleased)                    |
+| Public website           | `App v0.13.4 / Modelo v6.0.0` observed December 14, 2026 |
+| Published Production APK | `v0.1.13` / code `14`                                    |
+| Bundled web version      | `0.13.4` in the published APK                            |
+| Debug build label        | `0.1.13-dev` / code `14` in the checkout                 |
+| OTA                      | Published sequence `11` for host code `14`               |
+| Bridge / SQLite schema   | `1` / `2` on host 14                                     |
+| Adopted repository model | MobileNetV3-Large V6.0.0 with Unknown and an 85% cutoff  |
 
-The working website displays `v6.0.0` and provides information and Android installation. Scanning runs in the APK. [V6.0.0](AI_MODEL_VERSIONING.md#current-repository-model-v600) is the default Android model. Use the [explicit Debug build](ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides. The published APK 0.1.12 retains V5.1.0 and its 70% cutoff.
+The [website footer patch](history/PWA_RELEASE_HISTORY.md#v0135-website-footer-december-14-2026) displays `Web v0.13.5 / Model v6.0.0` in English and `Web v0.13.5 / Modelo v6.0.0` in Bisaya. The version identifies the shared web bundle. The website provides information and Android installation. Scanning runs in the APK. [V6.0.0](AI_MODEL_VERSIONING.md#current-repository-model-v600) is the default Android model. Use the [explicit Debug build](ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides. The published APK 0.1.13 contains V6.0.0 with an 85% cutoff.
 
-The [pagination candidate](history/PWA_RELEASE_HISTORY.md) changes the shared application code and the native Android host. Its Android export targets host 14 only. The companion website still offers Home, About and installation. Deployment and publication remain pending.
+The website can ship this label change without a new APK or OTA update. Existing installations keep their own bundle version. The earlier [pagination update](history/PWA_RELEASE_HISTORY.md#v0134-pagination-candidate-december-13-2026) still requires Android host 14. Web 0.13.5 remains local.
 
-[GitHub release v0.13.3](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.3) lists the official APK and signed OTA assets. The [public website](https://mangoleafai.vercel.app/) is the companion PWA. Users install and update the Android APK through Android's package installer. Current APK Settings keeps language and private backup, plus Diagnostic logs in Debug. Native signed web-bundle checks remain available on compatible Production builds. See the [published artifact record](history/ANDROID_APK_HISTORY.md#published-v0133-artifacts-december-10-2026-verification) for exact hashes and verification scope.
+[GitHub release v0.13.4](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.4) lists the official APK and signed OTA assets. The [public website](https://mangoleafai.vercel.app/) is the companion PWA. Users install and update the Android APK through Android's package installer. Current APK Settings keeps language and private backup, plus Diagnostic logs in Debug. Native signed web-bundle checks remain available on compatible Production builds. See the [published artifact record](history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) for the four matching file hashes and the difference between the receipt and tag commits.
 
 <details>
 <summary>Earlier release preparation bookmarks</summary>
@@ -35,7 +35,7 @@ See the [November 18 dependency change](history/PWA_RELEASE_HISTORY.md#v0133-sec
 
 The app and AI model have separate version numbers:
 
-- **App version:** identifies the interface and application behavior. Edit `version` in `package.json`; the build supplies the footer label through `next.config.ts`.
+- **Web bundle version.** Edit `version` in `package.json`. The build supplies it through `next.config.ts`. The website labels it `Web`. Android shows the active bundle in About and uses `App` in the footer only until a valid installed APK version is available.
 - **Model version:** identifies the adopted model bundle. Its label comes from `src/lib/constants.ts`; follow the [model guide](AI_MODEL_VERSIONING.md) when replacing it.
 - Keep these labels out of environment files and hosting settings. Both are included at build time, so changing either requires a rebuild.
 
@@ -57,8 +57,8 @@ A **candidate** is a proposed release. A pushed commit, published GitHub tag, an
 2. **Check the final source.** Run the commands below. Complete the approved browser and reliability scope in [TESTING.md](../testing/TESTING.md); record physical-device results in the [device checklist](../testing/PHYSICAL_RELIABILITY_CHECKLIST.md) when they are part of that scope. R03 is an explicit 30-minute session, not part of the core suite.
 3. **Commit and push the candidate.** Keep Git hooks enabled. If formatting or another edit changes application inputs, rebuild and repeat affected checks.
 4. **Check the staged deployment.** For manual promotion, confirm Vercel's **Auto-assign Custom Production Domains** is disabled for the Production branch. A staged Production build still uses Production environment variables.
-5. **Wait for CI and required approval.** Match the commit, deployment URL, app/model labels, asset hashes, and recorded results. A version number alone does not prove a build was tested or deployed.
-6. **Promote and verify.** Promote that exact tested deployment, then confirm the live app/model labels and intended cached assets. Publish the tag and release for the tested commit.
+5. **Wait for CI and required approval.** Match the commit, deployment URL, web and model versions, asset hashes, and recorded results. A version number alone does not prove a build was tested or deployed.
+6. **Promote and verify.** Promote that exact tested deployment, then confirm the live Web and model labels and intended cached assets. Publish the tag and release for the tested commit.
 
 Before publishing an app release, run these commands in order on the final source. If formatting changes any inputs, use the formatted files for all subsequent checks.
 

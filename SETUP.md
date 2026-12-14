@@ -4,7 +4,7 @@
 
 The companion PWA runs in phone and desktop browsers. Use it to review the information and Android download flow. The **Android-only APK** runs the scanner in Android WebView and requires Android 8.0 or newer plus a supported, up-to-date WebView. Use the Debug APK and testing backend for development scans. Production and development browser builds leave legacy IndexedDB History in place.
 
-The [checkout candidate](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) uses app/web **0.13.4**, APK **0.1.13/code 14**, Debug **0.1.13-dev**, and the adopted **v6.0.0** model. Use the [working-model Debug build](docs/versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides. Rebuild the Android host for paged History. On first database open, the APK upgrades local SQLite from schema 1 to 2. Keep the existing installation and its data. Supabase setup stays unchanged. Ordinary Debug builds use the committed model. Use the [Production guide](docs/guides/RUN_PRODUCTION_APK.md) for signing and packaging. Install newer compatible APKs over the same-signer package to preserve local data.
+The [checkout](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) uses Web **0.13.5** and model **v6.0.0**. Published APK **0.1.13/code 14** contains web bundle **0.13.4**. The Debug version remains **0.1.13-dev**. Use the [working-model Debug build](docs/versions/ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides. The website label change requires only a website build and deployment. Paged History still requires Android host 14. On first database open, the APK upgrades local SQLite from schema 1 to 2. Keep the existing installation and its data. Supabase setup stays unchanged. Ordinary Debug builds use the committed model. Use the [Production guide](docs/guides/RUN_PRODUCTION_APK.md) for signing and packaging. Install newer compatible APKs over the same-signer package to preserve local data.
 
 APK Settings contains language and private backup, with diagnostics on Debug/testing. Scans stay on the phone until verified recovery-code setup. Restore requires an explicit source code and copies completed reports while preserving the receiving phone's backup preferences. The current Settings screen has no App updates entry. Native signed OTA checks remain available to compatible Production hosts. See [current architecture](docs/ARCHITECTURE.md) and [backup security](docs/security/SECURITY-AND-SYNC.md).
 
@@ -112,9 +112,10 @@ Use the production project's public settings in `.env.local` and the pinned test
 
 Version labels are not environment variables. The shared web-bundle version comes
 from `package.json` through `next.config.ts`; the model label comes from
-`modelVersion` in `src/lib/constants.ts`. Browser footers show app/model labels.
-APK footers instead show the installed native host version and model, with the
-independent web-bundle version in About. See
+`modelVersion` in `src/lib/constants.ts`. Website footers show `Web` and the model.
+APK footers show the installed Android version and model. If the host version
+is unavailable, they show `App` with the bundle version. About always shows
+the separate web-bundle version in the APK. See
 [PWA versioning](docs/versions/PWA_VERSIONING.md) and [AI model versioning](docs/versions/AI_MODEL_VERSIONING.md).
 
 The committed template uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Older projects may keep `NEXT_PUBLIC_SUPABASE_ANON_KEY` as the compatible public-key setting. Configure one browser-safe project key; neither name may contain a secret or service-role key.
@@ -326,7 +327,7 @@ Logs contain controlled technical event names, timestamps, operation/stage durat
 
 A started event without a completion narrows the last observed step; it does not prove a specific GPU driver, precision setting, IndexedDB bug, or exact cause. Reopening is temporary recovery, not a fix supplied by diagnostics. Browser automation and controlled failure checks do not substitute for the [physical-device evidence record](docs/testing/PHYSICAL_RELIABILITY_CHECKLIST.md).
 
-V6.0.0 always rejects a winning Unknown. A winning mango class requires a raw score of at least 0.85. At or above 85%, a rejected V6 report displays **Not A Mango Class** without a percentage. Below 85%, the badge displays **Uncertain / Unrecognized** with the percentage. The published V5.1.0 APK uses a 0.70 cutoff.
+V6.0.0 always rejects a winning Unknown. A winning mango class requires a raw score of at least 0.85. At or above 85%, a rejected V6 report displays **Not A Mango Class** without a percentage. Below 85%, the badge displays **Uncertain / Unrecognized** with the percentage. The previous APK 0.1.12 with V5.1.0 used a 0.70 cutoff.
 
 The classifier uses 16-bit WebGL textures. New reports retain the raw winning score. Visible percentages round down to at most one decimal and omit a trailing `.0`. For example, 84.99% displays as `84.9%`. Old reports retain their saved precision. Only an exact file and model match can reuse a result.
 

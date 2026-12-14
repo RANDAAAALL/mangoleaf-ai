@@ -34,9 +34,9 @@ https://github.com/user-attachments/assets/725cc328-fce5-46dd-80a3-61efb8c146e9
 
 ## Download and status
 
-**Unreleased checkout** includes app/web 0.13.4, Android APK 0.1.13 (code 14) and [SQLite pagination for Home and History](docs/ARCHITECTURE.md). The repository uses **V6.0.0**. Both [Debug and Production builds](#android-developer-guides) select the committed model by default. A winning Unknown at 85% or higher displays **Not A Mango Class** without a percentage. Any top score below 85% displays **Uncertain / Unrecognized** with the score. [Published versions](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) remain unchanged.
+**Unreleased website patch.** The website footer reads `Web v0.13.5 / Model v6.0.0` in English and `Web v0.13.5 / Modelo v6.0.0` in Bisaya. The published Android APK 0.1.13 (code 14) includes [SQLite pagination for Home and History](docs/ARCHITECTURE.md). The repository uses **V6.0.0**. Both [Debug and Production builds](#android-developer-guides) select the committed model by default. A winning Unknown at 85% or higher displays **Not A Mango Class** without a percentage. Any top score below 85% displays **Uncertain / Unrecognized** with the score.
 
-Get the APK from the [official download page](https://mangoleafai.vercel.app/download). Verified on **December 10, 2026**, the [public website](https://mangoleafai.vercel.app/) displays **App v0.13.3 / Model V5.1.0**, and [GitHub release v0.13.3](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.3) supplies **APK v0.1.12 (code 13)**. See the [current release snapshot](docs/versions/PWA_VERSIONING.md#current-repository-snapshot) and [versioned physical test evidence](docs/testing/TESTING.md#november-7-2026-published-production-fresh-qa).
+Get the APK from the [official download page](https://mangoleafai.vercel.app/download). On December 14, 2026, the [public website](https://mangoleafai.vercel.app/) displayed **App v0.13.4 / Modelo v6.0.0**. [GitHub release v0.13.4](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.4) supplies APK 0.1.13 and OTA sequence 11. The [release record](docs/versions/history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) documents the asset hashes and the difference between the build and tag commits.
 
 ## Technology
 
@@ -117,7 +117,7 @@ The development-origin allowance supports browser requests through the tunnel; i
 
 ### Published model and rollback baseline
 
-The published APK 0.1.12 uses V5.1.0 with seven outputs and a 70% cutoff. V6.0.0 requires a new reviewed build.
+APK 0.1.13 ships V6.0.0. The previous APK 0.1.12 used V5.1.0 with seven outputs and a 70% cutoff.
 
 - [V5.1.0 report, training evidence and saved evaluation](docs/model-training/non-experiment/v5.1.0/TRIAL_v5_1_0.md)
 - [V5.1.0 training and evaluation notebooks](notebooks/non-experiment/v5.1.0/)

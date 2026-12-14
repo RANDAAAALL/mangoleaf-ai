@@ -518,7 +518,7 @@ Run synthetic cloud cases on testing; record production artifact configuration/p
 
 ## Android audit follow-up
 
-- [ ] Compare the installed APK version in the footer with Android app/package information on Debug and Release. Check EN/BIS, narrow screens, offline reopening and an OTA whose web version differs from the installed native version. Android About must retain the separate web-bundle version. Browser footers must show app/model only; a website download version describes the labeled published asset, not this phone's installation.
+- [ ] Compare the installed APK version in the footer with Android app/package information on Debug and Release. Check EN/BIS, narrow screens, offline reopening and an OTA whose web version differs from the installed native version. Android About must retain the separate web-bundle version. Check that the browser footer shows `Web` with the bundle version and `Model` or `Modelo` with the model version. The download page identifies the published APK, which may differ from the installed version.
 
 - [ ] Record exact APK, signer, native/bundle/model identities and System WebView version. Install the matching-signer update with data retained.
 - [ ] Before an OTA health acknowledgment, reproduce a renderer-only failure while the host survives. Reopen and verify the previous trusted bundle is selected. Healthy bundles and ordinary Activity recreation must not roll back or activate pending updates.

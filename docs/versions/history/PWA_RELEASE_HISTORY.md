@@ -1,5 +1,11 @@
 # MangoLeaf AI PWA release history
 
+## v0.13.5 website footer (December 14, 2026)
+
+The unreleased website changes the version label from `App` to `Web` in English and Bisaya. Both use the shared package version. The Android footer still shows the installed host version, or `App` with the active bundle version when the host version is pending, missing or invalid.
+
+This website change leaves APK 0.1.13/code 14, Debug 0.1.13-dev, Model V6.0.0 and the 85% rule unchanged. It requires no new installer or signed OTA bundle. Earlier APK receipts and test observations retain their original versions. See the [current snapshot](../PWA_VERSIONING.md#current-repository-snapshot).
+
 ## Published v0.13.4 (December 14, 2026)
 
 The [public website](https://mangoleafai.vercel.app/) returned HTTP 200 with `App v0.13.4 / Modelo v6.0.0` in its default HTML. [GitHub release v0.13.4](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.4) published APK 0.1.13/code 14 and OTA sequence 11. The [Android record](ANDROID_APK_HISTORY.md#v600-receipt-comparison) documents the four asset digests and the difference between the build and tag commits. The website observation establishes the visible version only.
