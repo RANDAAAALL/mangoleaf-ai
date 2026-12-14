@@ -244,11 +244,13 @@ export const historyDetails = (page: Page) =>
   page.getByRole("button", { name: /^View details: / });
 
 export async function requestScanDeletion(page: Page, index = 0) {
-  const trashButtons = page
+  // History loads asynchronously. A missing row can look like a phone layout.
+  await expect(historyDetails(page).nth(index)).toBeVisible();
+  const trashButton = page
     .getByTitle(translations.en.deleteScanBtn, { exact: true })
-    .filter({ visible: true });
-  if ((await trashButtons.count()) > 0) {
-    await trashButtons.nth(index).click();
+    .nth(index);
+  if (await trashButton.isVisible()) {
+    await trashButton.click();
     return;
   }
   // Phone History rows use selection instead of an individual trash button.
