@@ -1,5 +1,26 @@
 # Android APK release and implementation history
 
+## APK v0.1.14 and OTA sequence 12 (December 15, 2026)
+
+<a id="v0136-release"></a>
+
+[GitHub Latest v0.13.6](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.6) was published at 02:15 PHT. The annotated tag resolves to `8c0709ddece109d59c92faf5df906af2ad738f1e`. Both local receipts and the signed manifest identify that commit. The APK and OTA receipts share the input fingerprint `549271e887a8500c13e3f0273a9adcb13e9508dc2943b69f5893d5ee123e9f77`.
+
+- **Installer.** Production `com.mangoleaf.ai` v0.1.14, code 15, bundles Web 0.13.6 with sequence 1. It includes the [bilingual About guide](PWA_RELEASE_HISTORY.md#published-v0136-december-15-2026).
+- **Signed update.** Sequence 12 targets host 15 only. The local OTA public key matched the APK receipt's pin. Signature, archive and contents passed verification. Code 14 users need the new same-signer APK. Both hosts use bridge 1 and SQLite schema 2.
+- **Model.** All five V6.0.0 files in each archive matched the repository byte for byte. The eight outputs and 85% cutoff stayed unchanged.
+
+The [two-folder check](../../guides/SHIP_PRODUCTION_APK.md#verify-the-apk-and-ota-files) produced the following local SHA-256 values. All four matched the digests reported by GitHub.
+
+| Asset              |      Bytes | SHA-256                                                            |
+| ------------------ | ---------: | ------------------------------------------------------------------ |
+| `mangoleaf-ai.apk` | 14,577,968 | `9222602b9b14b1e601f350d9d588d72ce154993d5ef4eca2618f81c26b453169` |
+| `update.json`      |        662 | `e4912bdb0d28b04d9e3d84430f9440a5e829d83510ffb7c636e3a3bb5da86e38` |
+| `update.sig`       |        685 | `b5d2a288a166aec392abf9db205a3f1b3d6e03a07c0ad5b7ac2e29d0ca09b60c` |
+| `web-update.zip`   | 12,064,270 | `cae23e79e6102418b4b4fbc43f5de49cd18dc6bc29e457a2af9882bf9c03333f` |
+
+The [website APK route](https://mangoleafai.vercel.app/apk/v0.13.6/mangoleaf-ai.apk) returned HTTP 200 with the same installer size and hash. GitHub reported a blank APK asset label at review time. The download page can offer the file but omits its version until the asset carries `Android APK v0.1.14`. The [verification record](../../testing/TESTING.md#december-15-2026) distinguishes file checks from phone installation and OTA activation.
+
 ## APK v0.1.14/code 15 About page (December 14, 2026)
 
 The unreleased Production and Debug candidates use `0.1.14` and `0.1.14-dev` respectively. Both use code 15 and package the [Web 0.13.6 About guide](PWA_RELEASE_HISTORY.md#v0136-scan-results-guide-december-14-2026). Default bundle bounds are 15-15. V6.0.0, the 85% cutoff, bridge 1, SQLite schema 2, the backup protocol and package IDs are unchanged. Updating from code 14 requires no schema migration.

@@ -1,5 +1,11 @@
 # MangoLeaf AI PWA release history
 
+## Published v0.13.6 (December 15, 2026)
+
+The maintainer reported promoting the Vercel deployment and seeing the updated [About guide](#v0136-scan-results-guide-december-14-2026) in production. A separate request to the [public website](https://mangoleafai.vercel.app/) returned `Web v0.13.6 / Modelo v6.0.0`. The [download page](https://mangoleafai.vercel.app/download) also returned HTTP 200. The production footer confirms the displayed versions. The Vercel deployment ID was not independently checked.
+
+[GitHub release v0.13.6](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.6) points to `8c0709ddece109d59c92faf5df906af2ad738f1e` and supplies Production APK v0.1.14 (code 15) and signed OTA sequence 12. See the [Android release record](ANDROID_APK_HISTORY.md#v0136-release) for the four asset hashes, host compatibility and missing APK display label. The [test record](../../testing/TESTING.md#december-14-2026) includes the 30-minute R03 session.
+
 <a id="v0135-scan-results-guide-december-14-2026"></a>
 
 ## v0.13.6 scan results guide (December 14, 2026)

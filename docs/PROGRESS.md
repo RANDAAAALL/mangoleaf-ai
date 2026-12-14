@@ -1,6 +1,6 @@
 # MangoLeaf AI Development Progress
 
-Last updated: December 14, 2026
+Last updated: December 15, 2026
 
 The [timeline](#timeline) covers repository history and local work since July 18, 2026. For pending checks, see [Next Work](#next-work). For guides and earlier evidence, see [Related Documentation](#related-documentation).
 
@@ -1363,6 +1363,12 @@ The [timeline](#timeline) covers repository history and local work since July 18
 - **V6.0.0 Android checks.** The maintainer [confirmed the SQLite upgrade, History, duplicate handling and offline results](testing/TESTING.md#v600-android-confirmation). The [local APK and OTA comparison](versions/history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) matched the model files and found a difference in the recorded source commit.
 - **Published v0.13.4.** The [live site and GitHub release](versions/history/PWA_RELEASE_HISTORY.md#published-v0134-december-14-2026) were verified separately from the Web v0.13.5 patch. All four published file hashes matched the retained files. The receipts identify `ec1bbf5` and the release tag points to `dea9c7c`. Only test code and testing documentation changed between them.
 - **About page and version preparation.** [Web v0.13.6](versions/history/PWA_RELEASE_HISTORY.md#v0136-scan-results-guide-december-14-2026) adds bilingual guidance on offline scans and the three possible results. A note below all three outcomes explains that preliminary assessments cannot replace an agricultural expert’s judgment. [APK 0.1.14 and Debug 0.1.14-dev](versions/history/ANDROID_APK_HISTORY.md#apk-v0114code-15-about-page-december-14-2026) use code 15 and default host bounds 15-15. The candidates keep Model V6.0.0, its 85% cutoff, bridge 1 and SQLite schema 2. [Local checks](testing/TESTING.md#host-15-about-checks) passed for the website and Debug APK. Production signing, phone testing and publication remain pending.
+
+### December 15, 2026
+
+- **[Web v0.13.6](versions/history/PWA_RELEASE_HISTORY.md#published-v0136-december-15-2026).** The maintainer confirmed the Vercel promotion and updated About page. The live footer showed Web v0.13.6 and Model v6.0.0.
+- **[Production APK v0.1.14 and OTA sequence 12](versions/history/ANDROID_APK_HISTORY.md#v0136-release).** GitHub published both for host 15. The tag and both receipts agree on `8c0709ddece109d59c92faf5df906af2ad738f1e`. The [release checks](testing/TESTING.md#december-15-2026) matched all four GitHub digests and the APK downloaded through the website.
+- **[Shipping guide](guides/SHIP_PRODUCTION_APK.md#verify-the-apk-and-ota-files).** The read-only check now takes both build folders, restores the installer path and checks the receipts and files in a fresh PowerShell session.
 
 ## Next Work
 
