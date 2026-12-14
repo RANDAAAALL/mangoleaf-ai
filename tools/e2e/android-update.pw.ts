@@ -51,6 +51,57 @@ test("A06: native backup stays local before code setup and offers no Resume bypa
   }
 });
 
+test("APK About explains all three scan results in English and Bisaya", async ({
+  page,
+}) => {
+  for (const language of ["en", "bis"] as const) {
+    const t = translations[language];
+    const english = language === "en";
+    for (const debug of [false, true]) {
+      await openHarness(
+        page,
+        `?${english ? "" : "bis&"}${debug ? "debug" : "release"}`,
+      );
+      await page.locator("#about").click();
+      const guide = page.getByRole("region", {
+        name: t.aboutResultsTitle,
+        exact: true,
+      });
+      await expect(guide.getByRole("term")).toHaveText([
+        t.aboutRecognizedTitle,
+        "Uncertain / Unrecognized",
+        english ? "Not A Mango Class" : "Dili Klase sa Mangga",
+      ]);
+      // Verify the boundary and badge behavior independently of the translation keys.
+      await expect(guide.getByRole("definition")).toHaveText([
+        english ? /85% or above.*percentage/ : /85% o labaw pa.*porsiyento/,
+        english ? /below 85%.*score/ : /ubos sa 85%.*score/,
+        english
+          ? /Unknown.*85% or above.*without a percentage/
+          : /Unknown.*85% o labaw pa.*walay porsiyento/,
+      ]);
+      await expect(guide).toContainText("Philippine Carabao");
+      await expect(
+        guide.getByText(t.aboutResultsDisclaimer, { exact: true }),
+      ).toContainText(
+        english
+          ? /preliminary assessments.*does not replace.*agricultural expert/
+          : /Pasiuna lamang.*dili kini kapuli.*eksperto sa agrikultura/,
+      );
+      await expect(page.getByText(t.aboutWhyDesc)).toContainText(
+        english
+          ? /offline.*treatment guidance.*English and Bisaya/
+          : /walay internet.*giya sa pagtambal.*English ug Bisaya/,
+      );
+      await expect(
+        page
+          .getByRole("button", { name: t.aboutScanLeafCta, exact: true })
+          .first(),
+      ).toBeVisible();
+    }
+  }
+});
+
 test("A05: APK footers use installed Release/Debug versions and hide missing or invalid native labels", async ({
   page,
 }) => {

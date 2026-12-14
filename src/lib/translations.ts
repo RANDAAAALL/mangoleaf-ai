@@ -1,6 +1,9 @@
-import { hasUnknownClass } from "./model-policy";
+import { confidenceThreshold, hasUnknownClass } from "./model-policy";
 
 export type Language = "en" | "bis";
+
+// About follows the selected model, including builds with the seven-class model.
+const scanThreshold = `${confidenceThreshold * 100}%`;
 
 export const translations = {
   en: {
@@ -408,9 +411,9 @@ export const translations = {
     aboutScanLeafCta: "Scan a Leaf or Fruit",
     aboutWhyTitle: "Why we built it",
     aboutWhyLead:
-      "Identifying mango diseases can be challenging when expert guidance isn't immediately available.",
+      "Identifying mango diseases can be challenging when expert guidance and reliable internet connectivity are limited.",
     aboutWhyDesc:
-      "MangoLeaf AI explores how on-device artificial intelligence can provide accessible, fast disease assessment directly in the field.",
+      "MangoLeaf AI was developed to assist farmers in identifying potential diseases affecting Philippine Carabao mango leaves and green fruit through on-device artificial intelligence. The application works offline and provides treatment guidance in both English and Bisaya. Its preliminary assessments can help farmers make informed decisions and seek further guidance from agricultural experts.",
     aboutFieldTitle: "Designed for the field",
     aboutOfflineFirstTitle: "Offline-first",
     aboutOfflineFirstDesc:
@@ -421,6 +424,18 @@ export const translations = {
     aboutSyncTitle: "Updated treatment guidance",
     aboutSyncDesc:
       "Treatment guidelines refresh when connected. The Android app keeps scan History and photos in private app storage.",
+    aboutResultsTitle: "Understanding Scan Results",
+    aboutResultsIntro: `Use one clear photo of a Philippine Carabao mango leaf or green fruit. The Android app uses a confidence threshold of ${scanThreshold}.`,
+    aboutRecognizedTitle: "Recognized Mango Condition",
+    aboutRecognizedDesc: `If a mango condition scores highest at ${scanThreshold} or above, the app shows its name and confidence percentage. This includes healthy leaves and fruit.`,
+    aboutUncertainDesc: `If the highest score is below ${scanThreshold}, the app shows this label and the score. Try again with a clearer photo in even light.`,
+    aboutUnknownDesc: hasUnknownClass
+      ? `If Unknown scores highest at ${scanThreshold} or above, the app shows this label without a percentage. The model could not match the photo to a supported mango condition.`
+      : null,
+    aboutResultsReminder:
+      "A high score can still be wrong. The app may mistake an unrelated photo for a mango condition.",
+    aboutResultsDisclaimer:
+      "MangoLeaf AI serves as a diagnostic support tool for assessing mango leaf and fruit health. It provides preliminary assessments and does not replace the professional judgment of an agricultural expert.",
     aboutAiEngineHeading: "The AI Engine",
     aboutModelVersionLabel: "Current model for mango leaves and fruit",
     aboutModelArchitectureValue: "MobileNetV3",
@@ -979,9 +994,9 @@ export const translations = {
     aboutScanLeafCta: "I-scan ang Dahon",
     aboutWhyTitle: "Ngano nga gihimo namo kini",
     aboutWhyLead:
-      "Lisod mailhan ang mga sakit sa mangga kung walay eksperto nga dali maduolan.",
+      "Lisod mailhan ang mga sakit sa mangga kon walay eksperto nga dali maduolan ug dili kasaligan ang koneksiyon sa internet.",
     aboutWhyDesc:
-      "Gisusi sa MangoLeaf AI kung unsaon sa on-device artificial intelligence paghatag og dali ug masayon maabot nga pagsusi sa sakit didto mismo sa uma.",
+      "Gihimo ang MangoLeaf AI aron matabangan ang mga mag-uuma sa pag-ila sa posibleng mga sakit sa dahon ug hilaw nga bunga sa Philippine Carabao nga mangga. Ang AI mosusi sa litrato diha mismo sa telepono. Magamit ang app bisan walay internet ug adunay giya sa pagtambal sa English ug Bisaya. Ang unang pagsusi makatabang sa mga mag-uuma sa pagdesisyon ug sa pagpangayo og dugang tambag sa mga eksperto sa agrikultura.",
     aboutFieldTitle: "Gidisenyo para sa uma",
     aboutOfflineFirstTitle: "Offline-first",
     aboutOfflineFirstDesc:
@@ -992,6 +1007,18 @@ export const translations = {
     aboutSyncTitle: "Bag-ong giya sa pagtambal",
     aboutSyncDesc:
       "Mo-refresh ang giya sa pagtambal kon konektado. Tipigan sa Android app ang Dating Scan ug mga litrato sa pribadong app storage.",
+    aboutResultsTitle: "Pagsabot sa Resulta sa Scan",
+    aboutResultsIntro: `Gamit og klarong litrato sa usa ka dahon o hilaw nga bunga sa Philippine Carabao nga mangga. Ang Android app naggamit og ${scanThreshold} nga sukdanan sa kumpiyansa.`,
+    aboutRecognizedTitle: "Nailhang Kondisyon sa Mangga",
+    aboutRecognizedDesc: `Kon usa ka kondisyon sa mangga ang pinakataas og score ug ${scanThreshold} o labaw pa kini, ipakita sa app ang ngalan sa kondisyon ug ang porsiyento. Apil niini ang himsog nga dahon ug bunga.`,
+    aboutUncertainDesc: `Kon ubos sa ${scanThreshold} ang pinakataas nga score, makita kini nga label ug ang score. Sulayi pag-usab gamit ang mas klarong litrato nga walay ngitngit nga landong.`,
+    aboutUnknownDesc: hasUnknownClass
+      ? `Kon Unknown ang pinakataas og score ug ${scanThreshold} o labaw pa kini, ipakita sa app kini nga label nga walay porsiyento. Wala matugma sa modelo ang litrato sa mga kondisyon sa mangga nga nailhan niini.`
+      : null,
+    aboutResultsReminder:
+      "Bisan taas ang score, mahimong sayop ang resulta. Mahimong mailhan sa app nga kondisyon sa mangga ang litrato sa laing butang.",
+    aboutResultsDisclaimer:
+      "Ang MangoLeaf AI usa ka himan nga makatabang sa pagsusi sa kahimsog sa mga dahon ug bunga sa mangga. Pasiuna lamang ang resulta niini ug dili kini kapuli sa propesyonal nga pagsusi sa usa ka eksperto sa agrikultura.",
     aboutAiEngineHeading: "Ang AI Engine",
     aboutModelVersionLabel:
       "Kasamtangang modelo para sa dahon ug bunga sa mangga",

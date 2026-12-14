@@ -2,7 +2,7 @@ import { memo, type ReactNode } from "react";
 import { Icon } from "@/components/brand/icon";
 import { Logo } from "@/components/brand/logo";
 import { translations, type Language } from "@/lib/translations";
-import { modelVersion } from "@/lib/constants";
+import { modelVersion, UNCERTAIN_LABEL } from "@/lib/constants";
 import { AndroidInstallAction } from "@/components/layout/android-install-action";
 import { isAndroidBuild } from "@/lib/native-bridge";
 
@@ -77,6 +77,12 @@ export const AboutTab = memo(function AboutTab({
       description: t.aboutOnDeviceDesc,
     },
     { icon: "sync", title: t.aboutSyncTitle, description: t.aboutSyncDesc },
+  ];
+  const scanResults = [
+    { label: t.aboutRecognizedTitle, description: t.aboutRecognizedDesc },
+    // The scan badge keeps this exact label in both languages.
+    { label: UNCERTAIN_LABEL, description: t.aboutUncertainDesc, lang: "en" },
+    { label: t.notMangoClassLabel, description: t.aboutUnknownDesc },
   ];
   const timeline = [
     {
@@ -191,6 +197,51 @@ export const AboutTab = memo(function AboutTab({
               </p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="scan-results-title"
+        lang={contentLang}
+        className="rounded-3xl border border-[#cfe2c8] bg-[#edf6e9] p-5 sm:p-8"
+      >
+        <h2
+          id="scan-results-title"
+          className="text-2xl font-bold tracking-tight text-balance text-[#143519]"
+        >
+          {t.aboutResultsTitle}
+        </h2>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-pretty text-[#26492b] sm:text-base">
+          {t.aboutResultsIntro}
+        </p>
+        <dl className="my-5 divide-y divide-[#cfe2c8] border-y border-[#cfe2c8]">
+          {scanResults.map(({ label, description, lang }) =>
+            description ? (
+              <div
+                key={label}
+                className="grid gap-1.5 py-4 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-6"
+              >
+                <dt lang={lang} className="font-bold text-[#143519]">
+                  {label}
+                </dt>
+                <dd className="max-w-3xl text-sm leading-6 text-pretty text-[#526856]">
+                  {description}
+                </dd>
+              </div>
+            ) : null,
+          )}
+        </dl>
+        <div className="flex max-w-4xl items-start gap-2.5 text-sm font-medium leading-6 text-pretty text-[#26492b]">
+          <Icon
+            name="about"
+            aria-hidden="true"
+            size={20}
+            className="mt-0.5 shrink-0 text-[#277839]"
+          />
+          <div className="min-w-0 space-y-2">
+            <p>{t.aboutResultsReminder}</p>
+            <p>{t.aboutResultsDisclaimer}</p>
+          </div>
         </div>
       </section>
 

@@ -126,6 +126,12 @@ test("Android builds using the seven-output baseline retain its policy and local
     for (const language of ["en", "bis"]) {
       assert.match(translations[language].termsConfidenceText, /70%/);
       assert.doesNotMatch(translations[language].diagnosticScope, /85%/);
+      const t = translations[language];
+      for (const text of [t.aboutResultsIntro, t.aboutRecognizedDesc, t.aboutUncertainDesc]) {
+        assert.match(text, /70%/);
+        assert.doesNotMatch(text, /85%|Unknown/);
+      }
+      assert.equal(t.aboutUnknownDesc, null);
     }
   `,
   ]);

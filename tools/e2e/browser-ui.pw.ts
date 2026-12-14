@@ -102,6 +102,33 @@ test("R04: every website size offers Home, About and Android installation withou
           .first()
           .click();
       await nav(page, t.navAbout);
+      const guide = page.getByRole("region", {
+        name: t.aboutResultsTitle,
+        exact: true,
+      });
+      await expect(guide).toHaveAttribute(
+        "lang",
+        language === "en" ? "en" : "ceb",
+      );
+      await expect(guide.getByRole("term")).toHaveText([
+        t.aboutRecognizedTitle,
+        "Uncertain / Unrecognized",
+        t.notMangoClassLabel,
+      ]);
+      // Check wrapping even on phones narrower than the longest result label.
+      expect(
+        await guide.evaluate((el) => el.scrollWidth <= el.clientWidth),
+      ).toBe(true);
+      await expect(guide.getByText(t.aboutResultsReminder)).toBeVisible();
+      await expect(
+        guide.getByText(t.aboutResultsDisclaimer, { exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByText(t.aboutWhyDesc, { exact: true }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("button", { name: t.aboutScanLeafCta }),
+      ).toHaveCount(0);
       const phoneNav = page.getByRole("navigation", {
         name: t.websiteNavigationLabel,
         exact: true,
