@@ -8,7 +8,7 @@ The diagram shows the **repository model, MobileNetV3-Large V6.0.0**. TensorFlow
 
 ![MangoLeaf AI system overview showing Android WebView running V6.0.0 locally, the companion website, SQLite, private photos, public guidance and optional backup](diagrams/mangoleaf-architecture-v6-0-0.svg)
 
-The [published APK 0.1.13](versions/PWA_VERSIONING.md#current-repository-snapshot) includes V6.0.0. The [earlier diagram](diagrams/mangoleaf-architecture-v5-1-0.svg) shows V5.1.0 in APK 0.1.12.
+The [current source](versions/PWA_VERSIONING.md#current-repository-snapshot) pairs Web 0.13.6 with Android 0.1.14/code 15. The public website displays Web 0.13.5. The published APK 0.1.13/code 14 includes Web 0.13.4. Both Android versions use V6.0.0, bridge 1 and SQLite schema 2. The [earlier diagram](diagrams/mangoleaf-architecture-v5-1-0.svg) shows V5.1.0 in APK 0.1.12.
 
 ## Application layers
 
@@ -23,6 +23,8 @@ The Java host serves the installed or verified bundled files at a trusted local 
 The Java host observes the active default network through Android's `ConnectivityManager` and sends its status to the web interface over the trusted bridge. The APK uses Android's `NET_CAPABILITY_VALIDATED` status to decide when to attempt online features such as guidance refresh and enabled backup. The status is a connectivity hint. Each request still has its own success or failure. The browser build takes its connectivity hint from `navigator.onLine`. [Android network monitor](../android/app/src/main/java/com/mangoleaf/ai/NetworkMonitor.java) ? [Shared connection code](../src/lib/native-bridge.ts)
 
 ### User interface
+
+Both targets render the same About page in English and Bisaya. Its scan guide reads the confidence threshold from `src/lib/model-policy.ts` and uses the same rejection labels as the scan badges. Only models with an Unknown class include the **Not A Mango Class** explanation. Reading the guide requires no photo, inference or network request.
 
 The APK has Home, About, Scan, History, and Settings. Settings offers language and private backup in both variants. Debug/testing also offers Diagnostic logs. App updates and its restart card were removed from current Settings. About identifies the active web bundle and model. The shared footer uses the build target to choose its label. The website shows `Web` and the model. Android shows `Android APK` with the installed host version and model. Until a valid host version is available, Android shows `App` with the active bundle version and model.
 

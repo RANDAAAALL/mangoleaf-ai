@@ -44,6 +44,14 @@ APK footer identifies the installed host/model; About identifies the separate we
 4. Write what happened, not simply "buttons pressed." Use **Pass** when required actions produced the expected results, **Fail** for observed incorrect behavior, or **Blocked** when a required test or outcome cannot be established. Record partial coverage and retain failures even if other steps were blocked.
 5. State the evidence basis: direct tester observation, video review with timestamps, or both. A tester-confirmed outcome may be recorded as **Pass (tester reported)**; do not describe it as independently video-verified. Untested work does not become a pass. A reviewer should document sampled sections and gaps.
 
+### About page checks for PAFC02, PWFC02 and DFC02
+
+For builds containing the [Web v0.13.6 scan results guide](../versions/history/PWA_RELEASE_HISTORY.md#v0136-scan-results-guide-december-14-2026), check About in English and Bisaya. Confirm that the Carabao mango scope, offline use and treatment guidance are readable without horizontal scrolling. For V6.0.0, verify that the guide describes all three outcomes. Below the outcomes, check that the guide warns about possible errors even at high confidence and explains that preliminary assessments cannot replace an agricultural expert’s professional judgment.
+
+- A mango condition ranks first at 85% or higher. Its name and percentage appear.
+- The highest score is below 85%. **Uncertain / Unrecognized** and the score appear.
+- Unknown ranks first at 85% or higher. **Not A Mango Class** or **Dili Klase sa Mangga** appears without a percentage.
+
 ## Phone app functional cases
 
 ### PAFC01 - Open, navigate and go back

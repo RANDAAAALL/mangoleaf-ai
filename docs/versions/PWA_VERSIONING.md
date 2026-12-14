@@ -4,18 +4,19 @@
 
 | Item                     | Verified identity                                        |
 | ------------------------ | -------------------------------------------------------- |
-| Shared app/web bundle    | `0.13.5` in the checkout (unreleased)                    |
-| Public website           | `App v0.13.4 / Modelo v6.0.0` observed December 14, 2026 |
+| Shared app/web bundle    | `0.13.6` in the checkout (unreleased)                    |
+| Public website           | `Web v0.13.5 / Modelo v6.0.0` observed December 14, 2026 |
+| Production APK candidate | `0.1.14` / code `15`                                     |
+| Debug APK candidate      | `0.1.14-dev` / code `15`                                 |
 | Published Production APK | `v0.1.13` / code `14`                                    |
 | Bundled web version      | `0.13.4` in the published APK                            |
-| Debug build label        | `0.1.13-dev` / code `14` in the checkout                 |
 | OTA                      | Published sequence `11` for host code `14`               |
-| Bridge / SQLite schema   | `1` / `2` on host 14                                     |
+| Bridge / SQLite schema   | `1` / `2` on hosts 14 and 15                             |
 | Adopted repository model | MobileNetV3-Large V6.0.0 with Unknown and an 85% cutoff  |
 
-The [website footer patch](history/PWA_RELEASE_HISTORY.md#v0135-website-footer-december-14-2026) displays `Web v0.13.5 / Model v6.0.0` in English and `Web v0.13.5 / Modelo v6.0.0` in Bisaya. The version identifies the shared web bundle. The website provides information and Android installation. Scanning runs in the APK. [V6.0.0](AI_MODEL_VERSIONING.md#current-repository-model-v600) is the default Android model. Use the [explicit Debug build](ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides. The published APK 0.1.13 contains V6.0.0 with an 85% cutoff.
+The [live website](history/PWA_RELEASE_HISTORY.md#v0135-website-footer-december-14-2026) displays Web v0.13.5. The website provides information and Android installation. Scanning runs in the APK. [V6.0.0](AI_MODEL_VERSIONING.md#current-repository-model-v600) remains the default model. Use the [explicit Debug build](ANDROID_APK_VERSIONING.md#working-model-debug-build) only for uncommitted model overrides.
 
-The website can ship this label change without a new APK or OTA update. Existing installations keep their own bundle version. The earlier [pagination update](history/PWA_RELEASE_HISTORY.md#v0134-pagination-candidate-december-13-2026) still requires Android host 14. Web 0.13.5 remains local.
+Web v0.13.6 adds a bilingual [About guide to scan results](history/PWA_RELEASE_HISTORY.md#v0136-scan-results-guide-december-14-2026). The [new Android candidate](ANDROID_APK_VERSIONING.md#current-native-identity) packages the same bundle for host 15. Website deployment is independent of Android installation. The default 15-15 bundle cannot activate on a code 14 phone.
 
 [GitHub release v0.13.4](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.4) lists the official APK and signed OTA assets. The [public website](https://mangoleafai.vercel.app/) is the companion PWA. Users install and update the Android APK through Android's package installer. Current APK Settings keeps language and private backup, plus Diagnostic logs in Debug. Native signed web-bundle checks remain available on compatible Production builds. See the [published artifact record](history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) for the four matching file hashes and the difference between the receipt and tag commits.
 
@@ -58,7 +59,7 @@ A **candidate** is a proposed release. A pushed commit, published GitHub tag, an
 3. **Commit and push the candidate.** Keep Git hooks enabled. If formatting or another edit changes application inputs, rebuild and repeat affected checks.
 4. **Check the staged deployment.** For manual promotion, confirm Vercel's **Auto-assign Custom Production Domains** is disabled for the Production branch. A staged Production build still uses Production environment variables.
 5. **Wait for CI and required approval.** Match the commit, deployment URL, web and model versions, asset hashes, and recorded results. A version number alone does not prove a build was tested or deployed.
-6. **Promote and verify.** Promote that exact tested deployment, then confirm the live Web and model labels and intended cached assets. Publish the tag and release for the tested commit.
+6. **Promote and verify.** Promote that exact tested deployment, then confirm the live Web and model labels and intended cached assets. Record the deployment and observed footer in the [release history](history/PWA_RELEASE_HISTORY.md). For an Android release, follow the publication steps below.
 
 Before publishing an app release, run these commands in order on the final source. If formatting changes any inputs, use the formatted files for all subsequent checks.
 
@@ -75,7 +76,9 @@ Also run the applicable security, export, tooling, browser, and reliability chec
 
 ## Creating a GitHub Release
 
-Use the [shipping guide](../guides/SHIP_PRODUCTION_APK.md#5-create-the-local-tag-and-review-it) for the annotated app tag, separate tag push and [release assets](../guides/SHIP_PRODUCTION_APK.md#7-publish-and-verify). Follow the [Android compatibility rules](ANDROID_APK_VERSIONING.md#custom-ota-through-github-releases) when reusing an existing APK for a web-only release.
+For a website-only deployment, keep the existing Android release as GitHub Latest. The [download page](https://mangoleafai.vercel.app/download) looks for `mangoleaf-ai.apk` on that release. A new Latest release without the APK would leave the installer unavailable. The [Web v0.13.5 footer update](history/PWA_RELEASE_HISTORY.md#v0135-website-footer-december-14-2026) kept the v0.13.4 download in place.
+
+Use the [shipping guide](../guides/SHIP_PRODUCTION_APK.md#5-create-the-local-tag-and-review-it) for the annotated app tag, separate tag push and [release assets](../guides/SHIP_PRODUCTION_APK.md#7-publish-and-verify). Follow the [Android compatibility rules](ANDROID_APK_VERSIONING.md#custom-ota-through-github-releases) when reusing an existing APK to deliver an updated Android web bundle by OTA.
 
 The tag must match `package.json` in the explicitly approved commit. The tag helper checks the version and full SHA. It cannot verify CI, device testing, deployment or release approval. An existing annotated local tag can be reused only for the same commit. Never force a tag. GitHub publication and Vercel promotion are separate actions.
 

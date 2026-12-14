@@ -1,5 +1,11 @@
 # Android APK release and implementation history
 
+## APK v0.1.14/code 15 About page (December 14, 2026)
+
+The unreleased Production and Debug candidates use `0.1.14` and `0.1.14-dev` respectively. Both use code 15 and package the [Web 0.13.6 About guide](PWA_RELEASE_HISTORY.md#v0136-scan-results-guide-december-14-2026). Default bundle bounds are 15-15. V6.0.0, the 85% cutoff, bridge 1, SQLite schema 2, the backup protocol and package IDs are unchanged. Updating from code 14 requires no schema migration.
+
+The [local Debug build](../../testing/TESTING.md#host-15-about-checks) passed package verification. The [published APK and OTA sequence 11](#v600-receipt-comparison) retain their original receipts and host 14 bounds. No new OTA sequence has been assigned. The new Production APK, signing and release checks remain pending.
+
 ## APK v0.1.13/code 14 model selection (December 14, 2026)
 
 The unreleased host 14 candidate now targets [V6.0.0](AI_MODEL_HISTORY.md#v600-repository-adoption-december-14-2026). Bridge 1, SQLite 2, the backup protocol and host bounds 14-14 remain unchanged. The pre-commit tests used the [working-model Debug build](../ANDROID_APK_VERSIONING.md#working-model-debug-build). Default builds now read V6.0.0 from Git. Verify the packaged receipt and model separately from the host version. Production signing, physical checks and publication remain pending.

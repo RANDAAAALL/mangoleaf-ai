@@ -18,15 +18,17 @@ See the [November 17 APK preparation](history/ANDROID_APK_HISTORY.md#apk-v0112co
 
 | Identity                      | Current checkout | Source                                                 |
 | ----------------------------- | ---------------- | ------------------------------------------------------ |
-| Production APK                | `0.1.13`         | `versionName` in `android/app/build.gradle`            |
-| Debug APK                     | `0.1.13-dev`     | Native version plus Debug suffix                       |
-| Android update number         | `14`             | `versionCode` in `android/app/build.gradle`            |
-| Default compatible host range | `14-14`          | `tools/android-bundle.mjs`                             |
+| Production APK                | `0.1.14`         | `versionName` in `android/app/build.gradle`            |
+| Debug APK                     | `0.1.14-dev`     | Native version plus Debug suffix                       |
+| Android update number         | `15`             | `versionCode` in `android/app/build.gradle`            |
+| Default compatible host range | `15-15`          | `tools/android-bundle.mjs`                             |
 | Native bridge / SQLite schema | `1` / `2`        | APK BuildConfig and bundle descriptor                  |
-| Shared website / web bundle   | `0.13.5`         | Root `package.json`                                    |
+| Shared website / web bundle   | `0.13.6`         | Root `package.json`                                    |
 | Adopted repository model      | `v6.0.0`         | [Adoption and build selection](AI_MODEL_VERSIONING.md) |
 
-The [published pagination update](history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) requires host 14. Install a compatible same-signer APK over the existing app. Web OTA alone cannot add the new SQLite queries. The first database open upgrades schema 1 to 2 transactionally. If storage is full, free space outside the app and retry. Never clear app data to retry. For rollback after migration, deliver a compatible fix in a newer APK that understands schema 2. Do not downgrade to a schema 1 host or send host 13 bundles to this build. Supabase, private photo files and archive format 1 remain unchanged.
+The [host 15 candidate](history/ANDROID_APK_HISTORY.md#apk-v0114code-15-about-page-december-14-2026) includes the bilingual About page. Code 14 installations need the new APK to use bundles restricted to 15-15. Moving from code 14 to 15 leaves the database at schema 2. Earlier releases and their signed updates keep their original compatibility ranges.
+
+The [published pagination update](history/ANDROID_APK_HISTORY.md#v600-receipt-comparison) requires host 14 or later. Install a compatible same-signer APK over the existing app. Web OTA alone cannot add the new SQLite queries. The first database open upgrades schema 1 to 2 transactionally. If storage is full, free space outside the app and retry. Never clear app data to retry. For rollback after migration, deliver a compatible fix in a newer APK that understands schema 2. Do not downgrade to a schema 1 host or send host 13 bundles to this build. Supabase, private photo files and archive format 1 remain unchanged.
 
 Previous installers, receipts and OTA bundles retain their original host bounds. Rebuild with the existing package/signing identity and record the actual installed host separately from the active web-bundle version.
 
@@ -135,11 +137,11 @@ Existing production/testing resources are deployed; this guide does not authoriz
 
 ### Installed and available APK versions
 
-The APK footer shows the installed native `hostVersionName` and the active model. The published Production APK shows `Android APK v0.1.13 / Model v6.0.0` in English. A Debug build from the current checkout with the default model shows `Android APK v0.1.13-dev / Model v6.0.0`. About shows the independently versioned active web bundle. While the host version is loading, missing or invalid, the APK footer keeps `App` with the bundle version and model. Only the website uses `Web`.
+The APK footer shows the installed native `hostVersionName` and the active model. The published Production APK shows `Android APK v0.1.13 / Model v6.0.0` in English. The candidate shows `Android APK v0.1.14 / Model v6.0.0` for Production and `Android APK v0.1.14-dev / Model v6.0.0` for Debug. About shows the independently versioned active web bundle. While the host version is loading, missing or invalid, the APK footer keeps `App` with the bundle version and model. Only the website uses `Web`.
 
-The [website footer patch](history/PWA_RELEASE_HISTORY.md#v0135-website-footer-december-14-2026) leaves the native version, code and host compatibility unchanged. Deploying the website does not change the bundle in an installed APK or require a new OTA sequence.
+The [live Web v0.13.5 footer](history/PWA_RELEASE_HISTORY.md#v0135-website-footer-december-14-2026) leaves the native version, code and host compatibility unchanged. Deploying the website does not change the bundle in an installed APK or require a new OTA sequence.
 
-The website's download page distinguishes the GitHub release tag from the available native APK version. After validating the stable release and exact uploaded `mangoleaf-ai.apk` asset, it accepts an asset **label** such as `Android APK v0.1.12`. The release builder and OTA helper print the label from the verified APK receipt; copy it when publishing. An unlabeled older release remains downloadable without a guessed native version. This is publisher-supplied display metadata, not browser verification of the APK's certificate/manifest and not an installed-version check.
+The website's download page distinguishes the GitHub release tag from the available native APK version. After validating the stable release and exact uploaded `mangoleaf-ai.apk` asset, it accepts an asset **label** such as `Android APK v0.1.14`. The release builder and OTA helper print the label from the verified APK receipt; copy it when publishing. An unlabeled older release remains downloadable without a guessed native version. This is publisher-supplied display metadata, not browser verification of the APK's certificate/manifest and not an installed-version check.
 
 Follow the [release upload checklist](../guides/SHIP_PRODUCTION_APK.md#7-publish-and-verify). Keep the filename `mangoleaf-ai.apk` and supply the verified native version as its asset label. For GitHub CLI, see [upload label syntax](https://cli.github.com/manual/gh_release_upload). Never distribute a Debug build as Production.
 
@@ -151,7 +153,7 @@ Release `asset_statements` associates only `https://mangoleafai.vercel.app`; Deb
 
 Use the [shipping guide](../guides/SHIP_PRODUCTION_APK.md#3-prepare-the-signed-web-update) for a new APK and matching OTA. The sequence must be higher than every published sequence, including rollbacks, and higher than the installed APK's bundled sequence. The wrapper verifies the signed APK, receipt, public trust, committed model, host, bridge, schema and signed archive. Preparation saves local files only. See [earlier low-level commands](history/ANDROID_APK_HISTORY.md#custom-ota-through-github-releases).
 
-For a **web-only release**, reuse a previously approved signed APK and its original receipt only if the host, model, bridge and schema remain compatible. Preserve that APK's hash and native label. Verify the new OTA against the reused APK and the new approved web commit. The APK and web commits can differ in this case. Publish all four files together under the new app tag.
+For an **Android web-bundle update delivered by OTA**, reuse a previously approved signed APK and its original receipt only if the host, model, bridge and schema remain compatible. Preserve that APK's hash and native label. Verify the new OTA against the reused APK and the new approved web commit. The APK and web commits can differ in this case. Publish all four files together under the new app tag. A [website-only deployment](PWA_VERSIONING.md#creating-a-github-release) does not deliver an OTA update.
 
 The native updater uses Java/OkHttp, TLS, a pinned GitHub repository and RSA signature verification, then checks hashes, complete inventory and compatibility. There is no unsigned fallback. Downloads stage separately from SQLite/photos/credentials. The current interface has no App updates screen, update dialog or inline restart action. Existing native startup/reconnection checks, staging and cold-start activation remain. Older compatible bundles may still request an explicit restart through the retained bridge; that operation waits for native writes and rechecks the bundle before recreating the trusted Activity. Ordinary recreation does not activate it. Cold-start selection retains health acknowledgment and rollback. Debug disables production OTA.
 

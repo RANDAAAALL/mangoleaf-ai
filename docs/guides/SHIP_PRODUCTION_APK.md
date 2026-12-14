@@ -4,6 +4,8 @@ Use this guide when publishing a **new native APK** with the matching web bundle
 
 The APK installs the Android host. An over-the-air (OTA) update replaces compatible web files inside that host. Vercel serves the companion website separately. A tag identifies a commit. Creating one leaves all three delivery channels unchanged.
 
+If only the companion website is changing, follow the [website deployment instructions](../versions/PWA_VERSIONING.md#creating-a-github-release). Keep the existing Android release as Latest so the download page can still find the installer.
+
 Use PowerShell at the repository root. Run one block at a time in the same terminal and stop on errors. Replace the marked values before pasting. If you close PowerShell, follow [the resume steps](#if-you-need-to-resume).
 
 ## 1. Prepare the candidate
@@ -36,7 +38,7 @@ $apkLabel
 $apkInfo | Format-List sourceCommit, bundleVersion, nativeVersionCode, bundledSequence, modelVersion, apkSha256
 ```
 
-Check the tag and label against the [version table](../versions/ANDROID_APK_VERSIONING.md#current-native-identity) and the build output. If this is a compatible web-only release reusing an earlier APK, follow the [web-only rules](../versions/ANDROID_APK_VERSIONING.md#custom-ota-through-github-releases). The same-commit checks below apply to a new APK.
+Check the tag and label against the [version table](../versions/ANDROID_APK_VERSIONING.md#current-native-identity) and the build output. If you are delivering an Android OTA update with a previously signed APK, follow the [APK reuse rules](../versions/ANDROID_APK_VERSIONING.md#custom-ota-through-github-releases). The same-commit checks below apply to a new APK.
 
 ## 3. Prepare the signed web update
 

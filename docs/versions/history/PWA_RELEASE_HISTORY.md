@@ -1,8 +1,22 @@
 # MangoLeaf AI PWA release history
 
+<a id="v0135-scan-results-guide-december-14-2026"></a>
+
+## v0.13.6 scan results guide (December 14, 2026)
+
+The initial local About checks used the 0.13.5 label. The released website already uses that version for the footer change, so the new About page is assigned to **Web v0.13.6** and [APK 0.1.14/code 15](ANDROID_APK_HISTORY.md#apk-v0114code-15-about-page-december-14-2026). The earlier bookmark and test record retain their original identities.
+
+The unreleased About page now explains the intended use for Philippine Carabao mango leaves and green fruit, offline assessment and treatment guidance in English and Bisaya. **Understanding Scan Results** follows **Designed for the field** on both the website and Android. It explains the V6.0.0 cutoff, when the badge shows a percentage and why a high score can still be wrong. The guide uses the active model's threshold and omits the Unknown outcome for seven-class builds.
+
+The closing note applies to every scan outcome. It explains that MangoLeaf AI provides preliminary assessments and cannot replace an agricultural expert’s professional judgment.
+
+The [scan decisions and saved results](../../model-training/non-experiment/v6.0.0/TRIAL_v6_0_0.md) stay the same. A website deployment updates the browser copy. The new Android bundle targets code 15 only. Website deployment, Production signing and publication of this candidate remain pending.
+
 ## v0.13.5 website footer (December 14, 2026)
 
-The unreleased website changes the version label from `App` to `Web` in English and Bisaya. Both use the shared package version. The Android footer still shows the installed host version, or `App` with the active bundle version when the host version is pending, missing or invalid.
+The maintainer confirmed that the [production website](https://mangoleafai.vercel.app/) displayed **Web v0.13.5** in the footer on December 14. A separate HTTP check returned 200 and showed `Web v0.13.5 / Modelo v6.0.0` in the default Bisaya markup. The English and Bisaya versions use the shared package version with the label `Web`. The Android footer still shows the installed host version, or `App` with the active bundle version when the host version is pending, missing or invalid.
+
+GitHub still listed [v0.13.4](https://github.com/RANDAAAALL/mangoleaf-ai/releases/tag/v0.13.4) as Latest. The footer identifies the displayed web version. It does not identify the deployment commit or the APK available for download. The original v0.13.4 observation below describes the earlier deployment.
 
 This website change leaves APK 0.1.13/code 14, Debug 0.1.13-dev, Model V6.0.0 and the 85% rule unchanged. It requires no new installer or signed OTA bundle. Earlier APK receipts and test observations retain their original versions. See the [current snapshot](../PWA_VERSIONING.md#current-repository-snapshot).
 
