@@ -88,8 +88,10 @@ test("same export produces identical archives with complete matching inventory",
   const descriptor = JSON.parse(
     readFileSync(join(first, "web/android-bundle.json"), "utf8"),
   );
-  expect(descriptor.nativeHostMin).toBe(14);
-  expect(descriptor.nativeHostMax).toBe(14);
+  const gradle = readFileSync("android/app/build.gradle", "utf8");
+  const host = Number(gradle.match(/^\s*versionCode\s+(\d+)/m)?.[1]);
+  expect(descriptor.nativeHostMin).toBe(host);
+  expect(descriptor.nativeHostMax).toBe(host);
   expect(descriptor.schemaVersion).toBe(2);
   expect(entries.some((file) => file.path === "sw.js")).toBe(false);
   expect(entries.some((file) => file.path === "android-bundle.json")).toBe(
@@ -97,9 +99,12 @@ test("same export produces identical archives with complete matching inventory",
   );
 });
 
-test("schema 2 bundles cannot target previous Android hosts", () => {
+test("schema 2 still supports host 14 and cannot include a schema 1 host", () => {
   const input = exported();
-  for (const hostMax of [13, 14]) {
+  expect(() =>
+    prepareBundle(input, folder(), { ...options(), hostMin: 14, hostMax: 14 }),
+  ).not.toThrow();
+  for (const hostMax of [13, 14, 15]) {
     expect(() =>
       prepareBundle(input, folder(), { ...options(), hostMin: 13, hostMax }),
     ).toThrow();

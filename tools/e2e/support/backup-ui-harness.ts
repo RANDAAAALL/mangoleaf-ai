@@ -131,8 +131,8 @@ export async function openBackupHarness(
                 hostVersionName: new URLSearchParams(location.search).has(
                   "production",
                 )
-                  ? "0.1.13"
-                  : "0.1.13-dev",
+                  ? "0.1.14"
+                  : "0.1.14-dev",
                 connected: true,
                 validated: !new URLSearchParams(location.search).has("offline"),
               },

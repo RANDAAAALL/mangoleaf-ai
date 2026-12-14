@@ -196,21 +196,34 @@ test("production receipt matches exact APK bytes without claiming publication", 
   );
 });
 
-test("host 14 requires SQLite schema 2 and previous receipts keep schema 1", () => {
-  const next = {
-    ...receipt(),
-    nativeVersionName: "0.1.13",
-    nativeVersionCode: 14,
-    bundleVersion: "0.13.4",
-    schemaVersion: 2,
-  };
-  expect(() => validateReleaseReceipt(next, apk, certificate)).not.toThrow();
-  expect(() =>
-    validateReleaseReceipt({ ...next, schemaVersion: 1 }, apk, certificate),
-  ).toThrow("differs");
+test("hosts 14 and 15 require SQLite schema 2 and earlier receipts keep schema 1", () => {
+  for (const host of [
+    {
+      nativeVersionName: "0.1.13",
+      nativeVersionCode: 14,
+      bundleVersion: "0.13.4",
+    },
+    {
+      nativeVersionName: "0.1.14",
+      nativeVersionCode: 15,
+      bundleVersion: "0.13.6",
+    },
+  ]) {
+    const candidate = { ...receipt(), ...host, schemaVersion: 2 };
+    expect(() =>
+      validateReleaseReceipt(candidate, apk, certificate),
+    ).not.toThrow();
+    expect(() =>
+      validateReleaseReceipt(
+        { ...candidate, schemaVersion: 1 },
+        apk,
+        certificate,
+      ),
+    ).toThrow("differs");
+  }
   expect(() =>
     validateReleaseReceipt(
-      { ...next, nativeVersionCode: 13 },
+      { ...receipt(), nativeVersionCode: 13, schemaVersion: 2 },
       apk,
       certificate,
     ),
